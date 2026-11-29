@@ -2,7 +2,8 @@
 
 Written 2026-11-29. Questions: `questions/gamma.py` (the loop's ledger is `lab/`). Study:
 `studies/bell-curve`. Status: **the loop found a law for the gamma family; the law's
-prediction for the bell-curve world was registered and failed (1 of 2 predictions held).**
+prediction for the bell-curve world was registered and failed (1 of 2 predictions held);
+against skewness the loop named no law (two verdicts of "inconclusive").**
 
 ## In short
 
@@ -121,11 +122,65 @@ end faster than this power, and a law with the right end cannot be this one.
   bends. This is arithmetic on the table above, by hand, and is a guess at what the next
   question should be, not a finding.
 
-**What it does not show.** Whether the limit follows some other law of the shape, or a simple
-law of another property of the numbers (their skewness, say, which is 2 over the square root
-of the shape and is 0 for the bell curve). The loop was asked one question, about the shape,
-with nine laws. Nothing here says the limits are exact to more than their stated errors, and
-all of them rest on the approach to the limit being a power of the side.
+**What it does not show.** Whether the limit follows some other law of the shape. The loop
+was asked one question about the shape, with nine laws. (The same limits against skewness
+were asked afterwards: the next section.) Nothing here says the limits are exact to more than
+their stated errors, and all of them rest on the approach to the limit being a power of the
+side.
+
+## The same limits against skewness (D3, asked 2026-11-29)
+
+The owner agreed to one more question about these limits: put them against the skewness of
+the numbers, which is 2 over the square root of the shape and 0 for the bell curve, so that
+the family's end is a point on the axis. `questions/skewness.py`; nothing new was measured.
+
+One thing came up before asking. When a table has a row at x = 0, Kepler rules out the three
+laws that need every x above 0, and the level approached as a power is one of them. So two
+questions were fixed and committed before either was asked: the fifteen limits with the bell
+curve, where six laws can compete, and the fourteen gamma limits alone, where all nine can.
+
+**The loop named no law in either. Both verdicts are "inconclusive".** What it did say:
+
+| | With the bell curve (15 limits, 6 laws) | Gamma worlds alone (14 limits, 9 laws) |
+| --- | --- | --- |
+| Passed every held-out test, two rounds | a level approached exponentially; an S-curve | the same two; and a level approached as a power |
+| How close | 0.2 BIC points apart | 0.2 apart; the power 4.0 behind |
+| Rejected or far behind | constant, straight line, both exponentials | constant, straight line, logarithm, power, both exponentials |
+| Where the leaders level off as skewness grows | 2.24 ± 0.03 and 2.19 ± 0.02 | 2.25 ± 0.04 and 2.21 ± 0.03 |
+
+So against skewness the limit rises from the bell curve's 1.740 along a curve that bends over
+and seems to level off near 2.2. Two forms of such a curve fit every limit within its error
+and the loop cannot tell them apart. The straight line is ruled out.
+
+**What the bell-curve world does to the three survivors.** In the gamma-only question the
+laws were fitted without the bell curve, so each says something about it. By my own refit of
+the three to the fourteen gamma limits (scipy; not the loop's numbers, and not blind, since
+the bell-curve limit was already known):
+
+| Law, fitted to the gamma worlds only | Its value at skewness 0 | Bell curve measured: 1.7401 ± 0.0037 |
+| --- | --- | --- |
+| a level approached exponentially | 1.7430 ± 0.0061 | 0.4 errors away |
+| an S-curve | 1.7454 ± 0.0057 | 0.8 errors away |
+| a level approached as a power | 1.682 ± 0.024 | 2.4 errors away |
+
+The two curves that level off at high skewness land on the bell-curve world from data that
+did not include it. The power law is the one it rules out, and it is the same law the loop
+found against the shape, written in another variable.
+
+**How to read it.** Registered: the two verdicts of "inconclusive", and which laws passed and
+which were rejected. A reading: the family and its end are described within the errors by a
+curve that starts at 1.740 for the bell curve and levels off near 2.2 for very skewed
+numbers, and its form is not settled. What would settle it is a world more skewed than any
+measured. The two leaders differ by about 0.04 in where they level off. But shape 0.25, the
+most skewed world tried, already came back "fragile" with this design, so that would take
+larger grids.
+
+**Two cautions.** These were the second and third questions put to the loop about the same
+limits, chosen after the first was answered. And the limits scatter about these curves less
+than their stated errors allow (a chi-square of 3.5 on 11, by the same refit), as in stage 0,
+where all ten misses were under 1.1 errors. The stated errors look somewhat too wide. That
+makes every test here a little blunter than it seems, and it would have made the bell-curve
+failure plainer.
 
 ## Three things that happened along the way
 

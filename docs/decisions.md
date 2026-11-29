@@ -112,6 +112,11 @@ measured and fails at the family's end. Three things are open.
 question, then stage 2; (2) push the Kepler fix and open a pull request; (3) a GitHub
 repository for this project, now.
 
-*What came of it:* the repository is `PolyLabs-research/grid-paths`, private. He did not say
+*What came of it:* (1) The skewness question was asked the same day, as two questions
+([stage-1.md](stage-1.md)): the loop named no law, two curves that level off near 2.2 fit
+everything, and the bell-curve world rules out the power law. My recommendation was right
+that it would finish stage 1's question only in part: it showed what kind of curve, not which.
+Stage 2 is next. (2) The Kepler fix is pushed and open as PolyLabs-research/kepler#11.
+(3) The repository is `PolyLabs-research/grid-paths`, private. He did not say
 where or how visible; I chose the organisation that holds Kepler and the private setting,
 which is the one that can be undone, and he can move or open it.

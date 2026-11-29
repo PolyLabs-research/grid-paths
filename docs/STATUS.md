@@ -9,15 +9,17 @@ The project was set up on 2026-11-29 and three pieces of work were done that day
 instrument reads the ten solved worlds right (11 of 11 registered predictions held). Stage 1:
 in fourteen gamma worlds the limit falls steadily as the shape grows, and the loop found a law
 for the family that passed its own held-out test. The bell-curve test: that law's level is
-not the bell-curve world's limit (registered, failed). What comes next is the owner's choice
-(D3 in docs/decisions.md).
+not the bell-curve world's limit (registered, failed). Asked again against skewness, the same limits lie on a curve that levels off, whose form the
+loop could not name. The repository went to GitHub the same day (PolyLabs-research/grid-paths,
+private). Stage 2 is next.
 
 ## How to resume
 
 1. `uv sync`, then `uv run pytest -q`, `uv run lab status` and `uv run lab verify`.
 2. Read `docs/plan.md` and the last entries of `docs/decisions.md`.
-3. The next step waits on D3. If he chooses the skewness question: a table question from
-   `lab/gamma.json` and `studies/bell-curve/records.jsonl`, through `gridpaths.asking`.
+3. The next step is stage 2 (D3, agreed 2026-11-29): other kinds of number, and whether one
+   property of a kind decides its limit. A look first, then a registered test on kinds the
+   look never saw.
 
 ## Established
 
@@ -32,6 +34,10 @@ not the bell-curve world's limit (registered, failed). What comes next is the ow
   docs/stage-1.md): limit = 1.684 + 0.309 × shape^(−0.284). Fitted to shapes up to 8 it
   predicted 16 to 32, and the other eight laws on offer were rejected.
 
+- **Against skewness the loop names no law** (two verdicts of "inconclusive";
+  `questions/skewness.py`, docs/stage-1.md). Two curves that level off near 2.2 pass every
+  held-out test and cannot be told apart; a straight line is rejected.
+
 ## Refuted
 
 - **That law's level is the bell-curve world's limit** (registered, failed;
@@ -41,9 +47,11 @@ not the bell-curve world's limit (registered, failed). What comes next is the ow
 ## Seen but not on the record
 
 - A first rough look at uniform numbers on a square grid put the limit near 1.72.
-- With the level set to the bell-curve world's 1.740, the distance above it shrinks as about
-  the shape to the power -0.4 from shape 1 to 32, and that power overshoots shape 0.5 by
-  about three errors: the curve seems to bend (docs/stage-1.md).
+- Fitted to the gamma worlds alone, the two curves that level off give 1.743 ± 0.006 and
+  1.745 ± 0.006 at skewness 0, where the bell-curve world measures 1.7401 ± 0.0037; the power
+  law gives 1.682 ± 0.024. Not blind (docs/stage-1.md).
+- The stated errors of the limits look somewhat too wide: the limits scatter about smooth
+  curves less than the errors allow, here and in stage 0.
 - From stage 0, after its verdict: the loop saw the planted trend but could not name its form
   from nine points.
 - Gamma shape 0.25: the loop's verdict was "fragile" and no limit is on the record; the fit
@@ -51,9 +59,10 @@ not the bell-curve world's limit (registered, failed). What comes next is the ow
 
 ## Open
 
-- D3: the next question in this world; whether to push the Kepler fix; whether this
-  repository gets a remote. Not yet answered.
-- D2 (a), the order of stages 2 and 3, is folded into D3.
+- Stage 2, agreed in D3, is not started.
+- Kepler's fix is open as PolyLabs-research/kepler#11. When it is merged, pin Kepler here to
+  the merged commit and drop the local path from pyproject.toml.
+- research-loop has no GitHub repository, so this one cannot be installed from GitHub alone.
 
 ## Things that bite
 
