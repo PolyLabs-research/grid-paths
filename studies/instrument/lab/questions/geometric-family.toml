@@ -1,0 +1,11 @@
+# Written by studies/instrument/look.py.
+id = "geometric-family"
+x = "q"
+y = "limit of the reading"
+
+[experiment]
+kind = "table"
+table = "geometric-family.csv"
+x_column = "x"
+y_column = "limit"
+y_err_column = "error"
