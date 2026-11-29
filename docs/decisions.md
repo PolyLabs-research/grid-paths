@@ -120,3 +120,27 @@ Stage 2 is next. (2) The Kepler fix is pushed and open as PolyLabs-research/kepl
 (3) The repository is `PolyLabs-research/grid-paths`, private. He did not say
 where or how visible; I chose the organisation that holds Kepler and the private setting,
 which is the one that can be undone, and he can move or open it.
+
+**D4. After stage 2** (2026-11-29). Stage 2 is done ([stage-2.md](stage-2.md)). No plain
+property decides the limit; the direction of the hazard says which side of 2 a world reads
+(registered, 10 of 10 held); and, seen only after the verdict, the eight new kinds all sit on
+the gamma family's curve against skewness, which the geometric worlds are known to break.
+
+(a) One more registered study in this vein, about ten worlds and 45 minutes at half a core,
+no money, in three parts: kinds whose hazard rises while their skewness is above 2, where the
+hazard rule and the skewness curve predict opposite sides of 2; kinds at skewness 0 with
+different tails, where the curve says they all read 1.740; and a few kinds placed on the
+curve in advance. It would settle whether the skewness curve is a rule for some class of
+kinds or a coincidence of the eight, and it is the only test so far that could break the
+hazard rule.
+(b) Stage 3 of the plan: the shape across directions in one open world. About the same cost.
+It leaves the question of what decides the limit where it stands.
+(c) Stop measuring and get outside eyes on the hazard rule: a proper search of the
+literature, and perhaps a note to someone who works on this model. Free.
+(d) Tighten the instrument first. The stated errors look about half again too wide (stage 0
+and stage 1 both show it). Sizing that on the twin is free; using it would sharpen every test.
+
+I recommend (a), then (c). (a) is cheap and it is where the hazard rule could fail. If the
+rule survives it, (c) is worth doing before anything more is built on it.
+
+*Chosen:* not yet answered.

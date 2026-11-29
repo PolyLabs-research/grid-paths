@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from gridpaths import kind
-from gridpaths.properties import hazard, properties
+from gridpaths.properties import hazard, properties, skewness
 
 CASES = [
     ("exponential", {}),
@@ -99,3 +99,25 @@ def test_falling_and_rising_are_what_the_samples_show():
     assert mixed[0] < mixed[1] < mixed[2]
     lomax = survival_ratios("lomax", alpha=8.0)
     assert lomax[0] < lomax[1] < lomax[2]
+
+
+@pytest.mark.parametrize(
+    "name, settings",
+    [
+        ("weibull", {"c": 0.8}),
+        ("weibull", {"c": 3.0}),
+        ("lomax", {"alpha": 8.0}),
+        ("mixed_exponential", {"p": 0.5, "ratio": 4.0}),
+        ("negative_binomial", {"r": 0.5, "q": 0.5}),
+        ("negative_binomial", {"r": 3.0, "q": 0.5}),
+        ("poisson", {"mean": 2.0}),
+        ("bernoulli", {"p": 0.2}),
+        ("gamma", {"shape": 2.0}),
+    ],
+)
+def test_exact_skewness_matches_a_large_sample(name, settings):
+    """Four million numbers give the skewness to a few hundredths for these kinds; the lomax
+    kind's power-law tail makes its sample skewness the roughest, hence its wider bound."""
+    numbers = kind(name).levelled(np.random.default_rng(37), 4_000_000, **settings)
+    bound = 0.4 if name == "lomax" else 0.05
+    assert np.mean(numbers**3) == pytest.approx(skewness(name, **settings), abs=bound)

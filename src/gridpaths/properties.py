@@ -73,6 +73,35 @@ def properties(name: str, **settings) -> dict:
     raise ValueError(f"no exact properties are written down for the kind {name!r}")
 
 
+def skewness(name: str, **settings) -> float:
+    """The skewness of any kind in `gridpaths.kinds`, exactly."""
+    if name in ("exponential", "geometric", "gamma", "normal", "uniform"):
+        return properties(name, **settings)["skewness"]
+    if name == "bernoulli":
+        p = settings["p"]
+        return (1.0 - 2.0 * p) / math.sqrt(p * (1.0 - p))
+    if name == "poisson":
+        return 1.0 / math.sqrt(settings["mean"])
+    if name == "negative_binomial":
+        r, q = settings["r"], settings["q"]
+        return (1.0 + q) / math.sqrt(r * q)
+    if name == "lomax":
+        alpha = settings["alpha"]
+        if alpha <= 3:
+            raise ValueError("lomax: the skewness is finite only for alpha above 3")
+        return 2.0 * (1.0 + alpha) / (alpha - 3.0) * math.sqrt((alpha - 2.0) / alpha)
+    if name == "weibull":
+        c = settings["c"]
+        m1, m2, m3 = (math.gamma(1.0 + i / c) for i in (1, 2, 3))
+    elif name == "mixed_exponential":
+        p, ratio = settings["p"], settings["ratio"]
+        # the n-th moment of an exponential number of average t is n! * t**n
+        m1, m2, m3 = (math.factorial(n) * (p * ratio**n + (1.0 - p)) for n in (1, 2, 3))
+    else:
+        raise ValueError(f"the skewness of the kind {name!r} is not written down")
+    return (m3 - 3.0 * m1 * m2 + 2.0 * m1**3) / (m2 - m1**2) ** 1.5
+
+
 def hazard(name: str, **settings) -> str:
     """The direction of a kind's hazard: "level", "rising", "falling" or "mixed"."""
     if name in ("exponential", "geometric"):

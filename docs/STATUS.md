@@ -5,21 +5,22 @@ established, what is open, and how to carry on. Brought up to date at the end of
 
 ## In one paragraph
 
-The project was set up on 2026-11-29 and three pieces of work were done that day. Stage 0: the
-instrument reads the ten solved worlds right (11 of 11 registered predictions held). Stage 1:
-in fourteen gamma worlds the limit falls steadily as the shape grows, and the loop found a law
-for the family that passed its own held-out test. The bell-curve test: that law's level is
-not the bell-curve world's limit (registered, failed). Asked again against skewness, the same limits lie on a curve that levels off, whose form the
-loop could not name. The repository went to GitHub the same day (PolyLabs-research/grid-paths,
-private). Stage 2 is next.
+The project was set up on 2026-11-29 and stages 0, 1 and 2 of the plan were done that day.
+Stage 0: the instrument reads the ten solved worlds right. Stage 1: across gamma worlds the
+limit falls steadily with the shape; the loop found a power law for it whose level was then
+refuted at the bell curve, and against skewness it named no law. Stage 2: no plain property of
+the numbers decides the limit, and the direction of a kind's hazard says which side of 2 its
+world reads (registered, 10 of 10 held on nine kinds never simulated before). The repository
+is on GitHub (PolyLabs-research/grid-paths, private). What comes next is the owner's choice
+(D4 in docs/decisions.md).
 
 ## How to resume
 
 1. `uv sync`, then `uv run pytest -q`, `uv run lab status` and `uv run lab verify`.
 2. Read `docs/plan.md` and the last entries of `docs/decisions.md`.
-3. The next step is stage 2 (D3, agreed 2026-11-29): other kinds of number, and whether one
-   property of a kind decides its limit. A look first, then a registered test on kinds the
-   look never saw.
+3. The next step waits on D4. A new world's limit is one call:
+   `gridpaths.asking.world_limit(questions, lab, id, kind, stream, **settings)`; a registered
+   study wraps it as `studies/hazard/study.py` does.
 
 ## Established
 
@@ -38,6 +39,14 @@ private). Stage 2 is next.
   `questions/skewness.py`, docs/stage-1.md). Two curves that level off near 2.2 pass every
   held-out test and cannot be told apart; a straight line is rejected.
 
+- **The direction of a kind's hazard says which side of 2 its world reads** (registered, held
+  10 of 10; `studies/hazard`, docs/stage-2.md). Falling: above 2. Rising: below 2. No memory:
+  2. All 22 worlds with a falling or rising hazard measured so far are on the predicted side
+  by four errors or more. A conjecture, not a proof.
+- **No plain property decides the limit** (a reading of registered results;
+  `studies/hazard/look.py`): skewness, kurtosis and the larger of two all fail, by 4 to 9
+  errors, on the geometric worlds.
+
 ## Refuted
 
 - **That law's level is the bell-curve world's limit** (registered, failed;
@@ -50,6 +59,10 @@ private). Stage 2 is next.
 - Fitted to the gamma worlds alone, the two curves that level off give 1.743 ± 0.006 and
   1.745 ± 0.006 at skewness 0, where the bell-curve world measures 1.7401 ± 0.0037; the power
   law gives 1.682 ± 0.024. Not blind (docs/stage-1.md).
+- The eight new kinds of the hazard test with a rising or falling hazard all sit within one
+  error of the gamma family's curve against skewness (`studies/hazard/after.py`). The
+  geometric worlds break that curve, and a rough glimpse put uniform and bell-curve numbers
+  (both skewness 0) 0.024 apart. Not tested with a prediction made in advance.
 - The stated errors of the limits look somewhat too wide: the limits scatter about smooth
   curves less than the errors allow, here and in stage 0.
 - From stage 0, after its verdict: the loop saw the planted trend but could not name its form
@@ -59,7 +72,7 @@ private). Stage 2 is next.
 
 ## Open
 
-- Stage 2, agreed in D3, is not started.
+- D4: what follows stage 2. Not yet answered.
 - Kepler's fix is open as PolyLabs-research/kepler#11. When it is merged, pin Kepler here to
   the merged commit and drop the local path from pyproject.toml.
 - research-loop has no GitHub repository, so this one cannot be installed from GitHub alone.
