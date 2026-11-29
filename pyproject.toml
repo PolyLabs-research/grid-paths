@@ -28,6 +28,8 @@ packages = ["src/gridpaths"]
 
 [tool.ruff]
 line-length = 100
+# Files the loop's questions were generated into are part of the record: never reformatted.
+extend-exclude = ["studies/*/lab", "studies/*/scratch", "questions/*-[0-9]*.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
