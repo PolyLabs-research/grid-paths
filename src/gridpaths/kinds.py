@@ -62,6 +62,49 @@ def _bernoulli(rng, size, p):
     return (rng.random(size) < p).astype(float)
 
 
+def _weibull(rng, size, c):
+    _need(c > 0, "weibull: c must be positive")
+    return rng.weibull(c, size)
+
+
+def _weibull_mean(c):
+    return math.gamma(1.0 + 1.0 / c)
+
+
+def _weibull_spread(c):
+    return math.sqrt(math.gamma(1.0 + 2.0 / c) - math.gamma(1.0 + 1.0 / c) ** 2)
+
+
+def _lomax(rng, size, alpha):
+    _need(alpha > 2, "lomax: alpha must be above 2, or the spread is not finite")
+    return rng.pareto(alpha, size)  # numpy's "pareto" is this kind: density on w > 0
+
+
+def _mixed(rng, size, p, ratio):
+    _need(0 < p < 1 and ratio > 0, "mixed_exponential: p between 0 and 1, ratio positive")
+    return rng.exponential(1.0, size) * np.where(rng.random(size) < p, ratio, 1.0)
+
+
+def _mixed_mean(p, ratio):
+    return p * ratio + (1.0 - p)
+
+
+def _mixed_spread(p, ratio):
+    return math.sqrt(2.0 * (p * ratio**2 + (1.0 - p)) - _mixed_mean(p, ratio) ** 2)
+
+
+def _negative_binomial(rng, size, r, q):
+    _need(r > 0 and 0 < q < 1, "negative_binomial: r positive, q between 0 and 1")
+    # numpy counts the failures before the r-th success, each trial succeeding with chance p;
+    # here q is the chance of a failure, as for the geometric kind (which is r = 1)
+    return rng.negative_binomial(r, 1.0 - q, size).astype(float)
+
+
+def _poisson(rng, size, mean):
+    _need(mean > 0, "poisson: mean must be positive")
+    return rng.poisson(mean, size).astype(float)
+
+
 KINDS: dict[str, Kind] = {
     k.name: k
     for k in (
@@ -111,6 +154,47 @@ KINDS: dict[str, Kind] = {
             draw=lambda rng, size: rng.standard_normal(size),
             mean=lambda: 0.0,
             spread=lambda: 1.0,
+        ),
+        Kind(
+            "weibull",
+            "the chance of exceeding w is exp(-w**c); c = 1 is the exponential kind",
+            draw=_weibull,
+            mean=_weibull_mean,
+            spread=_weibull_spread,
+            settings=("c",),
+        ),
+        Kind(
+            "lomax",
+            "the chance of exceeding w is (1 + w)**-alpha: a tail that thins as a power",
+            draw=_lomax,
+            mean=lambda alpha: 1.0 / (alpha - 1.0),
+            spread=lambda alpha: math.sqrt(alpha / (alpha - 2.0)) / (alpha - 1.0),
+            settings=("alpha",),
+        ),
+        Kind(
+            "mixed_exponential",
+            "exponential with average `ratio` with chance p, otherwise with average 1",
+            draw=_mixed,
+            mean=_mixed_mean,
+            spread=_mixed_spread,
+            settings=("p", "ratio"),
+        ),
+        Kind(
+            "negative_binomial",
+            "failures before the r-th success, each trial failing with chance q; r = 1 is "
+            "the geometric kind",
+            draw=_negative_binomial,
+            mean=lambda r, q: r * q / (1.0 - q),
+            spread=lambda r, q: math.sqrt(r * q) / (1.0 - q),
+            settings=("r", "q"),
+        ),
+        Kind(
+            "poisson",
+            "counts of rare events: whole numbers with the given average",
+            draw=_poisson,
+            mean=lambda mean: float(mean),
+            spread=lambda mean: math.sqrt(mean),
+            settings=("mean",),
         ),
     )
 }
