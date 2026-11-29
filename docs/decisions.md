@@ -43,4 +43,34 @@ world (a law across kinds of number, and the shape across directions). Those two
 proposal and he has not seen them.
 
 *What came of it:* the simulator, its tests and a second implementation of the exponential
-world were built the same day. Stage 0, the registered check, is `studies/instrument`.
+world were built the same day. Stage 0, the registered check, is `studies/instrument`: all
+eleven predictions held ([stage-0.md](stage-0.md)).
+
+**D2. After stage 0: the gamma family, and what follows it** (2026-11-29). The instrument
+passed its check. The owner's go of 2026-11-29 covered the next step as well ("a family of
+worlds that passes through the solved one"), so stage 1 is started under it and is not held
+for a fresh go. What stage 1 is, so that he can stop or change it:
+
+- Fifteen gamma worlds, shape 0.25 to 32 in steps of a factor of the square root of 2. Shape 1
+  is the exponential kind, where the answer is 2. Each on a fresh stream, with stage 0's
+  design unchanged. Then the loop is asked how the limit depends on the shape, with the same
+  nine laws on offer.
+- A rough glimpse on look streams (two grid sizes, 40 grids each, the power assumed) put the
+  limit at about 2.11 for shape 0.25, 2.00 for shape 1, 1.81 for shape 32, and 1.75 for
+  bell-curve numbers, which are what gamma numbers become as the shape grows. Exploratory.
+- Cost: about an hour at half of one core. No money.
+
+What is his to decide, and can wait until stage 1 is in:
+
+(a) whether stages 2 and 3 of the plan (one property that decides the limit across kinds;
+the shape across directions in one open world) are what he wants next, and in which order;
+(b) whether to add a test I think is the strongest this world offers: if the loop finds a law
+for the gamma family that levels off as the shape grows, its level is a prediction for the
+bell-curve world, which can be written down and then measured. Cost: one more world, about
+two minutes.
+
+I recommend (b) first, then stage 2 before stage 3: (b) is nearly free and is a prediction
+about a world the law never saw, and stage 2 is where a finding of the Alm and Deijfen kind
+would come from.
+
+*Chosen:* not yet answered.

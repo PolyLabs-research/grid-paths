@@ -28,7 +28,7 @@ and a verdict by a rule fixed beforehand. `lab verify` checks the order.
 
 | Finding | Status | Write-up | Study |
 | --- | --- | --- | --- |
-| *none yet* | | | |
+| The instrument reads the solved worlds right: the limit 2 in ten worlds of ten, each within 1.1 of its own errors; "constant" (2.0016 ± 0.0026) across the geometric family; a planted trend not missed | **registered, held** (11 of 11) | [docs/stage-0.md](docs/stage-0.md) | `studies/instrument` |
 
 Status is one of: **registered, held** (n of m predictions) · **registered, failed** ·
 **exploratory** (a look: nothing registered) · **a reading** (reasoning beyond what was run).

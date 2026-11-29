@@ -7,19 +7,21 @@ established, what is open, and how to carry on. Brought up to date at the end of
 
 The project was set up on 2026-11-29. The simulator is built and tested, with an exact second
 implementation of the exponential world. Stage 0 of the plan, the check of the instrument on
-the solved worlds, has had its look and is written as a registered study
-(`studies/instrument`); its run is the next step. Nothing is established yet.
+the solved worlds, is done: all eleven registered predictions held (docs/stage-0.md). Stage 1,
+the gamma family, is the step in hand (D2 in docs/decisions.md).
 
 ## How to resume
 
 1. `uv sync`, then `uv run pytest -q`, `uv run lab status` and `uv run lab verify`.
 2. Read `docs/plan.md` and the last entries of `docs/decisions.md`.
-3. The next step is: `python studies/instrument/study.py run` if its ledger holds only the
-   registration, or `resume` if a run was started and did not finish. Then the write-up.
+3. The next step is stage 1: `python questions/gamma.py` (it carries on from the loop's
+   ledger if it was interrupted), then commit `lab/` and write it up.
 
 ## Established
 
-Nothing yet.
+- **The instrument reads the solved worlds right** (registered, held 11 of 11;
+  `studies/instrument`, docs/stage-0.md). A world's limit is good to about 0.008, a family's
+  common level to about 0.003, and a trend of 0.1 per unit of a knob is seen at ten errors.
 
 ## Refuted
 
@@ -31,10 +33,17 @@ Nothing yet.
   (two grid sizes, 20 grids each, the power of the approach assumed to be -2/3). The solved
   worlds read 2.
 - The instrument's look (`studies/instrument/look.py`, "What it showed").
+- A rough glimpse of the gamma family (two grid sizes, 40 grids each, look stream 5, the power
+  assumed to be -2/3): the limit falls steadily as the shape grows, about 2.11 at shape 0.25,
+  2.00 at shape 1, 1.94 at 2, 1.90 at 4, 1.87 at 8, 1.83 at 16, 1.81 at 32; bell-curve numbers
+  about 1.75 and uniform about 1.72.
+- From stage 0, after its verdict: the loop saw the planted trend but could not name its form
+  from nine points (straight line, exponential, power and logarithm too close to call).
 
 ## Open
 
-- Stages 2 and 3 of the plan are my proposal and have not been put to the owner (D1).
+- D2: whether stages 2 and 3 are what the owner wants next, and whether to add the
+  bell-curve prediction to stage 1. Not yet answered.
 
 ## Things that bite
 
