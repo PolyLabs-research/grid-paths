@@ -73,7 +73,7 @@ I recommend (b) first, then stage 2 before stage 3: (b) is nearly free and is a 
 about a world the law never saw, and stage 2 is where a finding of the Alm and Deijfen kind
 would come from.
 
-*Chosen:* not yet answered.
+*Chosen:* (2026-11-29) answered with D3: "Agree on all", after stage 1 was already in.
 
 *What came of it* (2026-11-29, the same day). Stage 1 is done ([stage-1.md](stage-1.md)): the
 limit was read in fourteen of the fifteen gamma worlds and falls steadily with the shape, and
@@ -108,4 +108,10 @@ measured and fails at the family's end. Three things are open.
 3. *This repository.* It is local only, with no remote. A GitHub repository is his to make or
    to ask for.
 
-*Chosen:* not yet answered.
+*Chosen:* (2026-11-29) "Agree on all. Let's create the repo now". So: (1) the skewness
+question, then stage 2; (2) push the Kepler fix and open a pull request; (3) a GitHub
+repository for this project, now.
+
+*What came of it:* the repository is `PolyLabs-research/grid-paths`, private. He did not say
+where or how visible; I chose the organisation that holds Kepler and the private setting,
+which is the one that can be undone, and he can move or open it.
