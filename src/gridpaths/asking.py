@@ -174,7 +174,9 @@ def world_limit(
 def family_law(questions: Path, lab: Path, qid: str, x: str, worlds: list[dict], knob: str) -> dict:
     """Ask how the limit depends on the knob across the worlds whose limit was read. Returns
     the verdict, the law, and every law's constants fitted to all the rows."""
-    rows = sorted((w[knob], w["limit"], w["limit_error"]) for w in worlds if w["read"])
+    rows = sorted(
+        (float(w[knob]), float(w["limit"]), float(w["limit_error"])) for w in worlds if w["read"]
+    )  # plain floats: a numpy number would be written into the table as "np.float64(...)"
     if len(rows) < FAMILY_NEEDS:
         return {"id": qid, "verdict": "not asked", "law": None, "rows": len(rows)}
     table = "x,limit,error\n" + "".join(f"{k!r},{c!r},{e!r}\n" for k, c, e in rows)

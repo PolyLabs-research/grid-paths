@@ -3,6 +3,7 @@ and come back in the form the stages use. The design here is far too small to me
 
 from __future__ import annotations
 
+import numpy as np
 import pytest
 
 from gridpaths import asking
@@ -28,8 +29,13 @@ def test_a_world_is_asked_once_and_carried_on(tmp_path):
 
 def test_a_family_is_asked_from_the_limits_that_were_read(tmp_path):
     questions, lab = tmp_path / "questions", tmp_path / "lab"
-    worlds = [
-        {"knob": float(k), "limit": 2.0 + 0.001 * (-1) ** k, "limit_error": 0.01, "read": True}
+    worlds = [  # numpy numbers, as a calculation would hand them over
+        {
+            "knob": np.float64(k),
+            "limit": np.float64(2.0 + 0.001 * (-1) ** k),
+            "limit_error": np.float64(0.01),
+            "read": True,
+        }
         for k in range(1, 10)
     ]
     worlds.append({"knob": 10.0, "limit": 9.0, "limit_error": 0.01, "read": False})
