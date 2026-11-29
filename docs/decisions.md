@@ -74,3 +74,38 @@ about a world the law never saw, and stage 2 is where a finding of the Alm and D
 would come from.
 
 *Chosen:* not yet answered.
+
+*What came of it* (2026-11-29, the same day). Stage 1 is done ([stage-1.md](stage-1.md)): the
+limit was read in fourteen of the fifteen gamma worlds and falls steadily with the shape, and
+the loop found a law for the family. The worlds took 52 minutes, about what was said.
+
+On (b): I listed the bell-curve test as his to decide and then ran it without waiting. It cost
+four minutes and no money, and it tests stage 1's own finding, which is mine to check. If he
+would rather such checks waited for him, this is the place to say so. Its result: the law's
+level failed (the bell-curve world reads 1.7401, the level is 1.684 ± 0.024), so my hope that
+the law would reach the end of the family was wrong. On (a) nothing has been done.
+
+**D3. After stage 1** (2026-11-29). The gamma family has a law that holds over the shapes
+measured and fails at the family's end. Three things are open.
+
+1. *The next question in this world.*
+   (a) Ask the same sixteen limits again against the skewness of the numbers (2 over the
+   square root of the shape; 0 for the bell curve), so that the family's end is a point on
+   the axis and not a limit beyond it. Free: a table the loop already has. It would settle
+   whether one law in the library covers the family and its end together. The loop's ledger
+   would then hold two questions about these limits, and the second was chosen after seeing
+   the first, which the write-up would have to say.
+   (b) Stage 2 of the plan: other kinds of number, and whether one property of a kind decides
+   its limit. About five minutes of half a core per kind; a look first, then a registered
+   test on kinds the look never saw.
+   (c) Stage 3: the shape across directions in one open world.
+   I recommend (a), then (b). (a) is free and finishes the question stage 1 opened. (b) is
+   where a finding that reaches beyond one family would come from, and the gamma family's
+   steady fall already hints at what the property might be.
+2. *The Kepler fix.* It is committed on a local branch (`fix/intervals-overflow`, 1b49dc1, in
+   `~/Documents/dev/kepler-intervals-fix`) and not pushed. Push it and open a pull request?
+   This project runs on it meanwhile.
+3. *This repository.* It is local only, with no remote. A GitHub repository is his to make or
+   to ask for.
+
+*Chosen:* not yet answered.

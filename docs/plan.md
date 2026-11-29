@@ -91,7 +91,8 @@ Each ends with the owner's go or stop.
 | 2 | Across kinds. Is there one property of a kind of number that decides its limit, as the expected smallest of four draws nearly does in the sister problem? | a look to choose the property, then a registered test on kinds the look never saw |
 | 3 | The shape proper. In one open world, how does the limit depend on the grid's proportions, from the thin strip (2, proved) to the square? | the loop's pre-registered predictions |
 
-Stage 0 was agreed as step 1 of the three and is under way. Stage 1 was agreed as step 2.
+Stage 0 was agreed as step 1 of the three and is done ([stage-0.md](stage-0.md)). Stage 1 was
+agreed as step 2 and is done ([stage-1.md](stage-1.md)); what it left open is D3.
 Stages 2 and 3 are my proposal for what follows and are not yet agreed. The owner's third
 step, the two-strings world, is logged as a separate project at his request
 ([next-projects.md](next-projects.md)).
