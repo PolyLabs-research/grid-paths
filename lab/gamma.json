@@ -1,0 +1,332 @@
+{
+ "worlds": [
+  {
+   "id": "gamma-00",
+   "world": "gamma",
+   "shape": 0.25,
+   "stream": 10011,
+   "verdict": "fragile",
+   "law": null,
+   "rounds": 2,
+   "runs": 1200,
+   "limit": 2.1269355732007944,
+   "limit_error": 0.011579826319721181,
+   "power": -0.5204945646846995,
+   "power_error": 0.0530219936990294,
+   "read": false
+  },
+  {
+   "id": "gamma-01",
+   "world": "gamma",
+   "shape": 0.3535533905932738,
+   "stream": 10012,
+   "verdict": "found",
+   "law": "shifted_power",
+   "rounds": 1,
+   "runs": 1100,
+   "limit": 2.0903316577239544,
+   "limit_error": 0.010067218264589069,
+   "power": -0.5868240772547756,
+   "power_error": 0.062257417983598615,
+   "read": true
+  },
+  {
+   "id": "gamma-02",
+   "world": "gamma",
+   "shape": 0.5,
+   "stream": 10013,
+   "verdict": "found",
+   "law": "shifted_power",
+   "rounds": 1,
+   "runs": 1100,
+   "limit": 2.0603983011818174,
+   "limit_error": 0.007603129138311108,
+   "power": -0.6431785064257839,
+   "power_error": 0.05482024893936161,
+   "read": true
+  },
+  {
+   "id": "gamma-03",
+   "world": "gamma",
+   "shape": 0.7071067811865476,
+   "stream": 10014,
+   "verdict": "found",
+   "law": "shifted_power",
+   "rounds": 1,
+   "runs": 1100,
+   "limit": 2.035168888219563,
+   "limit_error": 0.008798845211242681,
+   "power": -0.5883179089533039,
+   "power_error": 0.06154511256018837,
+   "read": true
+  },
+  {
+   "id": "gamma-04",
+   "world": "gamma",
+   "shape": 1.0,
+   "stream": 10015,
+   "verdict": "found",
+   "law": "shifted_power",
+   "rounds": 1,
+   "runs": 1100,
+   "limit": 1.9996212810015581,
+   "limit_error": 0.006684082444446143,
+   "power": -0.6749863112162999,
+   "power_error": 0.06069958499739453,
+   "read": true
+  },
+  {
+   "id": "gamma-05",
+   "world": "gamma",
+   "shape": 1.4142135623730951,
+   "stream": 10016,
+   "verdict": "found",
+   "law": "shifted_power",
+   "rounds": 1,
+   "runs": 1100,
+   "limit": 1.9659146714586282,
+   "limit_error": 0.005482773524728353,
+   "power": -0.7306726904704914,
+   "power_error": 0.06043164022084839,
+   "read": true
+  },
+  {
+   "id": "gamma-06",
+   "world": "gamma",
+   "shape": 2.0,
+   "stream": 10017,
+   "verdict": "found",
+   "law": "shifted_power",
+   "rounds": 1,
+   "runs": 1100,
+   "limit": 1.9402882959028716,
+   "limit_error": 0.005406439767416228,
+   "power": -0.7180519826726177,
+   "power_error": 0.05957740105672395,
+   "read": true
+  },
+  {
+   "id": "gamma-07",
+   "world": "gamma",
+   "shape": 2.8284271247461903,
+   "stream": 10018,
+   "verdict": "found",
+   "law": "shifted_power",
+   "rounds": 1,
+   "runs": 1100,
+   "limit": 1.9191077826700353,
+   "limit_error": 0.006356902358599922,
+   "power": -0.6145109776395141,
+   "power_error": 0.06226588481071717,
+   "read": true
+  },
+  {
+   "id": "gamma-08",
+   "world": "gamma",
+   "shape": 4.0,
+   "stream": 10019,
+   "verdict": "found",
+   "law": "shifted_power",
+   "rounds": 1,
+   "runs": 1100,
+   "limit": 1.8968783245278498,
+   "limit_error": 0.00581338559372814,
+   "power": -0.6537027187308679,
+   "power_error": 0.05863311844059773,
+   "read": true
+  },
+  {
+   "id": "gamma-09",
+   "world": "gamma",
+   "shape": 5.656854249492381,
+   "stream": 10020,
+   "verdict": "found",
+   "law": "shifted_power",
+   "rounds": 1,
+   "runs": 1100,
+   "limit": 1.8718887458219755,
+   "limit_error": 0.00480838301235415,
+   "power": -0.6832372518911355,
+   "power_error": 0.056613566583224736,
+   "read": true
+  },
+  {
+   "id": "gamma-10",
+   "world": "gamma",
+   "shape": 8.0,
+   "stream": 10021,
+   "verdict": "found",
+   "law": "shifted_power",
+   "rounds": 1,
+   "runs": 1100,
+   "limit": 1.8494452962930852,
+   "limit_error": 0.003685016241216347,
+   "power": -0.7889109538368062,
+   "power_error": 0.05315532874566019,
+   "read": true
+  },
+  {
+   "id": "gamma-11",
+   "world": "gamma",
+   "shape": 11.313708498984761,
+   "stream": 10022,
+   "verdict": "found",
+   "law": "shifted_power",
+   "rounds": 1,
+   "runs": 1100,
+   "limit": 1.839267772810355,
+   "limit_error": 0.004986831379002926,
+   "power": -0.6519654054918206,
+   "power_error": 0.05714329065074338,
+   "read": true
+  },
+  {
+   "id": "gamma-12",
+   "world": "gamma",
+   "shape": 16.0,
+   "stream": 10023,
+   "verdict": "found",
+   "law": "shifted_power",
+   "rounds": 1,
+   "runs": 1100,
+   "limit": 1.8259675452289645,
+   "limit_error": 0.005194728409061973,
+   "power": -0.635985588942591,
+   "power_error": 0.058255833865361165,
+   "read": true
+  },
+  {
+   "id": "gamma-13",
+   "world": "gamma",
+   "shape": 22.627416997969522,
+   "stream": 10024,
+   "verdict": "found",
+   "law": "shifted_power",
+   "rounds": 1,
+   "runs": 1100,
+   "limit": 1.8142145976615571,
+   "limit_error": 0.005279812337346276,
+   "power": -0.6384112846774718,
+   "power_error": 0.06103040464287399,
+   "read": true
+  },
+  {
+   "id": "gamma-14",
+   "world": "gamma",
+   "shape": 32.0,
+   "stream": 10025,
+   "verdict": "found",
+   "law": "shifted_power",
+   "rounds": 2,
+   "runs": 1200,
+   "limit": 1.802554806861691,
+   "limit_error": 0.00446742915240799,
+   "power": -0.6538864287912578,
+   "power_error": 0.05354988337860666,
+   "read": true
+  }
+ ],
+ "family": {
+  "id": "gamma-family",
+  "verdict": "found",
+  "law": "shifted_power",
+  "note": "shifted_power passed its held-out test; every other law was rejected",
+  "rows": 14,
+  "fits": {
+   "constant": {
+    "constants": {
+     "a": 1.891145945959453
+    },
+    "errors": {
+     "a": 0.0016111655196818931
+    }
+   },
+   "exponential": {
+    "constants": {
+     "a": 1.951672099083208,
+     "b": -0.003159558225498348
+    },
+    "errors": {
+     "a": 0.0023172193983093145,
+     "b": 8.293735514337453e-05
+    }
+   },
+   "exponential_area": {
+    "constants": {
+     "a": 1.9217456037191933,
+     "b": -7.832153570330649e-05
+    },
+    "errors": {
+     "a": 0.0019218657611298807,
+     "b": 2.5556121909025544e-06
+    }
+   },
+   "linear": {
+    "constants": {
+     "a": -0.005774026525372044,
+     "b": 1.9496703510035698
+    },
+    "errors": {
+     "a": 0.00015138496223049536,
+     "b": 0.002278151083910086
+    }
+   },
+   "logarithmic": {
+    "constants": {
+     "a": -0.06010387186928789,
+     "b": 1.9907582926514236
+    },
+    "errors": {
+     "a": 0.0012625133300228587,
+     "b": 0.0027177506108104566
+    }
+   },
+   "logistic": {
+    "constants": {
+     "c": 4682.6695597149655,
+     "k": -0.003160792074185847,
+     "x0": -2462.205935976682
+    },
+    "errors": {
+     "c": 23396534.50104514,
+     "k": 0.006269266188858346,
+     "x0": 1586288.0083470128
+    }
+   },
+   "power": {
+    "constants": {
+     "a": 1.991959199073843,
+     "b": -0.031841793166318515
+    },
+    "errors": {
+     "a": 0.0027342127389597365,
+     "b": 0.0006598384681621585
+    }
+   },
+   "relaxation": {
+    "constants": {
+     "a": 0.2588514454296023,
+     "c": 1.8175822239767796,
+     "tau": 3.246087357162319
+    },
+    "errors": {
+     "a": 0.006130290789838281,
+     "c": 0.002810652274124083,
+     "tau": 0.1760888690420051
+    }
+   },
+   "shifted_power": {
+    "constants": {
+     "a": 0.3089305709647801,
+     "b": -0.28370861324921154,
+     "c": 1.6844544189491304
+    },
+    "errors": {
+     "a": 0.02510450164679757,
+     "b": 0.031691461712168315,
+     "c": 0.024330834971464863
+    }
+   }
+  }
+ }
+}

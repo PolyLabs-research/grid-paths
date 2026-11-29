@@ -13,7 +13,7 @@ shifted_power passed, but the verdict flips without the 1 smallest (relaxation);
 | Laws considered | constant, logarithmic, linear, power, exponential, exponential_area, relaxation, logistic, shifted_power |
 | Code | commit `bf2b09ee79`; Python 3.13.14; kepler 0.1.0, numpy 2.5.5, scipy 1.18.1 |
 | Records | `records/gamma-00-0.jsonl` |
-| Questions in this ledger | 1 (this was number 1); every one asked is counted, since asking many questions turns up chance fits |
+| Questions in this ledger | 15 (this was number 1); every one asked is counted, since asking many questions turns up chance fits |
 | Runs of the experiment | 1,200 |
 
 ## The fit settings
@@ -37,8 +37,8 @@ best fit by BIC: shifted_power (r2=0.9870).
 
 | Law | ΔBIC | Constants | R² | Eligible |
 | --- | --- | --- | --- | --- |
-| shifted_power | 0 | c = 2.189 ± 0.068, a = -1.755 ± 0.63, b = -0.3706 ± 0.12 | 0.987 | yes |
-| relaxation | 5.1 | c = 2.059 ± 0.0072, a = -0.2626 ± 0.014, tau = 264.5 ± 32 | 0.9781 | yes |
+| shifted_power | 0 | a = -1.755 ± 0.63, b = -0.3706 ± 0.12, c = 2.189 ± 0.068 | 0.987 | yes |
+| relaxation | 5.1 | a = -0.2626 ± 0.014, c = 2.059 ± 0.0072, tau = 264.5 ± 32 | 0.9781 | yes |
 | logistic | 5.7 | c = 2.058 ± 0.007, k = 0.004012 ± 0.00048, x0 = -487.1 ± 68 | 0.9771 | yes |
 | logarithmic | 7.5 | a = 0.07706 ± 0.0033, b = 1.529 ± 0.019 | 0.9703 | yes |
 | power | 9.7 | a = 1.577 ± 0.015, b = 0.03881 ± 0.0016 | 0.9666 | yes |
@@ -111,8 +111,8 @@ The errors come from the scatter of the runs about their own setting's mean, poo
 
 | Law | ΔBIC | Constants |
 | --- | --- | --- |
-| shifted_power | 0 | c = 2.126 ± 0.012, a = -2.847 ± 0.64, b = -0.5213 ± 0.055 |
-| relaxation | 13 | c = 2.078 ± 0.0035, a = -0.2593 ± 0.0094, tau = 343.4 ± 25 |
+| shifted_power | 0 | a = -2.847 ± 0.64, b = -0.5213 ± 0.055, c = 2.126 ± 0.012 |
+| relaxation | 13 | a = -0.2593 ± 0.0094, c = 2.078 ± 0.0035, tau = 343.4 ± 25 |
 | logistic | 15 | c = 2.077 ± 0.0035, k = 0.003086 ± 0.00022, x0 = -639.4 ± 55 |
 
 ### Context: every law refitted to every setting
@@ -121,8 +121,8 @@ Not part of the verdict, which rests on the pre-registered predictions. It shows
 
 | Law | ΔBIC | Constants | Eligible |
 | --- | --- | --- | --- |
-| shifted_power | 0 | c = 2.126 ± 0.012, a = -2.847 ± 0.64, b = -0.5213 ± 0.055 | yes |
-| relaxation | 13 | c = 2.078 ± 0.0035, a = -0.2593 ± 0.0094, tau = 343.4 ± 25 | yes |
+| shifted_power | 0 | a = -2.847 ± 0.64, b = -0.5213 ± 0.055, c = 2.126 ± 0.012 | yes |
+| relaxation | 13 | a = -0.2593 ± 0.0094, c = 2.078 ± 0.0035, tau = 343.4 ± 25 | yes |
 | logistic | 15 | c = 2.077 ± 0.0035, k = 0.003086 ± 0.00022, x0 = -639.4 ± 55 | yes |
 | logarithmic | 100 | a = 0.05557 ± 0.0016, b = 1.648 ± 0.01 | yes |
 | power | 110 | a = 1.681 ± 0.0087, b = 0.02738 ± 0.00079 | yes |
@@ -156,8 +156,8 @@ best fit by BIC: shifted_power (r2=0.9902).
 
 | Law | ΔBIC | Constants | R² | Eligible |
 | --- | --- | --- | --- | --- |
-| shifted_power | 0 | c = 2.126 ± 0.012, a = -2.847 ± 0.64, b = -0.5213 ± 0.055 | 0.9902 | yes |
-| relaxation | 13 | c = 2.078 ± 0.0035, a = -0.2593 ± 0.0094, tau = 343.4 ± 25 | 0.9805 | yes |
+| shifted_power | 0 | a = -2.847 ± 0.64, b = -0.5213 ± 0.055, c = 2.126 ± 0.012 | 0.9902 | yes |
+| relaxation | 13 | a = -0.2593 ± 0.0094, c = 2.078 ± 0.0035, tau = 343.4 ± 25 | 0.9805 | yes |
 | logistic | 15 | c = 2.077 ± 0.0035, k = 0.003086 ± 0.00022, x0 = -639.4 ± 55 | 0.9792 | yes |
 | logarithmic | 100 | a = 0.05557 ± 0.0016, b = 1.648 ± 0.01 | 0.9135 | yes |
 | power | 110 | a = 1.681 ± 0.0087, b = 0.02738 ± 0.00079 | 0.9053 | yes |
@@ -208,8 +208,8 @@ The errors come from the scatter of the runs about their own setting's mean, poo
 
 | Law | ΔBIC | Constants |
 | --- | --- | --- |
-| shifted_power | 0 | c = 2.127 ± 0.012, a = -2.85 ± 0.61, b = -0.5205 ± 0.053 |
-| relaxation | 14 | c = 2.077 ± 0.003, a = -0.2588 ± 0.0091, tau = 339.1 ± 23 |
+| shifted_power | 0 | a = -2.85 ± 0.61, b = -0.5205 ± 0.053, c = 2.127 ± 0.012 |
+| relaxation | 14 | a = -0.2588 ± 0.0091, c = 2.077 ± 0.003, tau = 339.1 ± 23 |
 | logistic | 16 | c = 2.076 ± 0.003, k = 0.003126 ± 0.00021, x0 = -631.7 ± 52 |
 | logarithmic | 110 | a = 0.05614 ± 0.0015, b = 1.645 ± 0.0098 |
 | power | 120 | a = 1.678 ± 0.0083, b = 0.02768 ± 0.00074 |
@@ -220,8 +220,8 @@ Not part of the verdict, which rests on the pre-registered predictions. It shows
 
 | Law | ΔBIC | Constants | Eligible |
 | --- | --- | --- | --- |
-| shifted_power | 0 | c = 2.127 ± 0.012, a = -2.85 ± 0.61, b = -0.5205 ± 0.053 | yes |
-| relaxation | 14 | c = 2.077 ± 0.003, a = -0.2588 ± 0.0091, tau = 339.1 ± 23 | yes |
+| shifted_power | 0 | a = -2.85 ± 0.61, b = -0.5205 ± 0.053, c = 2.127 ± 0.012 | yes |
+| relaxation | 14 | a = -0.2588 ± 0.0091, c = 2.077 ± 0.003, tau = 339.1 ± 23 | yes |
 | logistic | 16 | c = 2.076 ± 0.003, k = 0.003126 ± 0.00021, x0 = -631.7 ± 52 | yes |
 | logarithmic | 110 | a = 0.05614 ± 0.0015, b = 1.645 ± 0.0098 | yes |
 | power | 120 | a = 1.678 ± 0.0083, b = 0.02768 ± 0.00074 | yes |
