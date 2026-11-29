@@ -2,6 +2,9 @@ version = 1
 revision = 3
 requires-python = ">=3.12"
 
+[manifest]
+overrides = [{ name = "kepler", git = "file:///home/michael/Documents/dev/kepler?rev=1b49dc1fcbe9800803c759b88cb3922f39b90077" }]
+
 [[package]]
 name = "colorama"
 version = "0.4.6"
@@ -30,7 +33,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "numpy", specifier = ">=1.26" },
-    { name = "research-loop", editable = "/home/michael/Documents/dev/research-loop" },
+    { name = "research-loop", git = "file:///home/michael/Documents/dev/research-loop?rev=79aea865aac0c8096674b6797a5788900945ce67" },
     { name = "scipy", specifier = ">=1.10" },
 ]
 
@@ -52,7 +55,7 @@ wheels = [
 [[package]]
 name = "kepler"
 version = "0.1.0"
-source = { git = "https://github.com/PolyLabs-research/kepler?rev=7a84849140b965f67978a2b65ae8bf52f2d58484#7a84849140b965f67978a2b65ae8bf52f2d58484" }
+source = { git = "file:///home/michael/Documents/dev/kepler?rev=1b49dc1fcbe9800803c759b88cb3922f39b90077#1b49dc1fcbe9800803c759b88cb3922f39b90077" }
 dependencies = [
     { name = "numpy" },
     { name = "scipy" },
@@ -187,24 +190,11 @@ wheels = [
 [[package]]
 name = "research-loop"
 version = "0.1.0"
-source = { editable = "/home/michael/Documents/dev/research-loop" }
+source = { git = "file:///home/michael/Documents/dev/research-loop?rev=79aea865aac0c8096674b6797a5788900945ce67#79aea865aac0c8096674b6797a5788900945ce67" }
 dependencies = [
     { name = "kepler" },
     { name = "numpy" },
     { name = "scipy" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "kepler", git = "https://github.com/PolyLabs-research/kepler?rev=7a84849140b965f67978a2b65ae8bf52f2d58484" },
-    { name = "numpy", specifier = ">=1.26" },
-    { name = "scipy", specifier = ">=1.10" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=8.0" },
-    { name = "ruff", specifier = ">=0.6" },
 ]
 
 [[package]]

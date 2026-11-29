@@ -12,10 +12,24 @@ dependencies = [
 [dependency-groups]
 dev = ["pytest>=8.0", "ruff>=0.6"]
 
-# Every ledger entry records the versions actually installed, so changing a pin never changes
-# what an old result means.
+# Both are pinned to commits, read from the local repositories, so that work going on in those
+# checkouts cannot change what runs here. (Until 2026-11-29 18:25 research-loop was a live
+# editable install of its checkout; another session edited that checkout during stage 1, see
+# docs/stage-1.md.)
+#
+# research-loop: its main, 79aea86, which every question here has been asked on.
 [tool.uv.sources]
-research-loop = { path = "/home/michael/Documents/dev/research-loop", editable = true }
+research-loop = { git = "file:///home/michael/Documents/dev/research-loop", rev = "79aea865aac0c8096674b6797a5788900945ce67" }
+
+# Kepler: a local fix, not yet pushed (branch fix/intervals-overflow, 1b49dc1, one commit on
+# Kepler's main ad27937). Without it a table question offered a law whose amplitude the data
+# do not pin down ends in an OverflowError. Stage 0 and the fifteen gamma worlds were asked on
+# research-loop's own pin, 7a84849. Drop the override once the fix is merged and research-loop
+# is pinned to it.
+[tool.uv]
+override-dependencies = [
+    "kepler @ git+file:///home/michael/Documents/dev/kepler@1b49dc1fcbe9800803c759b88cb3922f39b90077",
+]
 
 # The world itself (src/gridpaths) is installed with the project, so that an experiment file
 # beside a question can `import gridpaths` wherever `lab` is run from.
