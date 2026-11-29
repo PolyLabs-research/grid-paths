@@ -146,4 +146,6 @@ free, and if the errors can honestly be narrowed every test gets sharper.
 I recommend (a), then (c). (a) is cheap and it is where the hazard rule could fail. If the
 rule survives it, (c) is worth doing before anything more is built on it.
 
-*Chosen:* not yet answered.
+*Chosen:* (2026-11-29) "Agree on a to d". All four. The order is mine: (c) the literature
+search set going at once, since it runs beside everything else; (d) next, because it is free
+and bears on how sharp the other tests are; then (a); then (b).

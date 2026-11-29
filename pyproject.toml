@@ -21,14 +21,17 @@ dev = ["pytest>=8.0", "ruff>=0.6"]
 [tool.uv.sources]
 research-loop = { git = "file:///home/michael/Documents/dev/research-loop", rev = "79aea865aac0c8096674b6797a5788900945ce67" }
 
-# Kepler: a local fix, not yet pushed (branch fix/intervals-overflow, 1b49dc1, one commit on
-# Kepler's main ad27937). Without it a table question offered a law whose amplitude the data
-# do not pin down ends in an OverflowError. Stage 0 and the fifteen gamma worlds were asked on
-# research-loop's own pin, 7a84849. Drop the override once the fix is merged and research-loop
-# is pinned to it.
+# Kepler: its fix to intervals(), commit 1b49dc1, merged into Kepler's main on 2026-11-29 as
+# pull request 11. Without it a table question offered a law whose amplitude the data do not
+# pin down ends in an OverflowError. Stage 0 and the fifteen gamma worlds were asked on
+# research-loop's own pin of that day, 7a84849; everything since on this commit, which
+# changes nothing but the top of such an interval. Kepler and research-loop have both moved
+# on since (research-loop now fits scatter that varies with x by default). They are held
+# here at the commits the instrument was checked on: moving either is a change to the
+# instrument and needs stage 0 again.
 [tool.uv]
 override-dependencies = [
-    "kepler @ git+file:///home/michael/Documents/dev/kepler@1b49dc1fcbe9800803c759b88cb3922f39b90077",
+    "kepler @ git+https://github.com/PolyLabs-research/kepler@1b49dc1fcbe9800803c759b88cb3922f39b90077",
 ]
 
 # The world itself (src/gridpaths) is installed with the project, so that an experiment file

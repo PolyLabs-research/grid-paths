@@ -3,7 +3,7 @@ revision = 3
 requires-python = ">=3.12"
 
 [manifest]
-overrides = [{ name = "kepler", git = "file:///home/michael/Documents/dev/kepler?rev=1b49dc1fcbe9800803c759b88cb3922f39b90077" }]
+overrides = [{ name = "kepler", git = "https://github.com/PolyLabs-research/kepler?rev=1b49dc1fcbe9800803c759b88cb3922f39b90077" }]
 
 [[package]]
 name = "colorama"
@@ -55,7 +55,7 @@ wheels = [
 [[package]]
 name = "kepler"
 version = "0.1.0"
-source = { git = "file:///home/michael/Documents/dev/kepler?rev=1b49dc1fcbe9800803c759b88cb3922f39b90077#1b49dc1fcbe9800803c759b88cb3922f39b90077" }
+source = { git = "https://github.com/PolyLabs-research/kepler?rev=1b49dc1fcbe9800803c759b88cb3922f39b90077#1b49dc1fcbe9800803c759b88cb3922f39b90077" }
 dependencies = [
     { name = "numpy" },
     { name = "scipy" },
