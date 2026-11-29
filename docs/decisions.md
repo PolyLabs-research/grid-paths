@@ -137,8 +137,11 @@ hazard rule.
 It leaves the question of what decides the limit where it stands.
 (c) Stop measuring and get outside eyes on the hazard rule: a proper search of the
 literature, and perhaps a note to someone who works on this model. Free.
-(d) Tighten the instrument first. The stated errors look about half again too wide (stage 0
-and stage 1 both show it). Sizing that on the twin is free; using it would sharpen every test.
+(d) Look into the instrument's errors first. On real grids the limits scatter less than their
+stated errors allow (stage 0's ten solved worlds, stage 1's fits, and the eight worlds of
+stage 2 beside the gamma curve all show it), which suggests the errors are too wide by
+something like half; the twin's 100 askings did not show it. Finding out which is right is
+free, and if the errors can honestly be narrowed every test gets sharper.
 
 I recommend (a), then (c). (a) is cheap and it is where the hazard rule could fail. If the
 rule survives it, (c) is worth doing before anything more is built on it.
