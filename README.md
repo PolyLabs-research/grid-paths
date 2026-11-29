@@ -1,0 +1,60 @@
+# What shape does a best-path world have?
+
+A small simulated world with an open problem in it, studied with the research loop (`lab`).
+
+**The world.** A grid whose cells each hold a random number. A path crosses it from one corner
+to the opposite one, stepping only right or up, and collects the numbers it visits. The
+quantity is the best total any path can collect. How that grows with the grid, in each
+direction of travel, is the world's shape.
+
+**The open problem.** The shape is known exactly for two kinds of random number (exponential
+and geometric) and for no other. Put in this project's terms: level the numbers to average 0
+and spread 1, and divide the best total by the square root of the grid's area. Call that the
+grid's reading. In the two solved worlds the reading settles to exactly 2 as the grid grows,
+in every direction. For any other kind of number it is known to settle to 2 only for a grid
+that is a thin strip. What it settles to for a square grid, with uniform numbers or coin
+flips or anything else, nobody knows.
+
+**The aim.** A law: how the reading's limit depends on a property of the numbers in the grid.
+A law found here would be a conjecture, not a proof.
+
+Started 2026-11-29. The work follows a fixed loop (`CLAUDE.md`): a first look that claims
+nothing, predictions written to a ledger before the data that tests them is read, one run,
+and a verdict by a rule fixed beforehand. `lab verify` checks the order.
+
+**Picking this up?** [docs/STATUS.md](docs/STATUS.md) says where things stand.
+
+## Findings so far
+
+| Finding | Status | Write-up | Study |
+| --- | --- | --- | --- |
+| *none yet* | | | |
+
+Status is one of: **registered, held** (n of m predictions) · **registered, failed** ·
+**exploratory** (a look: nothing registered) · **a reading** (reasoning beyond what was run).
+
+## Where things are
+
+- `src/gridpaths/`: the world (`world.py`), the kinds of number (`kinds.py`), and an exact
+  second implementation of the exponential world that needs no grid (`twin.py`)
+- `tests/`: the world against the plain rule, against every path listed out, against its twin
+  and against what is known of the solved kinds
+- `docs/plan.md`: the plan and its stages
+- `docs/decisions.md`: the decisions log (D1, D2, ...)
+- `docs/next-projects.md`: other open worlds, logged as projects that could follow this one
+- `docs/data.md`: how runs are generated and told apart
+- `data/ledger.jsonl`: the random streams claimed by runs on the record
+- `studies/`: one folder per registered study, each with its look, its study and its ledger
+- `questions/`, `lab/`: questions put straight to the discovery loop, and its ledger
+
+## Setting up
+
+```
+uv sync
+uv run pytest -q
+uv run lab status
+uv run lab verify
+```
+
+This machine is shared and overheats under load: run anything longer than a few seconds as
+one throttled process (docs/STATUS.md, "Things that bite").
