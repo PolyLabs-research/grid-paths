@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from gridpaths import kind
-from gridpaths.properties import hazard, properties, skewness
+from gridpaths.properties import hazard, kurtosis, properties, skewness
 
 CASES = [
     ("exponential", {}),
@@ -121,3 +121,40 @@ def test_exact_skewness_matches_a_large_sample(name, settings):
     numbers = kind(name).levelled(np.random.default_rng(37), 4_000_000, **settings)
     bound = 0.4 if name == "lomax" else 0.05
     assert np.mean(numbers**3) == pytest.approx(skewness(name, **settings), abs=bound)
+
+
+NEWER = [
+    ("triangular", {}),
+    ("logistic", {}),
+    ("laplace", {}),
+    ("lognormal", {"sigma": 0.5}),
+    ("gumbel", {}),
+    ("half_normal", {}),
+    ("beta", {"a": 2.0, "b": 5.0}),
+    ("beta", {"a": 5.0, "b": 2.0}),
+    ("bernoulli", {"p": 0.1}),
+    ("poisson", {"mean": 0.15}),
+    ("negative_binomial", {"r": 2.0, "q": 0.1}),
+    ("weibull", {"c": 1.5}),
+    ("mixed_exponential", {"p": 0.5, "ratio": 4.0}),
+]
+
+
+@pytest.mark.parametrize("name, settings", NEWER)
+def test_average_spread_skewness_and_kurtosis_match_a_large_sample(name, settings):
+    """Four million numbers. The bounds are several standard errors of each sample moment for
+    these kinds; the lognormal and the sparse whole-number kinds have the roughest fourth
+    moments, hence the bounds that scale with the kurtosis itself."""
+    numbers = kind(name).levelled(np.random.default_rng(43), 4_000_000, **settings)
+    assert abs(numbers.mean()) < 0.005
+    assert abs(numbers.std() - 1.0) < 0.01
+    assert np.mean(numbers**3) == pytest.approx(skewness(name, **settings), abs=0.05)
+    exact = kurtosis(name, **settings)
+    assert np.mean(numbers**4) - 3.0 == pytest.approx(exact, abs=0.05 + 0.05 * abs(exact))
+
+
+def test_hazard_directions_of_the_newer_kinds():
+    for name in ("triangular", "logistic", "laplace", "gumbel", "half_normal"):
+        assert hazard(name) == "rising"
+    assert hazard("beta", a=2, b=5) == "rising" and hazard("beta", a=0.5, b=0.5) == "mixed"
+    assert hazard("lognormal", sigma=0.5) == "mixed"

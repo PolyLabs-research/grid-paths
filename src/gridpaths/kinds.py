@@ -100,6 +100,16 @@ def _negative_binomial(rng, size, r, q):
     return rng.negative_binomial(r, 1.0 - q, size).astype(float)
 
 
+def _lognormal(rng, size, sigma):
+    _need(sigma > 0, "lognormal: sigma must be positive")
+    return rng.lognormal(0.0, sigma, size)
+
+
+def _beta(rng, size, a, b):
+    _need(a > 0 and b > 0, "beta: a and b must be positive")
+    return rng.beta(a, b, size)
+
+
 def _poisson(rng, size, mean):
     _need(mean > 0, "poisson: mean must be positive")
     return rng.poisson(mean, size).astype(float)
@@ -187,6 +197,57 @@ KINDS: dict[str, Kind] = {
             mean=lambda r, q: r * q / (1.0 - q),
             spread=lambda r, q: math.sqrt(r * q) / (1.0 - q),
             settings=("r", "q"),
+        ),
+        Kind(
+            "triangular",
+            "between -1 and 1, likeliest at 0, thinning in straight lines to the ends",
+            draw=lambda rng, size: rng.triangular(-1.0, 0.0, 1.0, size),
+            mean=lambda: 0.0,
+            spread=lambda: 1.0 / math.sqrt(6.0),
+        ),
+        Kind(
+            "logistic",
+            "bell-shaped with heavier tails: the chance of exceeding w is 1/(1 + exp(w))",
+            draw=lambda rng, size: rng.logistic(0.0, 1.0, size),
+            mean=lambda: 0.0,
+            spread=lambda: math.pi / math.sqrt(3.0),
+        ),
+        Kind(
+            "laplace",
+            "two exponential tails back to back: density exp(-|w|)/2",
+            draw=lambda rng, size: rng.laplace(0.0, 1.0, size),
+            mean=lambda: 0.0,
+            spread=lambda: math.sqrt(2.0),
+        ),
+        Kind(
+            "lognormal",
+            "the exponential of a bell-curve number of spread sigma",
+            draw=_lognormal,
+            mean=lambda sigma: math.exp(sigma**2 / 2.0),
+            spread=lambda sigma: math.sqrt((math.exp(sigma**2) - 1.0) * math.exp(sigma**2)),
+            settings=("sigma",),
+        ),
+        Kind(
+            "gumbel",
+            "the largest of many: the chance of staying under w is exp(-exp(-w))",
+            draw=lambda rng, size: rng.gumbel(0.0, 1.0, size),
+            mean=lambda: 0.5772156649015329,
+            spread=lambda: math.pi / math.sqrt(6.0),
+        ),
+        Kind(
+            "half_normal",
+            "the size of a bell-curve number, without its sign",
+            draw=lambda rng, size: np.abs(rng.standard_normal(size)),
+            mean=lambda: math.sqrt(2.0 / math.pi),
+            spread=lambda: math.sqrt(1.0 - 2.0 / math.pi),
+        ),
+        Kind(
+            "beta",
+            "between 0 and 1: density w**(a - 1) * (1 - w)**(b - 1)",
+            draw=_beta,
+            mean=lambda a, b: a / (a + b),
+            spread=lambda a, b: math.sqrt(a * b / (a + b + 1.0)) / (a + b),
+            settings=("a", "b"),
         ),
         Kind(
             "poisson",

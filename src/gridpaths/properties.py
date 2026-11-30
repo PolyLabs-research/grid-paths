@@ -73,10 +73,66 @@ def properties(name: str, **settings) -> dict:
     raise ValueError(f"no exact properties are written down for the kind {name!r}")
 
 
+def kurtosis(name: str, **settings) -> float:
+    """The kurtosis (less the bell curve's 3) of a kind, exactly, for the kinds where it is
+    written down here."""
+    if name in ("exponential", "geometric", "gamma", "normal", "uniform"):
+        return properties(name, **settings)["kurtosis"]
+    table = {"triangular": -0.6, "logistic": 1.2, "laplace": 3.0, "gumbel": 2.4}
+    if name in table:
+        return table[name]
+    if name == "half_normal":
+        return 8.0 * (math.pi - 3.0) / (math.pi - 2.0) ** 2
+    if name == "bernoulli":
+        p = settings["p"]
+        return (1.0 - 6.0 * p * (1.0 - p)) / (p * (1.0 - p))
+    if name == "poisson":
+        return 1.0 / settings["mean"]
+    if name == "negative_binomial":
+        r, q = settings["r"], settings["q"]
+        return 6.0 / r + (1.0 - q) ** 2 / (r * q)
+    if name == "lognormal":
+        w = math.exp(settings["sigma"] ** 2)
+        return w**4 + 2.0 * w**3 + 3.0 * w**2 - 6.0
+    if name == "beta":
+        a, b = settings["a"], settings["b"]
+        top = 6.0 * ((a - b) ** 2 * (a + b + 1.0) - a * b * (a + b + 2.0))
+        return top / (a * b * (a + b + 2.0) * (a + b + 3.0))
+    if name == "lomax":
+        alpha = settings["alpha"]
+        if alpha <= 4:
+            raise ValueError("lomax: the kurtosis is finite only for alpha above 4")
+        top = 6.0 * (alpha**3 + alpha**2 - 6.0 * alpha - 2.0)
+        return top / (alpha * (alpha - 3.0) * (alpha - 4.0))
+    if name == "weibull":
+        c = settings["c"]
+        m1, m2, m3, m4 = (math.gamma(1.0 + i / c) for i in (1, 2, 3, 4))
+    elif name == "mixed_exponential":
+        p, ratio = settings["p"], settings["ratio"]
+        m1, m2, m3, m4 = (math.factorial(n) * (p * ratio**n + (1.0 - p)) for n in (1, 2, 3, 4))
+    else:
+        raise ValueError(f"the kurtosis of the kind {name!r} is not written down")
+    variance = m2 - m1**2
+    fourth = m4 - 4.0 * m1 * m3 + 6.0 * m1**2 * m2 - 3.0 * m1**4
+    return fourth / variance**2 - 3.0
+
+
 def skewness(name: str, **settings) -> float:
     """The skewness of any kind in `gridpaths.kinds`, exactly."""
     if name in ("exponential", "geometric", "gamma", "normal", "uniform"):
         return properties(name, **settings)["skewness"]
+    if name in ("triangular", "logistic", "laplace"):
+        return 0.0
+    if name == "gumbel":
+        return 12.0 * math.sqrt(6.0) * 1.2020569031595942 / math.pi**3  # with zeta(3)
+    if name == "half_normal":
+        return math.sqrt(2.0) * (4.0 - math.pi) / (math.pi - 2.0) ** 1.5
+    if name == "lognormal":
+        w = math.exp(settings["sigma"] ** 2)
+        return (w + 2.0) * math.sqrt(w - 1.0)
+    if name == "beta":
+        a, b = settings["a"], settings["b"]
+        return 2.0 * (b - a) * math.sqrt(a + b + 1.0) / ((a + b + 2.0) * math.sqrt(a * b))
     if name == "bernoulli":
         p = settings["p"]
         return (1.0 - 2.0 * p) / math.sqrt(p * (1.0 - p))
@@ -106,8 +162,16 @@ def hazard(name: str, **settings) -> str:
     """The direction of a kind's hazard: "level", "rising", "falling" or "mixed"."""
     if name in ("exponential", "geometric"):
         return "level"
-    if name in ("normal", "uniform", "poisson", "bernoulli"):
+    if name in ("normal", "uniform", "poisson", "bernoulli", "triangular", "logistic", "gumbel",
+                "half_normal"):  # fmt: skip
         return "rising"
+    if name == "laplace":
+        return "rising"  # it rises up to 0 and is level from there on: it never falls
+    if name == "lognormal":
+        return "mixed"  # it rises and then falls
+    if name == "beta":
+        # a density on an interval whose logarithm is concave has a rising hazard
+        return "rising" if settings["a"] >= 1 and settings["b"] >= 1 else "mixed"
     if name in ("lomax", "mixed_exponential"):
         return "falling"  # a mixture of exponential kinds, each with a level hazard
     knob = {"gamma": "shape", "weibull": "c", "negative_binomial": "r"}.get(name)
