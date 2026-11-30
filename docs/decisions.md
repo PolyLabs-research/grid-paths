@@ -350,3 +350,36 @@ recommendation of (a) was right that it was cheap (25 minutes of runs) and that 
 find something on a question the literature asks; I had hoped for an exact form, and it is
 not one. (b) is next.
 
+*What came of it* (2026-11-30, (b)). [stage-6.md](stage-6.md), `studies/rounding`, 11 of 13
+held. Rounding a continuous kind to whole numbers hardly moves its limit and moves its
+skewness, so rounded kinds land below the continuous skewness curve every time: the "low"
+reading of whole-number kinds is mostly the ruler. That rounding raises falling-hazard kinds
+failed for both fresh kinds; it lowers rising-hazard ones. I had described (b) as working
+along a family with the tie-aware argument; the look went to rounding families directly and
+measured, which answered the question more plainly, and the tie-aware argument was not used.
+D7 is done.
+
+**D8. After stage 6** (2026-11-30). The questions this project set itself have answers, some
+registered, some partial. What is open, cheapest first. None costs money.
+
+(a) *A licence for the public repository.* It is public with no licence, so it may be read
+but not reused. Apache-2.0 matches his `the_organisation`; MIT or CC-BY are the usual
+others for research. His to choose; five minutes.
+(b) *Make it installable by others.* `pyproject.toml` reads research-loop from a path on this
+machine. Pointing it at the GitHub repository at the same commit changes no code, but that
+repository is private, so this only helps once research-loop is public too, which is his
+call (and touches the session working on research-loop).
+(c) *The thin end*, waiting since D6: a registered test of the square-root departure from 2 on
+thin grids, and the repeat of stage 3b's claim M5. About an hour.
+(d) *What some best path collects in the geometric world*, and why the leftmost path's form
+leans at 0: its j² coefficient is known, its other two are not. A look across q of how they
+move, about an hour.
+(e) *The note.* On hold by his word. It now has stages 4b and 5; stages 5b and 6 could go in.
+His to say.
+(f) *A summary for readers of the public repository*: one page, in plain words, of what was
+found and how sure each finding is, ahead of the stage-by-stage write-ups. Half an hour.
+
+I recommend (a) and (f) now, since the repository is public and a reader landing on it has
+fifteen write-ups and no way in, then (c), the oldest open question and the one with a
+registered prediction already shaped.
+

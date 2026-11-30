@@ -5,7 +5,7 @@ established, what is open, and how to carry on. Brought up to date at the end of
 
 ## In one paragraph
 
-Stages 0 to 5b are done (2026-11-29 and 30). The instrument reads solved worlds right, and a
+Stages 0 to 6 are done (2026-11-29 and 30). The instrument reads solved worlds right, and a
 limit four times sharper than the loop's has been checked and is now the one quoted. Across
 45 unsolved kinds on the square (some in up to fifteen further directions) and the solved
 worlds: the direction of a kind's hazard says which side of 2 its world reads (42 kinds,
@@ -21,12 +21,14 @@ the solved one (stage 4b, registered, 9 of 9). In whole-number worlds, where bes
 tie, the same argument works through the cells on some best path, not through any one best
 path (stage 5, registered, 12 of 12), resting on an exact identity proved here. What the
 geometric world's best path collects, which the literature asks, has a close form here with
-nothing fitted, good to about 1% but not exact (stage 5b, 3 of 4 registered fits). Nothing
+nothing fitted, good to about 1% but not exact (stage 5b, 3 of 4 registered fits). Why
+whole-number kinds read below the skewness curve is mostly the ruler: rounding a kind to
+whole numbers hardly moves its limit but moves its skewness (stage 6, 11 of 13). Nothing
 found in the literature
 states the hazard rule or the formula. A note to a specialist is drafted and on hold by
 the owner's word (D5, D7). The repository is public since 2026-11-30 (D7). D6's (a) and (b)
-are done (stages 4b and 5); D7 (a), a form for what the geometric world's best paths
-collect, is done (stage 5b); D7 (b), why whole-number kinds read lower, is next.
+are done (stages 4b and 5); D7's (a) and (b) are done (stages 5b and 6). What comes next is
+his choice (D8 in docs/decisions.md).
 
 ## How to resume
 
@@ -105,6 +107,10 @@ collect, is done (stage 5b); D7 (b), why whole-number kinds read lower, is next.
   the total and the known average. Held at fresh q = 0.3, 0.58, 0.72; **failed** at 0.42; the
   misses lean one way, so it is good to about 1% and not exact. The j² coefficient held for
   some best path at all four.
+- **Rounding to whole numbers moves the limit little and the skewness a lot** (registered,
+  11 of 13; `studies/rounding`, docs/stage-6.md): every rounded kind falls further below
+  the continuous skewness curve; the exponential does not move; rising hazards move down.
+  **Failed:** that falling hazards move up (0 of 2 fresh kinds).
 - **An exact identity for whole-number kinds** (proved; `gridpaths.ties`, tests): the cells
   of number j + 1 that every best path uses are, on average, P(j + 1) / P(j) times the cells
   of number j on some best path.
@@ -172,7 +178,7 @@ collect, is done (stage 5b); D7 (b), why whole-number kinds read lower, is next.
 
 ## Open
 
-- D7 (b), next: why whole-number kinds read below continuous ones of the same skewness.
+- D8 in docs/decisions.md: what follows stage 6. Not yet answered.
 - **The note is on hold**, by the owner's word (D5, D7). `docs/note-draft.md` is kept up to
   date and has not been sent to anyone. Do not send it until he says so.
 - **The repository is public** (D7, 2026-11-30), with no licence file; a licence is his to
