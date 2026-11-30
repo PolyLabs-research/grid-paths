@@ -1,0 +1,12 @@
+# Written by gridpaths.asking.
+id = "n-turned"
+x = "u, the same for a grid on its side"
+y = "limit of the reading"
+laws = ["constant", "logarithmic", "linear", "power", "exponential", "exponential_area", "relaxation", "logistic", "shifted_power"]
+
+[experiment]
+kind = "table"
+table = "n-turned.csv"
+x_column = "x"
+y_column = "limit"
+y_err_column = "error"
