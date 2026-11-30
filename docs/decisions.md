@@ -274,3 +274,14 @@ world the formula reduces to the skewness, limit = 2 + (skewness − 2) / 12, wh
 4 back to stage 2b. Neither changes my recommendation of (a), then (b). Both make the note
 of (e) stronger than it was when D5 put it on hold; it is still on hold.
 
+*Chosen:* (2026-11-30) "carry on as you propose, as you say the additional test may help,
+merge."
+
+*How I read it.* (a), then (b), as recommended. The note stays on hold until (a) is in,
+since that test may strengthen it or limit it; it is still not to be sent without his word,
+and the repository stays private. (f): merge `own-laws` into research-loop's main. Done the
+same day: merged as a2b82f3 with a test that an own law goes through research-loop's new
+comparison of groups (09125cc), and the stray lock file the branch carried taken out
+(8ac861e); 70 tests pass. Not pushed: research-loop's main reads Kepler from a local branch
+that is waiting on his word in another session, and pushing main is part of that.
+
