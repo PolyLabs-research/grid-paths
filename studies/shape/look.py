@@ -17,7 +17,7 @@ the side of the square of the same area. The limit is read with the power fixed
 
 **What it showed** (2026-11-30).
 
-| Rows over columns | Rows at side 100 | Average | Spread | Stated error | Misses (rms) | Spread's power |
+| Proportion | Rows at side 100 | Average | Spread | Stated error | Misses (rms) | Spread power |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1/4 | 50 | 2.0001 | 0.0019 | 0.0018 | 1.03 | -0.660 |
 | 1/16 | 25 | 2.0004 | 0.0020 | 0.0022 | 0.93 | -0.663 |
