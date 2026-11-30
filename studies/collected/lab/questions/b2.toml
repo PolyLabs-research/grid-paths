@@ -1,0 +1,12 @@
+# Written by gridpaths.asking.
+id = "b2"
+x = "side of the grid"
+y = "reading"
+fit_at = [100, 150, 200, 300, 400, 600, 800, 1200]
+heldout_pool = [1600, 2400, 3200, 4800]
+repeats = 200
+laws = ["constant", "logarithmic", "linear", "power", "exponential", "exponential_area", "relaxation", "logistic", "shifted_power"]
+
+[experiment]
+kind = "function"
+function = "b2.py:run"
