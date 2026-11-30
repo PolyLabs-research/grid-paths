@@ -36,6 +36,15 @@ and a verdict by a rule fixed beforehand. `lab verify` checks the order.
 | No plain property of the numbers decides the limit: geometric worlds differ in skewness, kurtosis and the larger of two and all read 2, where gamma worlds with the same values read 4 to 9 errors higher | **a reading** of registered results (stages 0 and 1) | [docs/stage-2.md](docs/stage-2.md) | `studies/hazard/look.py` |
 | The direction of a kind's hazard says which side of 2 its world reads: falling, above; rising, below; no memory, exactly 2. Nine kinds never simulated before, from five families | **registered, held** (10 of 10) | [docs/stage-2.md](docs/stage-2.md) | `studies/hazard` |
 | The eight new kinds with a rising or falling hazard all sit within one error of the gamma family's curve against skewness | **exploratory** (seen after the verdict; the geometric worlds break it) | [docs/stage-2.md](docs/stage-2.md) | `studies/hazard/after.py` |
+| The limits' errors: the loop's are about a fifth too wide; a limit with the power of the approach fixed is four times sharper and honest, and the power it assumes is borne out by the spread of the readings in 22 unsolved worlds | **registered, held** (8 of 8) | [docs/errors.md](docs/errors.md) | `studies/errors` |
+| The hazard rule on its hardest cases: four sparse whole-number kinds with a rising hazard and a skewness above 2 all read below 2. Two published answers reproduced (fair coin 1.6394; p = 0.8 coin 1.0000) | **registered, held** | [docs/stage-2b.md](docs/stage-2b.md) | `studies/rivals` |
+| For continuous kinds that lean right, skewness predicts the limit: four kinds placed on the gamma family's curve in advance landed within 0.003 | **registered, held** (4 of 4) | [docs/stage-2b.md](docs/stage-2b.md) | `studies/rivals` |
+| At skewness 0 the tails decide: five kinds read in the order of their tails, 1.7254 to 1.7561 | **registered, held**; that they all read as the bell curve does, **registered, failed** (2 of 4) | [docs/stage-2b.md](docs/stage-2b.md) | `studies/rivals` |
+| Whole-number kinds read below continuous kinds of the same skewness | **exploratory** | [docs/stage-2b.md](docs/stage-2b.md) | `studies/rivals/look.py` |
+| The shape: in three unsolved worlds the limit moves steadily toward 2 as the grid thins and never crosses it, down to 1 by 32; solved worlds read 2 on oblong grids | **registered, held** (7 of 7 tested) | [docs/stage-3.md](docs/stage-3.md) | `studies/shape` |
+| That the limits head for exactly 2 on a thin strip | **registered, held** for uniform numbers (2.050 ± 0.024); **not tested** for the other two, where the fit could not place the level (**registered, failed**) | [docs/stage-3.md](docs/stage-3.md) | `studies/shape-turned` |
+| The bell-curve and uniform worlds read the same from 1 by 16 on | **exploratory** | [docs/stage-3.md](docs/stage-3.md) | `studies/shape` |
+| Nothing in the literature states, proves or refutes the hazard rule; no sweep across kinds has been published for this world | **a reading** (a search by an agent; papers not read by me) | [docs/literature.md](docs/literature.md) | |
 
 Status is one of: **registered, held** (n of m predictions) · **registered, failed** ·
 **exploratory** (a look: nothing registered) · **a reading** (reasoning beyond what was run).
@@ -43,11 +52,13 @@ Status is one of: **registered, held** (n of m predictions) · **registered, fai
 ## Where things are
 
 - `src/gridpaths/`: the world (`world.py`), the kinds of number (`kinds.py`), and an exact
-  second implementation of the exponential world that needs no grid (`twin.py`)
+  second implementation of the exponential world that needs no grid (`twin.py`); `asking.py` puts a world's question to the loop, `limits.py` reads a limit with the power fixed, and `properties.py` has each kind's exact skewness, kurtosis and hazard
 - `tests/`: the world against the plain rule, against every path listed out, against its twin
   and against what is known of the solved kinds
 - `docs/plan.md`: the plan and its stages
 - `docs/decisions.md`: the decisions log (D1, D2, ...)
+- `docs/stage-0.md` to `docs/stage-3.md`, `docs/errors.md`, `docs/literature.md`: the write-ups
+- `docs/note-draft.md`: a note to a specialist, drafted and not sent
 - `docs/next-projects.md`: other open worlds, logged as projects that could follow this one
 - `docs/data.md`: how runs are generated and told apart
 - `data/ledger.jsonl`: the random streams claimed by runs on the record

@@ -94,7 +94,11 @@ Each ends with the owner's go or stop.
 Stage 0 was agreed as step 1 of the three and is done ([stage-0.md](stage-0.md)). Stage 1 was
 agreed as step 2 and is done ([stage-1.md](stage-1.md)). Stage 2 was agreed in D3 and is done
 ([stage-2.md](stage-2.md)): its answer to the question as put here is no, and what it found
-instead is the hazard rule. What follows is D4.
+instead is the hazard rule. Stage 3 and three further pieces of work were agreed in D4 and are
+done ([stage-2b.md](stage-2b.md), [stage-3.md](stage-3.md), [errors.md](errors.md),
+[literature.md](literature.md)). One rule above has changed: a world's limit is still read
+only where the loop finds its law, but the number quoted is now the limit with the power
+fixed. What follows is D5.
 Stages 2 and 3 are my proposal for what follows and are not yet agreed. The owner's third
 step, the two-strings world, is logged as a separate project at his request
 ([next-projects.md](next-projects.md)).

@@ -32,8 +32,9 @@ def _world(source: str, lab: str, kind: str, settings: dict, w: dict, limit: str
         "kind": kind,
         "settings": settings,
         "read": w["read"],
-        "loop_limit": w.get(limit),
-        "loop_error": w.get(f"{limit}_error"),
+        # studies that keep both limits name the loop's "loop_limit" and "loop_error"
+        "loop_limit": w.get("loop_limit", w.get(limit)),
+        "loop_error": w.get("loop_error", w.get(f"{limit}_error")),
     }
 
 

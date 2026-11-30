@@ -5,22 +5,25 @@ established, what is open, and how to carry on. Brought up to date at the end of
 
 ## In one paragraph
 
-The project was set up on 2026-11-29 and stages 0, 1 and 2 of the plan were done that day.
-Stage 0: the instrument reads the ten solved worlds right. Stage 1: across gamma worlds the
-limit falls steadily with the shape; the loop found a power law for it whose level was then
-refuted at the bell curve, and against skewness it named no law. Stage 2: no plain property of
-the numbers decides the limit, and the direction of a kind's hazard says which side of 2 its
-world reads (registered, 10 of 10 held on nine kinds never simulated before). The repository
-is on GitHub (PolyLabs-research/grid-paths, private). What comes next is the owner's choice
-(D4 in docs/decisions.md).
+Stages 0 to 3 of the plan are done (2026-11-29 and 30). The instrument reads solved worlds
+right, and a limit four times sharper than the loop's has been checked and is now the one
+quoted. Across fifty unsolved and sixteen solved worlds: the direction of a kind's hazard says
+which side of 2 its world reads (36 worlds, none on the wrong side, including the ones chosen
+to break it, and in every direction of travel measured); for continuous kinds that lean
+right, skewness predicts the limit to 0.003; at skewness 0 the tails decide; whole-number
+kinds read lower. Nothing in the literature states the hazard rule. What comes next is the
+owner's choice (D5 in docs/decisions.md).
 
 ## How to resume
 
 1. `uv sync`, then `uv run pytest -q`, `uv run lab status` and `uv run lab verify`.
 2. Read `docs/plan.md` and the last entries of `docs/decisions.md`.
-3. The next step waits on D4. A new world's limit is one call:
-   `gridpaths.asking.world_limit(questions, lab, id, kind, stream, **settings)`; a registered
-   study wraps it as `studies/hazard/study.py` does.
+3. The next step waits on D5. A new world's limit is two calls:
+   `gridpaths.asking.world_limit(questions, lab, id, kind, stream, **settings)` asks the loop
+   (and takes `proportion=` for a grid that is not square), and
+   `gridpaths.limits.fixed_power_limit(by_side(records_of(lab, id)))` reads the sharper limit
+   from the same runs. `studies/rivals/study.py` is the pattern. `python questions/sharp.py`
+   lists every world measured.
 
 ## Established
 
@@ -47,13 +50,31 @@ is on GitHub (PolyLabs-research/grid-paths, private). What comes next is the own
   `studies/hazard/look.py`): skewness, kurtosis and the larger of two all fail, by 4 to 9
   errors, on the geometric worlds.
 
+- **A limit with the power fixed is honest and four times sharper** (registered, held 8 of
+  8; `studies/errors`, docs/errors.md). It assumes the approach goes as the side to the power
+  -2/3; the spread of the readings bears that out in 22 unsolved worlds.
+- **The hazard rule on its hardest cases, two published answers, the skewness curve for
+  continuous kinds, and the order of the tails at skewness 0** (registered, 16 of 18 held;
+  `studies/rivals`, docs/stage-2b.md).
+- **The shape of three unsolved worlds from the square to 1 by 32** (registered;
+  `studies/shape`, docs/stage-3.md): steadily toward 2, never across it.
+
 ## Refuted
 
 - **That law's level is the bell-curve world's limit** (registered, failed;
   `studies/bell-curve`). Measured 1.7401 ± 0.0037 against a bound of 1.635 to 1.734. The law
   describes the family over the shapes measured; it is not how the family approaches its end.
 
+- **That every kind at skewness 0 reads as the bell curve does** (registered, failed for
+  uniform and laplace numbers; `studies/rivals`).
+- **That the amended fit places the thin-strip level** (registered, failed for two worlds of
+  three; `studies/shape-turned`). Not a fact about the world: the grids were not thin enough.
+
 ## Seen but not on the record
+
+- Whole-number kinds read below continuous kinds of the same skewness, by up to 0.12
+  (`studies/rivals/look.py`, docs/stage-2b.md).
+- The bell-curve and uniform worlds read the same from 1 by 16 on (docs/stage-3.md).
 
 - A first rough look at uniform numbers on a square grid put the limit near 1.72.
 - Fitted to the gamma worlds alone, the two curves that level off give 1.743 ± 0.006 and
@@ -72,12 +93,18 @@ is on GitHub (PolyLabs-research/grid-paths, private). What comes next is the own
 
 ## Open
 
-- D4: what follows stage 2. Not yet answered.
+- D5: the note, the second property, the strip, research-loop, the repository. Not yet
+  answered.
 - Kepler's fix is open as PolyLabs-research/kepler#11. When it is merged, pin Kepler here to
   the merged commit and drop the local path from pyproject.toml.
 - research-loop has no GitHub repository, so this one cannot be installed from GitHub alone.
 
 ## Things that bite
+
+- **A grid on its side is the same world.** Any fit against the proportion must be the same
+  for p and 1/p. `studies/shape` forgot this (docs/stage-3.md).
+- **`cmd | tail -1 && next` runs `next` whatever `cmd` did.** A lint error slipped past a
+  commit and a registration that way.
 
 - **The machine is shared and overheats.** Other sessions run long jobs here under a
   governor that pauses them when other work is busy, so an unthrottled run of mine stops

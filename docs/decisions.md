@@ -149,3 +149,45 @@ rule survives it, (c) is worth doing before anything more is built on it.
 *Chosen:* (2026-11-29) "Agree on a to d". All four. The order is mine: (c) the literature
 search set going at once, since it runs beside everything else; (d) next, because it is free
 and bears on how sharp the other tests are; then (a); then (b).
+
+*What came of it* (2026-11-30). All four were done.
+
+- (d) [errors.md](errors.md), `studies/errors`, 8 of 8 held. My guess that the loop's errors
+  were half again too wide was wrong: they are about a fifth too wide. What the look found
+  instead was a limit four times sharper, which is now the one quoted.
+- (c) [literature.md](literature.md). Nothing found states, proves or refutes the hazard
+  rule. A note to a specialist is drafted ([note-draft.md](note-draft.md)) and not sent.
+- (a) [stage-2b.md](stage-2b.md), `studies/rivals`, 16 of 18 held. The hazard rule survived
+  the cases chosen to break it. My recommendation of (a) was right that it was the test that
+  could have refuted the rule, and it did not.
+- (b) [stage-3.md](stage-3.md), `studies/shape` and `studies/shape-turned`. The shape of
+  three unsolved worlds is measured, and the hazard rule holds along it. But I registered a
+  fit that ignored the grid's symmetry, the run stopped on it, and the question it was meant
+  to answer (do the limits head for exactly 2) was answered for one world of three.
+
+**D5. After D4** (2026-11-30). Five things are open. None costs money.
+
+1. *The note.* It is drafted. Whether to send it, to whom and under whose name is his. I
+   think it is worth sending: the rule now stands on 36 worlds and the search found nothing
+   like it, and a specialist may know in a minute whether it is known or false.
+2. *The second property.* Skewness predicts continuous right-leaning kinds to 0.003, and
+   fails for whole-number kinds and at skewness 0, where the tails decide. What the second
+   property is, is open. A look across the 50 worlds now on record is free; a registered
+   test of whatever it finds is about 40 minutes.
+3. *The strip.* Grids thinner than 1 by 32 would say how the limit leaves 2, and whether
+   kinds with the same skewness really meet before the strip, as the bell-curve and uniform
+   worlds seem to. About an hour for two worlds down to 1 by 256, if the instrument holds
+   up there, which would need its own check.
+4. *research-loop.* Twice here the loop could not fit the law that was wanted: a law with
+   one constant held at a known value (the sharper limit), and a law in a variable of my
+   choosing (the symmetric form). Both were done outside it. A way to offer the loop a form
+   of one's own would have kept them inside. Also: this project holds research-loop and
+   Kepler at the commits of 2026-11-29, and both have moved on.
+5. *The repository.* It is private. With the note in mind, he may want it public, and a page
+   on the site.
+
+I recommend 1 first, then 2. If the note goes out, the code it offers should be visible,
+which is 5.
+
+*Chosen:* not yet answered.
+
