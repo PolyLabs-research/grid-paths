@@ -331,3 +331,14 @@ the research, (a) is the cheapest, it is data first, and it goes at a question t
 literature has asked; (b) after it, since a form near the geometric world would make (b)
 easier.
 
+*Chosen:* (2026-11-30) "Hold off on sending for now, agree on next direction. Make it public
+now".
+
+*How I read it.* (d): the note is not sent; it stays a draft. (a) then (b), as recommended.
+(e): the repository is made public, now. Done the same day: `PolyLabs-research/grid-paths`
+is public. Before that it was checked for secrets (none) and for what becomes visible: the
+commits' author name and address (already public in his `the_organisation` repository) and
+this machine's paths in the loop's reports. It has no licence file, so others may read it
+but not reuse it; which licence, if any, is his to say. It cannot yet be installed by
+others: `pyproject.toml` reads research-loop from a path on this machine.
+

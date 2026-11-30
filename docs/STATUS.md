@@ -21,9 +21,10 @@ the solved one (stage 4b, registered, 9 of 9). In whole-number worlds, where bes
 tie, the same argument works through the cells on some best path, not through any one best
 path (stage 5, registered, 12 of 12), resting on an exact identity proved here. Nothing
 found in the literature
-states the hazard rule or the formula. A note to a specialist is drafted and on hold, and
-the repository is private, both by the owner's word (D5). D6's (a) and (b) are done
-(stages 4b and 5). What comes next is his choice (D7 in docs/decisions.md).
+states the hazard rule or the formula. A note to a specialist is drafted and on hold by
+the owner's word (D5, D7). The repository is public since 2026-11-30 (D7). D6's (a) and (b)
+are done (stages 4b and 5); D7 chose a form for what the geometric world's best paths
+collect next, then why whole-number kinds read lower.
 
 ## How to resume
 
@@ -164,10 +165,11 @@ the repository is private, both by the owner's word (D5). D6's (a) and (b) are d
 
 ## Open
 
-- D7 in docs/decisions.md: what follows stage 5. Not yet answered.
-- **The note is on hold and the repository is private**, by the owner's word of 2026-11-30
-  (D5). `docs/note-draft.md` is kept up to date and has not been sent to anyone. Do not send
-  it, and do not make the repository public, until he says so.
+- D7 (a), under way: a form for what the geometric world's best paths collect.
+- **The note is on hold**, by the owner's word (D5, D7). `docs/note-draft.md` is kept up to
+  date and has not been sent to anyone. Do not send it until he says so.
+- **The repository is public** (D7, 2026-11-30), with no licence file; a licence is his to
+  choose. Others cannot install it yet: research-loop is read from a path on this machine.
 - **research-loop has a branch waiting**: `own-laws`, in the worktree
   `~/Documents/dev/research-loop-own-laws` (two commits on research-loop's main at 09c7969,
   69 tests pass, not merged). It lets a question carry a law of its own: a formula and
