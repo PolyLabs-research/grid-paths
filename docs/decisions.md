@@ -172,7 +172,7 @@ and bears on how sharp the other tests are; then (a); then (b).
    like it, and a specialist may know in a minute whether it is known or false.
 2. *The second property.* Skewness predicts continuous right-leaning kinds to 0.003, and
    fails for whole-number kinds and at skewness 0, where the tails decide. What the second
-   property is, is open. A look across the 50 worlds now on record is free; a registered
+   property is, is open. A look across the worlds now on record is free; a registered
    test of whatever it finds is about 40 minutes.
 3. *The strip.* Grids thinner than 1 by 32 would say how the limit leaves 2, and whether
    kinds with the same skewness really meet before the strip, as the bell-curve and uniform

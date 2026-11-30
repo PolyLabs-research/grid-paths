@@ -7,7 +7,8 @@ established, what is open, and how to carry on. Brought up to date at the end of
 
 Stages 0 to 3 of the plan are done (2026-11-29 and 30). The instrument reads solved worlds
 right, and a limit four times sharper than the loop's has been checked and is now the one
-quoted. Across fifty unsolved and sixteen solved worlds: the direction of a kind's hazard says
+quoted. Across 37 unsolved kinds on the square (three of them in ten further directions) and
+19 solved worlds: the direction of a kind's hazard says
 which side of 2 its world reads (36 worlds, none on the wrong side, including the ones chosen
 to break it, and in every direction of travel measured); for continuous kinds that lean
 right, skewness predicts the limit to 0.003; at skewness 0 the tails decide; whole-number
