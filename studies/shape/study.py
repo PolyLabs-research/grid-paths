@@ -189,16 +189,25 @@ def family_numbers(letter: str, rows: list[dict], side: str, table: dict) -> dic
     out[f"{letter}_wrong"] = int(np.sum(z >= CLEAR) if side == "below" else np.sum(z <= -CLEAR))
     out[f"{letter}_steady"] = float(spearmanr(x, y).statistic)
     start = (2.0, float(y[np.argmax(x)] - 2.0), 0.5)
-    constants, covariance = curve_fit(level_power, x, y, p0=start, sigma=e, absolute_sigma=True)
-    errors = np.sqrt(np.diag(covariance))
-    out[f"{letter}_level"] = float(constants[0])
-    out[f"{letter}_level_error"] = float(errors[0])
-    out[f"{letter}_level_miss"] = float(abs(constants[0] - 2.0) / errors[0])
-    out[f"{letter}_amplitude"] = float(constants[1])
-    out[f"{letter}_power"] = float(constants[2])
-    out[f"{letter}_power_error"] = float(errors[2])
-    out[f"{letter}_chi2"] = float(np.sum(((level_power(x, *constants) - y) / e) ** 2))
-    out[f"{letter}_dof"] = len(rows) - 3
+    # Added 2026-11-30, after registration, and the only change made to this study since: the
+    # run stopped here when this fit failed to converge for the bell-curve world. A fit that
+    # cannot be made gives no number, and the claims that need its level are then not tested.
+    # Nothing else is altered: no claim, no bound, no other measure. Why the fit fails, and the
+    # amended analysis, are in studies/shape-turned.
+    try:
+        constants, covariance = curve_fit(level_power, x, y, p0=start, sigma=e, absolute_sigma=True)
+    except RuntimeError as failure:
+        out[f"{letter}_fit"] = f"did not converge: {failure}"[:160]
+    else:
+        errors = np.sqrt(np.diag(covariance))
+        out[f"{letter}_level"] = float(constants[0])
+        out[f"{letter}_level_error"] = float(errors[0])
+        out[f"{letter}_level_miss"] = float(abs(constants[0] - 2.0) / errors[0])
+        out[f"{letter}_amplitude"] = float(constants[1])
+        out[f"{letter}_power"] = float(constants[2])
+        out[f"{letter}_power_error"] = float(errors[2])
+        out[f"{letter}_chi2"] = float(np.sum(((level_power(x, *constants) - y) / e) ** 2))
+        out[f"{letter}_dof"] = len(rows) - 3
     found = table.get("verdict") == "found" and table.get("law") == "shifted_power"
     out[f"{letter}_loop_found"] = int(found)
     out[f"{letter}_loop_verdict"] = f"{table.get('verdict')}: {table.get('law')}"
