@@ -1,33 +1,51 @@
 # A note that could be sent: not sent
 
-Drafted 2026-11-30 for D4 (c). **It has not been sent to anyone, and sending it is the
-owner's decision**: to whom, under whose name, and whether at all. The literature search
-suggests Timo Seppäläinen, Firas Rassoul-Agha or James Martin for the percolation side and
-Ward Whitt for the queueing side ([literature.md](literature.md)).
+**It has not been sent to anyone.** Sending it is the owner's decision: to whom, under whose
+name, and whether at all. He put it on hold on 2026-11-30 (D5): "hold off on the note for
+now, I suspect we may pick up further questions on this and may want to expand the note".
+This is the draft, kept up to date so that it is ready when he wants it.
 
-It is written for a specialist, so it uses the field's words and not this project's.
+- First drafted 2026-11-30 for D4 (c): the hazard-rate regularity alone.
+- Expanded 2026-11-30 after stages 3b and 4: the first-order expansion at the exponential
+  distribution, the lower bound, and the thin-rectangle observation. The count of
+  distributions is brought up to date.
+
+The literature search suggests Timo Seppäläinen, Firas Rassoul-Agha or James Martin for the
+percolation side and Ward Whitt for the queueing side ([literature.md](literature.md)).
+James Martin is an author of the theorem that sections 2 and 3 below rest on.
+
+It is written for a specialist, so it uses the field's words and not this project's. Every
+number in it is on this repository's record; where a statement is a reading and not a
+registered result, the note says "observed" or "suggests".
 
 ---
 
-Subject: A hazard-rate regularity in the last-passage time constant: is it known?
+Subject: Last-passage time constants away from the solvable weights: a hazard-rate
+regularity and a first-order expansion. Are they known?
 
 Dear Professor ...,
 
 I have been simulating last-passage percolation on Z^2 with i.i.d. site weights and up-right
-paths, for weight distributions outside the solvable class, and have run into a regularity I
-cannot find in the literature. I would be grateful to know whether it is known, obviously
-true, or obviously false.
+paths, for weight distributions outside the solvable class. Three things have come out of it
+that I cannot find in the literature. I would be grateful to know whether they are known,
+obviously true, or obviously false.
 
-Write g(1,1) for the time constant on the diagonal, mu and sigma for the mean and standard
-deviation of the weights, and r = (g(1,1) - 2 mu) / sigma. For exponential and geometric
-weights r = 2. In every other case I have simulated:
+Notation. g(x, y) is the time constant in direction (x, y), mu and sigma the mean and
+standard deviation of the weights, and
+
+    r(p) = (g(1, p) - mu (1 + p)) / (sigma sqrt(p)),    r = r(1).
+
+For exponential and geometric weights r(p) = 2 for every p, and Martin (2004) gives
+r(p) -> 2 as p -> 0 for every weight distribution with enough moments.
+
+**1. A hazard-rate regularity.** In every case I have simulated:
 
 - if the weight distribution has an increasing hazard rate, r < 2;
 - if it has a decreasing hazard rate, r > 2.
 
-Equivalently, g(1,1) lies below the "solvable" value 2 mu + 2 sigma for IFR weights and above
-it for DFR weights. This holds in 36 distributions from fifteen families (29 IFR, 7 DFR),
-with r determined to about 0.002 in each. A few values:
+This holds in 42 distributions from sixteen families (32 IFR, 10 DFR), with r determined to
+about 0.002 in each, and in every direction I have measured for three of them (p from 1 to
+1/181). A few values on the diagonal:
 
     DFR   gamma(0.5) 2.058    Weibull(0.8) 2.061    Lomax(8) 2.077
           hyperexponential 2.056    negative binomial(r = 0.5) 2.048
@@ -42,15 +60,100 @@ of Greenberg, Schlunk and Whitt (1993), and Bernoulli(0.8) gives r = 1.0000, the
 value.
 
 The comparison in convex order (Greenberg, Schlunk and Whitt; Martin 2004) gives
-g(1,1) <= 4 mu for IFR weights, which is weaker if I have it right, and as far as I can see cannot give the
-statement above, since it compares distributions at equal mean and variance.
+g(1,1) <= 4 mu for IFR weights, which is weaker if I have it right, and as far as I can see
+cannot give the statement above, since it compares distributions at equal mean and variance.
 
-Method, briefly: G(N,N) for N from 100 to 4,800, 100 independent grids at each N; the limit
-is the intercept of a weighted least-squares fit of the mean of G(N,N)/N against N^(-2/3)
-and N^(-1). On the exponential model (sampled exactly as the largest eigenvalue of a
-Laguerre ensemble) this recovers 4 with an honest standard error, and in every non-solvable
-case the standard deviation of G(N,N) scales as N^(1/3) to within error, as it should if
-the model is in the KPZ class. Code and data are available.
+**2. A first-order expansion at the exponential distribution.** Write a weight as w = Q(E)
+with E a standard exponential variable and Q nondecreasing (Q is the quantile function
+composed with 1 - e^{-E}, so E is the cumulative hazard of w), and X = (Q(E) - mu) / sigma.
+The exponential model is Q(E) = E.
+
+Couple the two environments through E. The geodesic of the exponential environment is an
+admissible path in the other, so the passage time is at least the sum of Q(E) along it. By
+Martin, Sly and Zhang (arXiv:2106.05242) the empirical distribution of the weights along the
+exponential geodesic in the diagonal direction converges to
+
+    nu(dx) = (1/4 + x/2 + x^2/8) e^{-x} dx,
+
+the mixture of Gamma(1), Gamma(2), Gamma(3) with weights 1/4, 1/2, 1/4. That gives a lower
+bound for every weight distribution,
+
+    r >= 2 E_nu[X],                                                          (B)
+
+granted their convergence for the unbounded function Q, which is not in the theorem as
+stated (bounded continuous test functions) and which I have not checked. Linearising (B) at
+Q = id, and supposing, by the usual envelope argument, that the first-order term of the
+bound is the first-order term of r itself, gives
+
+    r = 2 + s(Q) + higher order,
+    s(Q) = E[E^2 X] / 4 - E[E X] = (1/2) E[X''(G)],   G ~ Gamma(3).           (F)
+
+Bates (arXiv:2006.12580) proves the corresponding statement for first-passage percolation,
+with differentiability outside a countable set. I have not found (F), or any derivative or
+expansion of the last-passage time constant at the exponential distribution, stated
+anywhere. Three consequences:
+
+- s(Q) >= 0 for convex Q and <= 0 for concave Q. A decreasing hazard rate is a convex Q. So
+  near the exponential distribution the regularity of section 1 is the sign of the
+  first-order term.
+- With their Proposition 1.5 for a general direction, the same argument gives
+  r(p) = 2 + v(p) s(Q) + higher order, with v(p) = 4 sqrt(p) / (1 + sqrt(p))^2.
+- For the seven continuous DFR distributions I have simulated (gamma with shape 0.25 to
+  0.71, Weibull(0.8), Lomax(8), a hyperexponential) the bound (B) is itself above 2 (2.026
+  to 2.051), so for those r > 2 would follow from (B) alone.
+
+I tested (F) on eight distributions close to the exponential, none simulated before, with
+the predictions fixed in advance. Diagonal direction; standard errors 0.0011 to 0.0013:
+
+    weights                         2 + s(Q)     measured r
+    gamma(0.85)                     2.0141       2.0132
+    gamma(1.2)                      1.9855       1.9847
+    Weibull(0.9)                    2.0277       2.0260
+    Weibull(1.12)                   1.9733       1.9709
+    E + 0.4 exp(-E)                 2.0277       2.0269
+    E - 0.4 exp(-E)                 1.9773       1.9780
+    E + 0.25 sin E                  1.9689       1.9648
+    E - 0.25 sin E                  2.0311       2.0259
+
+The last two have a hazard rate that is not monotone, so section 1 says nothing about them;
+(F) gives the sign and the size. In two other directions:
+
+    Weibull(0.9)       p = 1/4:  2.0246 predicted, 2.0214 measured;  p = 1/16:  2.0177, 2.0182
+    E - 0.4 exp(-E)    p = 1/4:  1.9798 predicted, 1.9804 measured;  p = 1/16:  1.9855, 1.9861
+
+Measured values tend to lie slightly below 2 + s(Q) (by up to four standard errors for the
+two sinusoidal cases, which have the largest |s|), as a second-order term would give. Far
+from the exponential the first-order term has the right sign and the wrong size (normal:
+s = -0.154, r - 2 = -0.260), and for lattice distributions it fails, as it should. None of
+my 50 earlier diagonal values is below the bound (B) by more than a third of a standard
+error.
+
+As a check of the simulation against the theorem: on exponential grids up to 4000 by 4000,
+the weights along the middle half of the geodesic, extrapolated in N, have mean
+2.0002 +- 0.0010 and variance 2.489 +- 0.010 (nu has mean 2 and variance 5/2), and their
+mean excess over eleven levels matches nu within 2.3 standard errors.
+
+**3. Thin rectangles.** For normal and uniform weights r(p) rises steadily toward 2 as p
+falls: 1.740 and 1.725 at p = 1; 1.943 and 1.938 at p = 1/181. From p = 1/16 down the two
+agree within their errors, and Laplace weights agree with them at p = 1/16 and 1/32, though
+the three differ by 0.03 at p = 1. Bernoulli(1/2) does not join them (0.03 lower at
+p = 1/32). Observed, not predicted: (2 - r(p)) / v(p), with the v(p) of section 2, falls
+from 0.26 and 0.27 at p = 1 to about 0.22 for both distributions at p <= 1/45. That would
+make the next term in Martin's expansion linear in p,
+
+    g(1, p) = mu + 2 sigma sqrt(p) + (mu - c sigma) p + ...,    c close to 0.9
+
+for these two distributions (c = 0 for the solvable ones). Is the order of that term, or
+its dependence on the distribution, known?
+
+**Method, briefly.** G(N, N) for N from 100 to 4,800, at least 100 independent grids at
+each N; the limit is the intercept of a weighted least-squares fit of the mean of G(N, N)/N
+against N^(-2/3) and N^(-1). On the exponential model (sampled exactly as the largest
+eigenvalue of a Laguerre ensemble) this recovers 4 with an honest standard error, and in
+every non-solvable case the standard deviation of G(N, N) scales as N^(1/3) to within error,
+as it should if the model is in the KPZ class. Rectangles are handled the same way at fixed
+aspect ratio. Every test above was written down, with its pass mark, before the grids that
+test it were generated. Code and data are available on request.
 
 Two further observations, in case they are of interest. For continuous right-skewed
 distributions, r is very nearly a function of the skewness alone: nine such distributions lie

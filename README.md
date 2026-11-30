@@ -44,7 +44,15 @@ and a verdict by a rule fixed beforehand. `lab verify` checks the order.
 | The shape: in three unsolved worlds the limit moves steadily toward 2 as the grid thins and never crosses it, down to 1 by 32; solved worlds read 2 on oblong grids | **registered, held** (7 of 7 tested) | [docs/stage-3.md](docs/stage-3.md) | `studies/shape` |
 | That the limits head for exactly 2 on a thin strip | **registered, held** for uniform numbers (2.050 ± 0.024); **not tested** for the other two, where the fit could not place the level (**registered, failed**) | [docs/stage-3.md](docs/stage-3.md) | `studies/shape-turned` |
 | The bell-curve and uniform worlds read the same from 1 by 16 on | **exploratory** | [docs/stage-3.md](docs/stage-3.md) | `studies/shape` |
+| On thin grids, down to 1 by 181: solved worlds read 2; the bell-curve and uniform worlds go on rising toward 2 (1.943 and 1.938 at 1 by 181) and stay within 1.3 errors of each other; laplace numbers read as uniform numbers do at 1 by 16 and 1 by 32; gamma numbers of shape 2 follow the bell curve's shape, rescaled, within 0.003 | **registered, held** (12 of 17 in the study) | [docs/stage-3b.md](docs/stage-3b.md) | `studies/strip` |
+| That a fair coin reads as uniform numbers do on thin grids (17 and 9 errors apart); that poisson and gamma numbers of one skewness agree at 1 by 16 (4.5 errors); that one power of the symmetric variable carries the limit to exactly 2 at the strip (the level comes out at 2.053 ± 0.010 and 2.023 ± 0.007) | **registered, failed** (5 of 17) | [docs/stage-3b.md](docs/stage-3b.md) | `studies/strip` |
+| On thin grids the bell-curve and uniform worlds leave 2 as the square root of the proportion, about 0.9 × √p below it, the same for both | **exploratory** (read after the verdict, with a factor taken from stage 4) | [docs/stage-3b.md](docs/stage-3b.md) | `studies/strip` |
+| What the exponential world's best path collects: a quarter single exponential numbers, a half sums of two, a quarter sums of three (a published theorem; found here from the grids first). On fresh grids to side 4,000: average 2.0002 ± 0.0010, spread squared 2.489 ± 0.010, the form matched at eleven levels on the square and at 1 by 4 | **registered, held** (5 of 6). At 1 by 16 the highest level is 3.8 errors low against a bound of 3.5: **registered, failed** | [docs/stage-4.md](docs/stage-4.md) | `studies/collected` |
+| A formula for a kind's limit near the exponential kind, with nothing fitted: limit = 2 + E[E² × Q(E)] / 4 − E[E × Q(E)], Q levelled. Eight kinds never measured before read within 0.005 of it (their departures from 2 are 0.013 to 0.035), among them two whose hazard rises and falls by turns, where the hazard rule is silent; four oblong limits read within 0.003 of it times the direction's factor 4 × √p / (1 + √p)² | **registered, held** (14 of 14). That the formula holds to first order is a conjecture; the argument is not proved | [docs/stage-4.md](docs/stage-4.md) | `studies/collected` |
+| A bound for every kind: its limit is at least twice the average of its levelled Q over the numbers on the exponential world's best path. No fresh limit is under it, and none of the 50 square worlds on record is by more than a third of an error; for the seven continuous kinds with a falling hazard measured earlier the bound is itself above 2 | **registered, held** (1 of 1) for the fresh limits; the rest **a reading** (a published theorem and one line of argument, with one step not checked) | [docs/stage-4.md](docs/stage-4.md) | `studies/collected` |
+| Most of the sharper limit's gain is in weighting each grid size by its own error (0.007 to 0.0029), not in holding the power (to 0.0018) | **exploratory** (twelve solved worlds on record) | [docs/errors.md](docs/errors.md) | |
 | Nothing in the literature states, proves or refutes the hazard rule; no sweep across kinds has been published for this world | **a reading** (a search by an agent; papers not read by me) | [docs/literature.md](docs/literature.md) | |
+| The best path's numbers are a 2021 theorem (Martin, Sly and Zhang); the first-order argument is proved for the sister problem (Bates); nothing found states the formula, the direction factor or the bound for this world | **a reading** (a second search by an agent; the two statements then fetched and checked, the proofs not read) | [docs/literature.md](docs/literature.md) | |
 
 Status is one of: **registered, held** (n of m predictions) · **registered, failed** ·
 **exploratory** (a look: nothing registered) · **a reading** (reasoning beyond what was run).
@@ -52,13 +60,13 @@ Status is one of: **registered, held** (n of m predictions) · **registered, fai
 ## Where things are
 
 - `src/gridpaths/`: the world (`world.py`), the kinds of number (`kinds.py`), and an exact
-  second implementation of the exponential world that needs no grid (`twin.py`); `asking.py` puts a world's question to the loop, `limits.py` reads a limit with the power fixed, and `properties.py` has each kind's exact skewness, kurtosis and hazard
+  second implementation of the exponential world that needs no grid (`twin.py`); `asking.py` puts a world's question to the loop, `limits.py` reads a limit with the power fixed, `properties.py` has each kind's exact skewness, kurtosis and hazard, `geodesic.py` finds a grid's best path and the numbers on it, and `firstorder.py` has the first-order formula, the direction factor and the bound
 - `tests/`: the world against the plain rule, against every path listed out, against its twin
   and against what is known of the solved kinds
 - `docs/plan.md`: the plan and its stages
 - `docs/decisions.md`: the decisions log (D1, D2, ...)
-- `docs/stage-0.md` to `docs/stage-3.md`, `docs/errors.md`, `docs/literature.md`: the write-ups
-- `docs/note-draft.md`: a note to a specialist, drafted and not sent
+- `docs/stage-0.md` to `docs/stage-4.md`, `docs/errors.md`, `docs/literature.md`: the write-ups
+- `docs/note-draft.md`: a note to a specialist, kept up to date and not sent (on hold, D5)
 - `docs/next-projects.md`: other open worlds, logged as projects that could follow this one
 - `docs/data.md`: how runs are generated and told apart
 - `data/ledger.jsonl`: the random streams claimed by runs on the record

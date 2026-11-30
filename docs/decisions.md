@@ -198,3 +198,68 @@ followed from sending the note, and the note is on hold, so I have not taken "ag
 others" as an instruction to publish. The repository stays private, and no page goes on the
 site, until he says so in as many words.
 
+*What came of it* (2026-11-30). 2, 3 and 4 were done the same day. No money was spent.
+
+- 3, the strip: [stage-3b.md](stage-3b.md), `studies/strip`, 12 of 17 held. Continuous kinds
+  with no skew read the same on thin grids; a fair coin does not; the single-power form of
+  stage 3 is wrong near the strip. The instrument held up to 1 by 181 (D5 said it would need
+  its own check: the two solved thin worlds read 2). I had said 1 by 256. The look showed
+  the twin drifting low beyond 1 by 128 (a third of an error at 1 by 256, two thirds at 1 by
+  512, where the smallest grids are a few rows tall), so the study stopped at 1 by 181.
+- 2, the second property: [stage-4.md](stage-4.md), `studies/collected`, 21 of 22 held. I
+  had put this as "what the second property is, is open", expecting another statistic of
+  the kind. What the look found is an argument: near the exponential kind a kind's limit is
+  fixed, to first order, by the numbers the exponential world's best path collects. Those
+  are a published theorem, which this project's grids had found before the second
+  literature search reported it. The formula that follows has nothing fitted in it and
+  passed its registered test. So my framing of the question was wrong, in a useful way.
+- 4, research-loop: branch `own-laws` in `~/Documents/dev/research-loop-own-laws`, two
+  commits, 69 tests pass, **not merged** (another session works on research-loop's main,
+  and research-loop has no GitHub repository to open a pull request on). A question can now
+  carry a law of its own: a formula and starting values, with a number written in the
+  formula held at that value. Building it showed that most of the sharper limit's gain is
+  the weighting of each grid size by its own error ([errors.md](errors.md), the last
+  section), which the loop does not do. The second half of 4, moving this project to the
+  current research-loop and Kepler, was not done: it means running stage 0 again, and
+  nothing here needed it.
+- 1 and 5: the note has not been sent and the repository is private. The draft
+  ([note-draft.md](note-draft.md)) now carries the formula, the bound and the thin-grid
+  observation beside the hazard rule.
+
+**D6. After stage 4** (2026-11-30). The hazard rule now has a reason near the solved world,
+and a formula that says more than the rule does. Five things are open. None costs money; the
+times are at half of one core.
+
+(a) *Does the same argument hold away from the solved world?* The argument says: change a
+kind a little, and its limit changes by the average of the change over its own best path's
+numbers. At the exponential kind those numbers are a theorem. At any other kind they can be
+measured, with code that exists. So: measure what the best path collects in three or four
+gamma worlds, work out from that how fast the limit should fall with the shape, and compare
+with the slope of the curve stage 1 measured. A look of about 20 minutes, then a registered
+test of about 40. It would settle whether the first-order idea explains the whole gamma
+curve or only its neighbourhood of 2, and it needs no theorem.
+(b) *Whole-number kinds.* The formula fails for them, and they read below continuous kinds
+of the same skewness. Their solved world is the geometric one, and what its best path
+collects is not known: Martin, Sly and Zhang pose it as an open question. This project can
+measure it. A look of about 20 minutes (with a care: best paths tie in a whole-number
+world), then a registered test of a formula for kinds near the geometric one, about 40. It
+would settle whether the second half of the "second property" question has the same answer,
+and the measured form would itself be new.
+(c) *The thin end.* That the limit leaves 2 as the square root of the proportion, with one
+constant for continuous kinds of no skew, was read after the verdict. A registered test:
+three kinds not yet measured on thin grids at 1 by 64 and 1 by 128, with the constant
+predicted, and the one failed claim I do not understand (M5) repeated. About an hour.
+(d) *The second-order term.* The eight fresh kinds lean below the formula. Working out the
+next term is pencil work with no certain end; measuring it along one family is about 40
+minutes.
+(e) *The note and the repository.* The draft is ready to go whenever he wants it, and would
+be stronger for (a) or (b). His to say.
+(f) *The research-loop branch.* Merge `own-laws` into research-loop's main, or leave it for
+the session working there. His to say.
+
+I recommend (a), then (b). (a) is the cheapest, it is data first, and it tests the idea
+stage 4 rests on in the one place a theorem cannot vouch for it. (b) is the larger prize and
+the less certain. I would leave (d) until (a) says whether the idea holds at all away from
+2, and (c) until there is a reason to prefer it. On (e): I would still hold the note until
+(a) is in, since it either strengthens the note's second section or limits it.
+

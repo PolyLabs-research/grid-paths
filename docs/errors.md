@@ -112,3 +112,29 @@ of the mean's own power, which the loop's free fit gives only to about ±0.06 pe
 The limit with the power fixed is twenty lines of straight-line fitting, tested on made-up
 runs whose limit is known, including the case where it must go wrong
 (`tests/test_limits.py`). `lab verify` passes. Not checked: nobody else has reviewed it.
+
+## Added 2026-11-30: where the sharpness comes from
+
+Not registered; found while building a feature for research-loop.
+
+The limit with the power fixed does two things the loop's limit does not: it holds the power
+at -2/3, and it weights each side's mean by that side's own error. The readings scatter
+thirteen times more at side 100 than at side 4,800 while their mean moves by a tenth, and
+the loop's fit, which takes one scatter for every side on the scale it fits on, does not
+give the large sides the weight they have earned.
+
+Taken apart on the twelve solved worlds on record (the truth is 2):
+
+| How the limit is read | Its error | Limits average | Misses, root mean square |
+| --- | --- | --- | --- |
+| the loop: power free, one scatter for every side | about 0.007 | 2.002 | 0.6 |
+| power free, each side weighted by its own error | 0.0029 | 2.0008 | 0.88 |
+| power held at -2/3, with the 1/side term, weighted the same way | 0.0018 | 2.0001 | 0.85 |
+
+So more than half of the gain is the weighting, which assumes nothing about the power. A
+limit read that way is good to about 0.003, and every result in stage 2 and after that was
+quoted with the power held would stand at that precision too: the differences they rest on
+are 0.004 at the least and mostly ten times that.
+
+The middle row leans a little high (2.0008, with fitted powers averaging -0.644 where the
+truth is -2/3): leaving out the 1/side term does that. It is inside its errors.

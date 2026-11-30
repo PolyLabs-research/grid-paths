@@ -5,26 +5,34 @@ established, what is open, and how to carry on. Brought up to date at the end of
 
 ## In one paragraph
 
-Stages 0 to 3 of the plan are done (2026-11-29 and 30). The instrument reads solved worlds
-right, and a limit four times sharper than the loop's has been checked and is now the one
-quoted. Across 37 unsolved kinds on the square (three of them in ten further directions) and
-19 solved worlds: the direction of a kind's hazard says
-which side of 2 its world reads (36 worlds, none on the wrong side, including the ones chosen
-to break it, and in every direction of travel measured); for continuous kinds that lean
-right, skewness predicts the limit to 0.003; at skewness 0 the tails decide; whole-number
-kinds read lower. Nothing in the literature states the hazard rule. What comes next is the
-owner's choice (D5 in docs/decisions.md).
+Stages 0 to 4 are done (2026-11-29 and 30). The instrument reads solved worlds right, and a
+limit four times sharper than the loop's has been checked and is now the one quoted. Across
+45 unsolved kinds on the square (some in up to fifteen further directions) and the solved
+worlds: the direction of a kind's hazard says which side of 2 its world reads (42 kinds,
+none on the wrong side, including the ones chosen to break it, and in every direction of
+travel measured); for continuous kinds that lean right, skewness predicts the limit to
+0.003; at skewness 0 the tails decide on the square and stop mattering on thin grids;
+whole-number kinds read lower. Stage 4 found why the hazard rule holds near the solved
+world: a formula with nothing fitted gives a kind's limit there to first order, from the
+numbers the solved world's best path collects (a published theorem), and it passed a
+registered test on eight fresh kinds and four oblong worlds. Nothing found in the literature
+states the hazard rule or the formula. A note to a specialist is drafted and on hold, and
+the repository is private, both by the owner's word (D5). What comes next is his choice (D6
+in docs/decisions.md).
 
 ## How to resume
 
 1. `uv sync`, then `uv run pytest -q`, `uv run lab status` and `uv run lab verify`.
 2. Read `docs/plan.md` and the last entries of `docs/decisions.md`.
-3. The next step waits on D5. A new world's limit is two calls:
+3. The next step waits on D6. A new world's limit is two calls:
    `gridpaths.asking.world_limit(questions, lab, id, kind, stream, **settings)` asks the loop
    (and takes `proportion=` for a grid that is not square), and
    `gridpaths.limits.fixed_power_limit(by_side(records_of(lab, id)))` reads the sharper limit
    from the same runs. `studies/rivals/study.py` is the pattern. `python questions/sharp.py`
-   lists every world measured.
+   lists the square worlds of stages 0 to 2b (not yet those of `studies/shape`,
+   `studies/strip` or `studies/collected`, whose limits are in their own records).
+   `gridpaths.firstorder.score(kind, proportion, **settings)` is the first-order formula
+   and `lower_bound` the bound; `gridpaths.geodesic.best_path` finds a grid's best path.
 
 ## Established
 
@@ -59,6 +67,25 @@ owner's choice (D5 in docs/decisions.md).
   `studies/rivals`, docs/stage-2b.md).
 - **The shape of three unsolved worlds from the square to 1 by 32** (registered;
   `studies/shape`, docs/stage-3.md): steadily toward 2, never across it.
+- **Thin grids, down to 1 by 181** (registered, 12 of 17 held; `studies/strip`,
+  docs/stage-3b.md). Solved worlds read 2 there. The bell-curve and uniform worlds go on
+  rising (1.943 and 1.938 at 1 by 181) and read the same within 1.3 errors at five
+  proportions; laplace numbers join them at 1 by 16 and 1 by 32. Gamma numbers of shape 2
+  follow the bell-curve world's shape, rescaled, within 0.003.
+- **What the exponential world's best path collects** (registered, 5 of 6 held;
+  `studies/collected`, docs/stage-4.md): a quarter, a half, a quarter mixture of sums of one,
+  two and three exponential numbers, as Martin, Sly and Zhang proved; on fresh grids the
+  average is 2.0002 ± 0.0010 and the spread squared 2.489 ± 0.010.
+- **A formula for the limit near the exponential kind** (registered, 14 of 14 held;
+  `studies/collected`, docs/stage-4.md): limit = 2 + E[E² × Q(E)] / 4 − E[E × Q(E)], times
+  4 × √p / (1 + √p)² in a direction of rows over columns p. Eight fresh kinds within 0.005,
+  four oblong limits within 0.003. It decides the two kinds whose hazard rises and falls by
+  turns, where the hazard rule is silent. That it holds to first order is a conjecture: the
+  argument is not proved.
+- **A bound for every kind** (`gridpaths.firstorder.lower_bound`): no fresh limit is under
+  it (registered, held), and no square world on record is by more than a third of an error.
+  For seven continuous kinds with a falling hazard the bound is itself above 2. It rests on
+  the published theorem and one step that has not been checked (docs/stage-4.md).
 
 ## Refuted
 
@@ -70,12 +97,30 @@ owner's choice (D5 in docs/decisions.md).
   uniform and laplace numbers; `studies/rivals`).
 - **That the amended fit places the thin-strip level** (registered, failed for two worlds of
   three; `studies/shape-turned`). Not a fact about the world: the grids were not thin enough.
+- **That one power of the symmetric variable carries the limit to 2 at the strip**
+  (registered, failed; `studies/strip`): with thinner grids the level is placed, at
+  2.053 ± 0.010 and 2.023 ± 0.007, where the theorem says 2. The form is wrong near the strip.
+- **That a fair coin reads as uniform numbers do on thin grids** (registered, failed, 17 and
+  9 errors apart; `studies/strip`). Whole-number kinds stay apart far longer than tails do.
+- **That poisson and gamma numbers of one skewness read the same at 1 by 16** (registered,
+  failed by 4.5 errors; held at 1 by 32; `studies/strip`). Not understood, and not repeated.
+- **That the best path's numbers match the published form at every level at 1 by 16**
+  (registered, failed at the highest level, 3.8 errors against 3.5; `studies/collected`). I
+  read it as the largest numbers arriving slowly on finite grids; that is not shown.
 
 ## Seen but not on the record
 
 - Whole-number kinds read below continuous kinds of the same skewness, by up to 0.12
   (`studies/rivals/look.py`, docs/stage-2b.md).
-- The bell-curve and uniform worlds read the same from 1 by 16 on (docs/stage-3.md).
+- The bell-curve and uniform worlds read the same from 1 by 16 on (docs/stage-3.md). Since
+  registered and held on thinner grids (`studies/strip`).
+- On thin grids the bell-curve and uniform worlds' distance from 2, divided by the direction
+  factor of stage 4, settles near 0.22 for both: the limit leaves 2 as the square root of
+  the proportion, about 0.9 × √p below (docs/stage-3b.md). Not registered.
+- The formula is a little generous for the eight fresh kinds (seven read below it, the two
+  wavy kinds by about four errors): a second-order term, not worked out (docs/stage-4.md).
+- Most of the sharper limit's gain is the weighting of each grid size by its own error, not
+  the held power (docs/errors.md).
 
 - A first rough look at uniform numbers on a square grid put the limit near 1.72.
 - Fitted to the gamma worlds alone, the two curves that level off give 1.743 ± 0.006 and
@@ -94,11 +139,18 @@ owner's choice (D5 in docs/decisions.md).
 
 ## Open
 
-- D5: the note, the second property, the strip, research-loop, the repository. Not yet
-  answered.
-- Kepler's fix is open as PolyLabs-research/kepler#11. When it is merged, pin Kepler here to
-  the merged commit and drop the local path from pyproject.toml.
+- D6 in docs/decisions.md: what follows stage 4. Not yet answered.
+- **The note is on hold and the repository is private**, by the owner's word of 2026-11-30
+  (D5). `docs/note-draft.md` is kept up to date and has not been sent to anyone. Do not send
+  it, and do not make the repository public, until he says so.
+- **research-loop has a branch waiting**: `own-laws`, in the worktree
+  `~/Documents/dev/research-loop-own-laws` (two commits on research-loop's main at 09c7969,
+  69 tests pass, not merged). It lets a question carry a law of its own: a formula and
+  starting values. Merging it is the owner's call, or that of the session working on
+  research-loop's main. This project does not use it: it is held at research-loop 79aea86.
 - research-loop has no GitHub repository, so this one cannot be installed from GitHub alone.
+- Kepler's fix (PolyLabs-research/kepler#11) is merged. pyproject.toml reads Kepler from
+  GitHub at the fix's commit, 1b49dc1. Moving either pin means running stage 0 again.
 
 ## Things that bite
 
@@ -112,11 +164,15 @@ owner's choice (D5 in docs/decisions.md).
   theirs. Run anything longer than a few seconds as one throttled process:
   `systemd-run --user --wait --collect --pipe -q -p CPUQuota=50% -p Nice=10
   --working-directory=$PWD .venv/bin/python ...`. Never several workers.
-- **Kepler here is a local fix, and both it and research-loop are read at fixed commits**
-  (pyproject.toml). Kepler's `intervals()` raised OverflowError for a law whose amplitude the
-  data do not pin down, which ended a table question offered the nine laws. The fix is commit
-  1b49dc1 on branch `fix/intervals-overflow` in `~/Documents/dev/kepler-intervals-fix`, not
-  pushed. When it is merged and research-loop is pinned to it, drop the override.
+- **Kepler and research-loop are read at fixed commits** (pyproject.toml). Kepler's
+  `intervals()` raised OverflowError for a law whose amplitude the data do not pin down,
+  which ended a table question offered the nine laws. The fix is commit 1b49dc1, since
+  merged; this project overrides research-loop's own Kepler pin to read it.
+- **The first-order formula is for kinds near the exponential one.** Far from it the sign is
+  right and the size is not (bell curve: -0.154 against -0.260), and for whole-number kinds
+  it is wrong (docs/stage-4.md). `lower_bound` holds everywhere.
+- **Averages over a best path's numbers come to their limit slowly in the far tail**: take
+  them to an endless grid, and do not trust the highest levels on oblong grids.
 - **Other sessions edit `~/Documents/dev/research-loop` and
   `~/Documents/dev/kepler-experimentation`.** Never install either as a live checkout here:
   one was edited in the middle of stage 1 (docs/stage-1.md).

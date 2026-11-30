@@ -104,3 +104,78 @@ Baccelli, Borovkov and Mairesse 2000; Krug, Meakin and Halpin-Healy 1992; Stoyan
 - Hu and Shao 2009: https://www.maths.tcd.ie/EMIS/journals/EJP-ECP/article/download/1509/1864.pdf
 - Lin and Seppäläinen 2010: https://arxiv.org/abs/1009.4967
 - Alm and Deijfen 2015: https://arxiv.org/abs/1412.5924
+
+## Second search, 2026-11-30: the numbers on the best path, and the first-order argument
+
+A second search by an agent, made after this project had measured which numbers the best
+path collects in the exponential world and found a form for them
+([stage-4.md](stage-4.md)). As before, this is its report condensed, and I have not read the
+papers. "Read" means the agent read the passage; "its own working" marks what it derived.
+
+**The form is a published theorem.** Martin, Sly and Zhang, "Convergence of the environment
+seen from geodesics in exponential last-passage percolation" (arXiv:2106.05242; J. Eur. Math.
+Soc. 2025). From their abstract (read): "for geodesics in the direction of the diagonal, the
+limiting weight distribution has density (1/4 + x/2 + x^2/8)e^{-x}, and so is a mixture of
+Gamma(1,1), Gamma(2,1) and Gamma(3,1) distributions with weights 1/4, 1/2, and 1/4
+respectively." That is exactly the form this project's grids gave.
+
+- They give it for every direction (their Proposition 1.5, read): in direction
+  ((1 − ρ)², ρ²) the mixture weights are ((ρ⁴ + (1 − ρ)⁴)/(ρ² + (1 − ρ)²), 2ρ(1 − ρ),
+  2ρ²(1 − ρ)²/(ρ² + (1 − ρ)²)). `gridpaths.firstorder.mixture` is this, with ρ written in
+  terms of rows over columns.
+- What converges (their Theorems 1.1 to 1.4, read): the empirical environment along the
+  geodesic, tested against bounded continuous functions. Averages of unbounded functions,
+  which a kind's quantile function is, are not stated.
+- They say nothing about the time constant's dependence on the weights, a variance, or a
+  comparison with size-biased numbers. They pose geometric weights as an open question.
+
+**The first-order argument is published for the sister problem.** Bates, "Empirical
+measures, geodesic lengths, and a variational formula in first-passage percolation"
+(arXiv:2006.12580; Mem. Amer. Math. Soc. 2024). His Lemma 3.5 (read) is the argument used
+here: the derivative of the time constant in the direction of a change to the weights is the
+average of that change over the limiting path measures, where the derivative exists. Two
+limits he states: differentiability is only guaranteed off a countable set, not at a chosen
+distribution; and it is unclear whether every optimising measure is a limit of geodesics.
+He remarks that the methods "could be adapted to last-passage percolation". Krishnan,
+Rassoul-Agha and Seppäläinen (arXiv:2101.12324) write of such results that "no particular
+nontrivial case can be identified where the limit holds".
+
+**The two statements, checked a second time** (2026-11-30, while writing stage 4 up). Two
+separate fetches of the papers' own text were asked for the statements word for word, and
+agree with the above. For Martin, Sly and Zhang: the title, the density in the abstract, and
+Proposition 1.5, which gives the chance that a number on the best path exceeds h in
+direction ((1 − ρ)², ρ²) as (1 + ρ(1 − ρ)h / ((1 − ρ)² + ρ²)) × (1 + ρ(1 − ρ)h) × exp(−h).
+Multiplied out, that is the mixture given above (my algebra, and what
+`gridpaths.firstorder` is tested against). Their convergence is almost sure, for bounded
+continuous functions. For Bates: Lemma 3.5 as described, with "differentiable off a
+countable set", and his Remark 1.4 on last-passage percolation. What was read is the
+introductions and the statements. The proofs were not read, by the fetches or by me.
+
+**What was not found.**
+
+- Any statement of the derivative of this model's limit at the exponential kind using Martin,
+  Sly and Zhang's law; any expansion around the exponential or geometric kinds.
+- Any comparison of the best path's numbers with size-biased numbers, or their variance.
+
+**What that makes of this project's formula** (the agent's own reading, and mine):
+
+- *A proved bound.* A world's best total is at least its total along the exponential world's
+  best path. With Martin, Sly and Zhang's theorem that gives, for every kind, limit ≥ twice
+  the average of its levelled quantile function over their mixture. This is `lower_bound`.
+  It needs their convergence for the kind's quantile function, which is unbounded; that step
+  is not in their theorem as stated and I have not checked it.
+- *A supported conjecture.* That the bound is tight to first order, which is the formula
+  itself, needs the derivative to exist at the exponential kind. That is not proved. The
+  registered test of stage 4 is evidence for it.
+- *An elementary consequence.* On the diagonal their mixture is one exponential number plus
+  a number of further ones that is 0, 1 or 2 with chances a quarter, a half, a quarter. Its
+  average excess over any level exceeds a size-biased number's by level² × exp(−level) / 8.
+  That is why the formula's sign follows the way the quantile function curves.
+
+Sources:
+
+- Martin, Sly and Zhang 2021: https://arxiv.org/abs/2106.05242
+- Bates 2024: https://arxiv.org/abs/2006.12580
+- Krishnan, Rassoul-Agha and Seppäläinen 2023: https://arxiv.org/abs/2101.12324
+- Gatea 2022 (the variational formula restated for this model): https://arxiv.org/abs/2209.14478
+- van den Berg and Kesten 1993: https://projecteuclid.org/euclid.aoap/1177005507

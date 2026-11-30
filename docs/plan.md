@@ -98,8 +98,17 @@ instead is the hazard rule. Stage 3 and three further pieces of work were agreed
 done ([stage-2b.md](stage-2b.md), [stage-3.md](stage-3.md), [errors.md](errors.md),
 [literature.md](literature.md)). One rule above has changed: a world's limit is still read
 only where the loop finds its law, but the number quoted is now the limit with the power
-fixed. What follows is D5.
-Stages 2 and 3 are my proposal for what follows and are not yet agreed. The owner's third
+fixed. D5 agreed three more pieces, all done on 2026-11-30: thinner grids
+([stage-3b.md](stage-3b.md)); the second property, which turned out to be a first-order
+formula and is written up as stage 4 ([stage-4.md](stage-4.md)); and a way to offer the loop
+a law of one's own (a branch of research-loop, not merged). What follows is D6.
+
+| stage | question | what decided it |
+| --- | --- | --- |
+| 3b | On grids thinner than 1 by 32: how does the limit leave 2, and do kinds of one skewness meet? | a registered study (`studies/strip`), 12 of 17 held |
+| 4 | What, beside skewness, decides a kind's limit? | a look that found an argument, then a registered test of the formula it gives (`studies/collected`), 21 of 22 held |
+
+Stages 2 and 3 were my proposal when this plan was written and were agreed in D3 and D4. The owner's third
 step, the two-strings world, is logged as a separate project at his request
 ([next-projects.md](next-projects.md)).
 
