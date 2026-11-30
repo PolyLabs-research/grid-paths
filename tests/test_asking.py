@@ -52,3 +52,36 @@ def test_too_few_limits_and_no_family_question(tmp_path):
     family = asking.family_law(tmp_path / "q", tmp_path / "lab", "family", "knob", worlds, "knob")
     assert family == {"id": "family", "verdict": "not asked", "law": None, "rows": 3}
     assert not (tmp_path / "q").exists()
+
+
+def test_a_grid_that_is_not_square(tmp_path):
+    questions, lab = tmp_path / "questions", tmp_path / "lab"
+    answer = asking.world_limit(
+        questions, lab, "w", "exponential", 9, {**TINY, "repeats": 4}, proportion=0.25
+    )
+    assert answer["proportion"] == 0.25
+    text = (questions / "w.py").read_text()
+    assert "ROOT = 0.5" in text and "0.25 times as tall as wide" in text
+    assert "side of the square of the same area" in (questions / "w.toml").read_text()
+    # the grids really are that shape: side 16 at a quarter is 8 rows by 32 columns
+    from gridpaths import reading
+    from gridpaths.limits import records_of
+
+    runs = {(r["x"], r["seed"]): r["y"] for r in records_of(lab, "w")}
+    assert runs[(16.0, 1)] == reading("exponential", 8, 32, stream=9, seed=1)
+    with pytest.raises(ValueError):
+        asking.world_limit(questions, lab, "v", "exponential", 9, TINY, proportion=2.0)
+
+
+def test_a_square_grid_is_asked_exactly_as_before(tmp_path):
+    """The files written for a square grid must not change by a byte: a question already in a
+    ledger is checked against them whenever it is read back."""
+    questions, lab = tmp_path / "questions", tmp_path / "lab"
+    asking.world_limit(questions, lab, "w", "geometric", 7, TINY, q=0.5)
+    assert (questions / "w.py").read_text() == (
+        '"""Written by gridpaths.asking: the reading of one square grid."""\n\n'
+        "from gridpaths import reading\n\n\n"
+        "def run(side, seed):\n"
+        '    return reading("geometric", side, side, stream=7, seed=seed, q=0.5)\n'
+    )
+    assert 'x = "side of the grid"' in (questions / "w.toml").read_text()

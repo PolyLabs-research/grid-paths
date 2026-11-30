@@ -21,6 +21,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import math
 from pathlib import Path
 
 from research_loop import cli
@@ -51,7 +52,7 @@ FAMILY_NEEDS = 6  # rows the loop's rule for a table needs: four to fit, two hel
 
 SIZE_QUESTION = """# Written by gridpaths.asking.
 id = "{id}"
-x = "side of the grid"
+x = "{x}"
 y = "reading"
 fit_at = {fit_at}
 heldout_pool = {heldout_pool}
@@ -71,6 +72,21 @@ from gridpaths import reading
 def run(side, seed):
     return reading({name}, side, side, stream={stream}, seed=seed{settings})
 '''
+
+# A grid that is not square: `side` is the side of the square of the same area, and the grid
+# has rows = side * sqrt(proportion) and columns = side / sqrt(proportion), to the nearest whole
+# number, so that rows over columns is the proportion.
+EXPERIMENT_OBLONG = '''"""Written by gridpaths.asking: the reading of one grid, {proportion:g} times as tall as wide."""
+
+from gridpaths import reading
+
+ROOT = {root!r}  # the square root of rows over columns
+
+
+def run(side, seed):
+    rows, cols = max(1, round(side * ROOT)), max(1, round(side / ROOT))
+    return reading({name}, rows, cols, stream={stream}, seed=seed{settings})
+'''  # noqa: E501
 
 FAMILY_QUESTION = """# Written by gridpaths.asking.
 id = "{id}"
@@ -126,22 +142,36 @@ def world_limit(
     name: str,
     stream: int,
     design: dict | None = None,
+    proportion: float = 1.0,
     **settings,
 ) -> dict:
     """Ask one world's size question and return its answer: the verdict, the law, the constants
     of the power-approach law fitted to every size measured, and `read`, whether the limit may
     be taken from them. `design` (fit_at, heldout_pool, repeats) is stage 0's unless given;
-    only stage 0's has been checked."""
+    only stage 0's has been checked. `proportion` is rows over columns: 1 for a square grid;
+    for any other, the question's "side" is the side of the square of the same area."""
+    if not 0 < proportion <= 1:
+        raise ValueError("proportion is rows over columns, above 0 and at most 1")
     design = {"fit_at": FIT_AT, "heldout_pool": HELDOUT_POOL, "repeats": REPEATS, **(design or {})}
     text = "".join(f", {k}={v!r}" for k, v in sorted(settings.items()))
-    _write_once(
-        questions / f"{qid}.py",
-        EXPERIMENT.format(name=json.dumps(name), stream=stream, settings=text),
-    )
+    if proportion == 1.0:
+        experiment = EXPERIMENT.format(name=json.dumps(name), stream=stream, settings=text)
+        x = "side of the grid"
+    else:
+        experiment = EXPERIMENT_OBLONG.format(
+            name=json.dumps(name),
+            stream=stream,
+            settings=text,
+            proportion=proportion,
+            root=math.sqrt(proportion),
+        )
+        x = "side of the square of the same area"
+    _write_once(questions / f"{qid}.py", experiment)
     _write_once(
         questions / f"{qid}.toml",
         SIZE_QUESTION.format(
             id=qid,
+            x=x,
             fit_at=json.dumps(list(design["fit_at"])),
             heldout_pool=json.dumps(list(design["heldout_pool"])),
             repeats=design["repeats"],
@@ -153,6 +183,7 @@ def world_limit(
         "id": qid,
         "world": name,
         **settings,
+        "proportion": proportion,
         "stream": stream,
         "verdict": summary["verdict"],
         "law": summary.get("law"),
