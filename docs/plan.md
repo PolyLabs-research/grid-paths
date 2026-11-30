@@ -109,6 +109,7 @@ a law of one's own (a branch of research-loop, not merged). What follows is D6.
 | 4 | What, beside skewness, decides a kind's limit? | a look that found an argument, then a registered test of the formula it gives (`studies/collected`), 21 of 22 held |
 | 4b | Does that argument work away from the solved world? (D6 (a)) | a registered test along the gamma family (`studies/slope`), 9 of 9 held |
 | 5 | And in whole-number worlds, where best paths tie? (D6 (b)) | a look that found the tie-aware form and an exact identity, then a registered test (`studies/geometric`), 12 of 12 held |
+| 5b | What does the geometric world's best path collect? (D7 (a)) | a look that found a form, then a registered test at fresh q (`studies/geometric-form`), 13 of 14 held; the form failed at one q of four |
 
 Stages 2 and 3 were my proposal when this plan was written and were agreed in D3 and D4. The owner's third
 step, the two-strings world, is logged as a separate project at his request

@@ -5,7 +5,7 @@ established, what is open, and how to carry on. Brought up to date at the end of
 
 ## In one paragraph
 
-Stages 0 to 5 are done (2026-11-29 and 30). The instrument reads solved worlds right, and a
+Stages 0 to 5b are done (2026-11-29 and 30). The instrument reads solved worlds right, and a
 limit four times sharper than the loop's has been checked and is now the one quoted. Across
 45 unsolved kinds on the square (some in up to fifteen further directions) and the solved
 worlds: the direction of a kind's hazard says which side of 2 its world reads (42 kinds,
@@ -19,12 +19,14 @@ registered test on eight fresh kinds and four oblong worlds; and the same argume
 each world's own best path, gives the slope of the gamma family's curve at shapes far from
 the solved one (stage 4b, registered, 9 of 9). In whole-number worlds, where best paths
 tie, the same argument works through the cells on some best path, not through any one best
-path (stage 5, registered, 12 of 12), resting on an exact identity proved here. Nothing
+path (stage 5, registered, 12 of 12), resting on an exact identity proved here. What the
+geometric world's best path collects, which the literature asks, has a close form here with
+nothing fitted, good to about 1% but not exact (stage 5b, 3 of 4 registered fits). Nothing
 found in the literature
 states the hazard rule or the formula. A note to a specialist is drafted and on hold by
 the owner's word (D5, D7). The repository is public since 2026-11-30 (D7). D6's (a) and (b)
-are done (stages 4b and 5); D7 chose a form for what the geometric world's best paths
-collect next, then why whole-number kinds read lower.
+are done (stages 4b and 5); D7 (a), a form for what the geometric world's best paths
+collect, is done (stage 5b); D7 (b), why whole-number kinds read lower, is next.
 
 ## How to resume
 
@@ -98,6 +100,11 @@ collect next, then why whole-number kinds read lower.
   12 held; `studies/geometric`, docs/stage-5.md). Poisson means 1 and 4 along the mean,
   geometric q = 0.7 along the negative binomial r, the geometric family at q = 0.3 (known
   0): within 1.1, 0.1, 0.4 and 1.3 errors. The leftmost best path alone misses by 54 to 291.
+- **A close form for what the geometric world's leftmost best path collects** (registered;
+  `studies/geometric-form`, docs/stage-5b.md): P(j) (a + b j + (j ln q)² / 8), a and b from
+  the total and the known average. Held at fresh q = 0.3, 0.58, 0.72; **failed** at 0.42; the
+  misses lean one way, so it is good to about 1% and not exact. The j² coefficient held for
+  some best path at all four.
 - **An exact identity for whole-number kinds** (proved; `gridpaths.ties`, tests): the cells
   of number j + 1 that every best path uses are, on average, P(j + 1) / P(j) times the cells
   of number j on some best path.
@@ -165,7 +172,7 @@ collect next, then why whole-number kinds read lower.
 
 ## Open
 
-- D7 (a), under way: a form for what the geometric world's best paths collect.
+- D7 (b), next: why whole-number kinds read below continuous ones of the same skewness.
 - **The note is on hold**, by the owner's word (D5, D7). `docs/note-draft.md` is kept up to
   date and has not been sent to anyone. Do not send it until he says so.
 - **The repository is public** (D7, 2026-11-30), with no licence file; a licence is his to

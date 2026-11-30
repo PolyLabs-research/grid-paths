@@ -55,6 +55,8 @@ and a verdict by a rule fixed beforehand. `lab verify` checks the order.
 | What the best path collects changes from world to world: in the gamma family it leans on the largest numbers less as the shape grows (excess over 4 on the exponential scale 0.156 at shape 0.6, 0.147 at 1, 0.113 at 19) | **exploratory** | [docs/stage-4b.md](docs/stage-4b.md) | `studies/slope` |
 | In whole-number worlds best paths tie, and one best path does not give the slope of the limit (the leftmost best path misses by 54 to 291 errors); the cells on some best path do. At Poisson means 1 and 4, geometric q = 0.7 along the negative binomial r, and the geometric family at q = 0.3 (slope known to be 0), the tie-aware slope was within 1.1, 0.1, 0.4 and 1.3 errors | **registered, held** (12 of 12) | [docs/stage-5.md](docs/stage-5.md) | `studies/geometric` |
 | An exact identity for any whole-number kind: the cells of number j + 1 that every best path uses are, on average, P(j + 1) / P(j) times the cells of number j that lie on some best path; so the tie-aware slope is the same from both sides | **proved** here (one paragraph), and checked exactly over every 2-by-3 grid of three values | [docs/stage-5.md](docs/stage-5.md) | `gridpaths.ties`, `tests/test_ties.py` |
+| What the geometric world's leftmost best path collects: the kind's chance of each number j times a + b j + (j ln q)² / 8, with a and b fixed by known facts (nothing fitted). It fitted at fresh q = 0.3, 0.58, 0.72 and failed at 0.42 (chi-square per class 2.28 against 2); the exponential theorem rounded down fails where they differ | **registered: held at 3 of 4, failed at 1** (13 of 14 predictions held in the study) | [docs/stage-5b.md](docs/stage-5b.md) | `studies/geometric-form` |
+| The form's misses lean one way (more zeros than it says, fewer ones, at 8 of 9 values of q, by 0.2% to 2%): close to 1%, not exact | **exploratory** | [docs/stage-5b.md](docs/stage-5b.md) | `studies/geometric-form` |
 | Most of the sharper limit's gain is in weighting each grid size by its own error (0.007 to 0.0029), not in holding the power (to 0.0018) | **exploratory** (twelve solved worlds on record) | [docs/errors.md](docs/errors.md) | |
 | Nothing in the literature states, proves or refutes the hazard rule; no sweep across kinds has been published for this world | **a reading** (a search by an agent; papers not read by me) | [docs/literature.md](docs/literature.md) | |
 | The best path's numbers are a 2021 theorem (Martin, Sly and Zhang); the first-order argument is proved for the sister problem (Bates); nothing found states the formula, the direction factor or the bound for this world | **a reading** (a second search by an agent; the two statements then fetched and checked, the proofs not read) | [docs/literature.md](docs/literature.md) | |
@@ -70,7 +72,7 @@ Status is one of: **registered, held** (n of m predictions) · **registered, fai
   and against what is known of the solved kinds
 - `docs/plan.md`: the plan and its stages
 - `docs/decisions.md`: the decisions log (D1, D2, ...)
-- `docs/stage-0.md` to `docs/stage-5.md`, `docs/errors.md`, `docs/literature.md`: the write-ups
+- `docs/stage-0.md` to `docs/stage-5b.md`, `docs/errors.md`, `docs/literature.md`: the write-ups
 - `docs/note-draft.md`: a note to a specialist, kept up to date and not sent (on hold, D5)
 - `docs/next-projects.md`: other open worlds, logged as projects that could follow this one
 - `docs/data.md`: how runs are generated and told apart

@@ -342,3 +342,11 @@ this machine's paths in the loop's reports. It has no licence file, so others ma
 but not reuse it; which licence, if any, is his to say. It cannot yet be installed by
 others: `pyproject.toml` reads research-loop from a path on this machine.
 
+*What came of it* (2026-11-30, (a)). [stage-5b.md](stage-5b.md), `studies/geometric-form`,
+13 of 14 held. A form with nothing fitted for what the geometric world's leftmost best path
+collects fitted at three fresh values of q and failed at the fourth (0.42); after the
+verdict its misses lean one way, so it is close (about 1% per class) and not exact. My
+recommendation of (a) was right that it was cheap (25 minutes of runs) and that it would
+find something on a question the literature asks; I had hoped for an exact form, and it is
+not one. (b) is next.
+
