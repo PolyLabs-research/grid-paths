@@ -1,0 +1,12 @@
+# Written by gridpaths.asking.
+id = "f-family"
+x = "rows over columns"
+y = "limit of the reading"
+laws = ["constant", "logarithmic", "linear", "power", "exponential", "exponential_area", "relaxation", "logistic", "shifted_power"]
+
+[experiment]
+kind = "table"
+table = "f-family.csv"
+x_column = "x"
+y_column = "limit"
+y_err_column = "error"
