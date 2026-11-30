@@ -263,3 +263,14 @@ the less certain. I would leave (d) until (a) says whether the idea holds at all
 2, and (c) until there is a reason to prefer it. On (e): I would still hold the note until
 (a) is in, since it either strengthens the note's second section or limits it.
 
+*Added 2026-11-30, before any answer.* After D6 was written the argument of stage 4 was
+checked by a second derivation: a reviewer given the published theorem and none of my
+working reached the same bound and the same formula, with the same numbers
+([stage-4.md](stage-4.md), "A second derivation"). Two things came of it that bear on the
+choice. The bound is proved, granted the theorem, for kinds bounded below, and for some
+families (gamma numbers of shape 0.146 to 1, among others) it is itself above 2, so there
+the falling side of the hazard rule is no longer only a regularity. And near the solved
+world the formula reduces to the skewness, limit = 2 + (skewness − 2) / 12, which ties stage
+4 back to stage 2b. Neither changes my recommendation of (a), then (b). Both make the note
+of (e) stronger than it was when D5 put it on hold; it is still on hold.
+

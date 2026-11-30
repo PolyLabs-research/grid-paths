@@ -80,8 +80,13 @@ bound for every weight distribution,
 
     r >= 2 E_nu[X],                                                          (B)
 
-granted their convergence for the unbounded function Q, which is not in the theorem as
-stated (bounded continuous test functions) and which I have not checked. Linearising (B) at
+For weights bounded below this follows from their Theorem 1.1 as stated: Q is nondecreasing
+and left-continuous, so it is an increasing limit of bounded continuous functions, and a
+lower bound needs no more. For weights unbounded below (normal, say) the small values of E
+on the geodesic need a further argument, which I have only sketched (the on-path weights
+dominate i.i.d. exponentials by Harris-FKG). (B) never exceeds sqrt(17)/2 = 2.0616, and it
+is below 2 for every IFR distribution, so it can only speak for the DFR side. Linearising
+(B) at
 Q = id, and supposing, by the usual envelope argument, that the first-order term of the
 bound is the first-order term of r itself, gives
 
@@ -98,9 +103,14 @@ anywhere. Three consequences:
   first-order term.
 - With their Proposition 1.5 for a general direction, the same argument gives
   r(p) = 2 + v(p) s(Q) + higher order, with v(p) = 4 sqrt(p) / (1 + sqrt(p))^2.
-- For the seven continuous DFR distributions I have simulated (gamma with shape 0.25 to
-  0.71, Weibull(0.8), Lomax(8), a hyperexponential) the bound (B) is itself above 2 (2.026
-  to 2.051), so for those r > 2 would follow from (B) alone.
+- The bound (B) is itself above 2 for gamma weights with shape in (0.146, 1), Weibull
+  weights with shape in (0.485, 1) and Lomax weights with alpha > 3.33, among them all seven
+  continuous DFR distributions I have simulated (2.026 to 2.051). If I have this right,
+  r > 2 is then a theorem for those, given yours.
+- For a perturbation of the exponential density, s(Q) = (skewness - 2) / 12 to first order.
+  So r = 2 + (skewness - 2)/12 near the exponential, whatever the family, which is what the
+  "further observations" at the end of this note see from far away. The slope of r against
+  skewness measured across the gamma family at shape 1 is 0.083 +- 0.005.
 
 I tested (F) on eight distributions close to the exponential, none simulated before, with
 the predictions fixed in advance. Diagonal direction; standard errors 0.0011 to 0.0013:

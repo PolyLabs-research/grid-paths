@@ -162,8 +162,11 @@ introductions and the statements. The proofs were not read, by the fetches or by
 - *A proved bound.* A world's best total is at least its total along the exponential world's
   best path. With Martin, Sly and Zhang's theorem that gives, for every kind, limit ≥ twice
   the average of its levelled quantile function over their mixture. This is `lower_bound`.
-  It needs their convergence for the kind's quantile function, which is unbounded; that step
-  is not in their theorem as stated and I have not checked it.
+  It needs their convergence for the kind's quantile function, which is unbounded. For a
+  kind bounded below that follows from the theorem as stated, since a bound from below needs
+  the quantile function only approximated from below by bounded continuous functions; for a
+  kind with no smallest number it needs a further step that has not been checked
+  ([stage-4.md](stage-4.md), "A second derivation").
 - *A supported conjecture.* That the bound is tight to first order, which is the formula
   itself, needs the derivative to exist at the exponential kind. That is not proved. The
   registered test of stage 4 is evidence for it.

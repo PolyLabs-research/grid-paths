@@ -84,8 +84,15 @@ in docs/decisions.md).
   argument is not proved.
 - **A bound for every kind** (`gridpaths.firstorder.lower_bound`): no fresh limit is under
   it (registered, held), and no square world on record is by more than a third of an error.
-  For seven continuous kinds with a falling hazard the bound is itself above 2. It rests on
-  the published theorem and one step that has not been checked (docs/stage-4.md).
+  For kinds bounded below it is proved, granted the published theorem; an independent
+  reviewer derived it a second time without my working (docs/stage-4.md, "A second
+  derivation"). It is above 2 for gamma kinds of shape 0.146 to 1, weibull kinds of c 0.485
+  to 1 and lomax kinds of alpha above 3.33: for those the falling side of the hazard rule is
+  proved. It is below 2 for every rising hazard, so the rising side is not proved for any
+  kind. For kinds with no smallest number one step is unchecked.
+- **Near the exponential kind the formula is the skewness** (a reading; docs/stage-4.md):
+  limit = 2 + (skewness − 2) / 12 to first order. The slope of the skewness curve where it
+  crosses 2 should be one twelfth; two fresh gamma worlds give 0.083 ± 0.005 (exploratory).
 
 ## Refuted
 

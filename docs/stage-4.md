@@ -35,7 +35,13 @@ second statistic. Near the solved world there is a formula, with nothing fitted 
   the average of its levelled Q over the numbers on the exponential world's best path. No
   limit measured in this project is below it. For the seven continuous kinds with a falling
   hazard measured in stages 1 and 2, the bound is itself above 2 (2.026 to 2.051): for them
-  "reads above 2" follows from the theorem and one line.
+  "reads above 2" is proved, granted the published theorem. The same goes for every gamma
+  kind of shape 0.146 to 1, every weibull kind of c 0.485 to 1 and every lomax kind of alpha
+  above 3.33. The bound proves nothing on the rising side.
+- **Near the solved world the formula is the skewness**: limit = 2 + (skewness − 2) / 12, to
+  first order. That is the reason behind stage 2b's skewness curve near 2, and it gives the
+  curve's slope there, one twelfth. Two fresh gamma worlds give 0.083 ± 0.005. (Found by an
+  independent reviewer after the verdict; see "A second derivation" below.)
 
 What here is new and what is not is set out at the end.
 
@@ -143,6 +149,64 @@ on the wrong side of 2.
 - The direction factor is where stage 3's "how does the limit leave 2" seems to be answered:
   see [stage-3b.md](stage-3b.md), the last section.
 
+## A second derivation, and what it added
+
+Made after the verdict and after the rest of this page was drafted, so nothing in this
+section is registered.
+
+The argument matters more than any one number here, so it was checked another way: a second
+agent was given the published theorem's statement and the question "what follows for other
+kinds of number", and none of my working. Its report, with what I then checked myself:
+
+- **The same bound and the same formula.** It derived both, and its numbers for seven kinds
+  agree with `gridpaths.firstorder` to four decimals (the bound for gamma numbers of shape
+  0.5 is 2.0439 by both, for uniform numbers 1.5155 by both, and so on).
+- **The bound is proved for kinds that are bounded below**, granted the published theorem.
+  A bound from below needs Q only approximated from below by bounded continuous functions,
+  and the theorem as stated covers those. That includes whole-number kinds, for which the
+  bound is slack. For kinds with no smallest number (bell curve, laplace, logistic, gumbel)
+  one more step is needed, about how small the smallest numbers on the best path can be. The
+  reviewer gave an argument for it. Nobody has checked that argument.
+- **What the bound can and cannot prove.** It is never above √17 / 2 = 2.0616, and it is
+  below 2 for every kind with a rising hazard. So it can prove "above 2" for a hazard that
+  falls gently, and can never prove "below 2". It is above 2 for gamma numbers of shape
+  0.146 to 1, weibull numbers of c 0.485 to 1, and lomax numbers of alpha above 3.33
+  (found with `lower_bound`, which agrees with the reviewer's values). For those kinds the
+  falling side of the hazard rule is proved, granted the theorem. The rising side is not
+  proved for any kind.
+- **Near the solved world, the formula is the skewness.** For a small change to the
+  exponential kind's density, the formula's score is exactly (skewness − 2) / 12 to first
+  order (the reviewer's result; I have worked the algebra through and it holds). So
+
+      limit  =  2 + (skewness − 2) / 12     (to first order, near the exponential kind).
+
+  This is the reason behind stage 2b's finding that skewness predicts the limit of
+  continuous kinds, at least near 2, and it gives the slope of that curve where it crosses
+  2: one twelfth, 0.0833. The two fresh gamma worlds of this study, either side of the
+  crossing, give 0.0832 ± 0.0049. It does not explain why kinds far from the exponential
+  kind stay on one curve, and it is no help with whole-number kinds, where the formula fails.
+
+The two forms of the formula differ only at second order, and the registered test cannot
+tell them apart:
+
+| Kind | Skewness | 2 + (skewness − 2) / 12 | The registered formula | Measured |
+| --- | --- | --- | --- | --- |
+| gamma, shape 0.85 | 2.169 | 2.0141 | 2.0141 | 2.0132 ± 0.0012 |
+| gamma, shape 1.2 | 1.826 | 1.9855 | 1.9855 | 1.9847 ± 0.0011 |
+| weibull, c = 0.9 | 2.345 | 2.0287 | 2.0277 | 2.0260 ± 0.0013 |
+| weibull, c = 1.12 | 1.688 | 1.9740 | 1.9733 | 1.9709 ± 0.0011 |
+| eased, bend 0.4 | 2.336 | 2.0280 | 2.0277 | 2.0269 ± 0.0013 |
+| eased, bend -0.4 | 1.731 | 1.9776 | 1.9773 | 1.9780 ± 0.0011 |
+| wavy, wave 0.25 | 1.631 | 1.9693 | 1.9689 | 1.9648 ± 0.0012 |
+| wavy, wave -0.25 | 2.372 | 2.0310 | 2.0311 | 2.0259 ± 0.0012 |
+
+Far from the exponential kind they part, and neither is right: for the bell curve the
+skewness form gives 1.833 and the registered formula 1.846, where the world reads 1.740.
+
+The reviewer also noted a bound from above for kinds with a rising hazard, from the solved
+world's limit alone. It is too weak to give the rule: for gamma numbers of shape 2 it says
+at most 2.129, where the world reads 1.944.
+
 ## What is new here and what is not
 
 From two searches of the literature by an agent ([literature.md](literature.md)). The two
@@ -158,19 +222,22 @@ proofs have not been read.
   the formula; that its sign is the hazard rule's; the direction factor; and the bound.
   Nothing found states a derivative or an expansion of this model's limit at the exponential
   kind, or the hazard rule in any form.
-- **Not proved.** The bound needs Martin, Sly and Zhang's convergence for a kind's quantile
-  function, which is unbounded, where their theorem is stated for bounded functions. The
-  formula needs, beyond that, the limit to have a derivative at the exponential kind. Before
-  levelling, a world's limit is the largest of many totals that are each a straight-line
-  function of Q, so along any line of kinds it curves upward, and a function that does has a
-  derivative at all but countably many points. That is as far as Bates's result goes for the
-  sister problem: it cannot say that a chosen kind is not one of the exceptions. The
-  registered test is evidence that the exponential kind is not.
+- **Proved, granted the published theorem: the bound, for kinds bounded below.** For kinds
+  with no smallest number it rests on one further step that nobody has checked.
+- **Not proved: the formula.** It needs the limit to have a derivative at the exponential
+  kind, which in turn needs every nearly-best path, and not only the best one, to collect
+  the same numbers. Before levelling, a world's limit is the largest of many totals that
+  are each a straight-line function of Q, so along any line of kinds it curves upward, and a
+  function that does has a derivative at all but countably many points. That is as far as
+  Bates's result goes for the sister problem: it cannot say that a chosen kind is not one of
+  the exceptions. The registered test is evidence that the exponential kind is not.
 
 ## Checked another way
 
 `lab verify` passes on every ledger. The best-path code is tested against every path listed
 out on small grids. The formula's closed form is tested against its definition, and gives
 the same scores as the fresh best paths do with no form assumed. Part A is a check against a
-published theorem, whose statement was fetched and checked. Not checked: nobody else has
-reviewed the argument, and the two papers' proofs have not been read.
+published theorem, whose statement was fetched and checked. The bound and the formula were
+derived a second time by a reviewer who had the theorem and not my working, with the same
+numbers. Not checked: no specialist has seen any of it; the two papers' proofs have not been
+read; the reviewer's step for kinds with no smallest number has not been checked by anyone.
