@@ -189,5 +189,12 @@ and bears on how sharp the other tests are; then (a); then (b).
 I recommend 1 first, then 2. If the note goes out, the code it offers should be visible,
 which is 5.
 
-*Chosen:* not yet answered.
+*Chosen:* (2026-11-30) "hold off on the note for now, I suspect we may pick up further
+questions on this and may want to expand the note. agree on the others".
+
+*How I read it.* 1: the note is not sent, and is kept up to date as a draft. 2, 3 and 4: go
+ahead. 5 I have left as it is: I put the repository's visibility to him as something that
+followed from sending the note, and the note is on hold, so I have not taken "agree on the
+others" as an instruction to publish. The repository stays private, and no page goes on the
+site, until he says so in as many words.
 
