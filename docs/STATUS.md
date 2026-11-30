@@ -5,7 +5,7 @@ established, what is open, and how to carry on. Brought up to date at the end of
 
 ## In one paragraph
 
-Stages 0 to 4 are done (2026-11-29 and 30). The instrument reads solved worlds right, and a
+Stages 0 to 5 are done (2026-11-29 and 30). The instrument reads solved worlds right, and a
 limit four times sharper than the loop's has been checked and is now the one quoted. Across
 45 unsolved kinds on the square (some in up to fifteen further directions) and the solved
 worlds: the direction of a kind's hazard says which side of 2 its world reads (42 kinds,
@@ -17,10 +17,13 @@ world: a formula with nothing fitted gives a kind's limit there to first order, 
 numbers the solved world's best path collects (a published theorem), and it passed a
 registered test on eight fresh kinds and four oblong worlds; and the same argument, using
 each world's own best path, gives the slope of the gamma family's curve at shapes far from
-the solved one (stage 4b, registered, 9 of 9). Nothing found in the literature
+the solved one (stage 4b, registered, 9 of 9). In whole-number worlds, where best paths
+tie, the same argument works through the cells on some best path, not through any one best
+path (stage 5, registered, 12 of 12), resting on an exact identity proved here. Nothing
+found in the literature
 states the hazard rule or the formula. A note to a specialist is drafted and on hold, and
-the repository is private, both by the owner's word (D5). D6 chose (a), done as stage 4b,
-then (b), whole-number kinds near the geometric world, which is under way.
+the repository is private, both by the owner's word (D5). D6's (a) and (b) are done
+(stages 4b and 5). What comes next is his choice (D7 in docs/decisions.md).
 
 ## How to resume
 
@@ -90,6 +93,13 @@ then (b), whole-number kinds near the geometric world, which is under way.
   moves with the shape. At fresh shapes 0.6, 3.4 and 19 the prediction was within 0.7, 0.3
   and 2.0 errors of slopes measured from fresh limits; the exponential world's path numbers
   in its place miss by 9.3, 8.1 and 4.4 errors.
+- **Where best paths tie, the cells on some best path give the slope** (registered, 12 of
+  12 held; `studies/geometric`, docs/stage-5.md). Poisson means 1 and 4 along the mean,
+  geometric q = 0.7 along the negative binomial r, the geometric family at q = 0.3 (known
+  0): within 1.1, 0.1, 0.4 and 1.3 errors. The leftmost best path alone misses by 54 to 291.
+- **An exact identity for whole-number kinds** (proved; `gridpaths.ties`, tests): the cells
+  of number j + 1 that every best path uses are, on average, P(j + 1) / P(j) times the cells
+  of number j on some best path.
 - **A bound for every kind** (`gridpaths.firstorder.lower_bound`): no fresh limit is under
   it (registered, held), and no square world on record is by more than a third of an error.
   For kinds bounded below it is proved, granted the published theorem; an independent
@@ -154,10 +164,7 @@ then (b), whole-number kinds near the geometric world, which is under way.
 
 ## Open
 
-- D6 (b): whole-number kinds near the geometric world. A look is in `studies/geometric`.
-  Where best paths tie, the argument splits: raising sparse numbers gains what lies on some
-  best path, lowering them costs what lies on every best path, so the two one-sided slopes
-  at the geometric world can differ.
+- D7 in docs/decisions.md: what follows stage 5. Not yet answered.
 - **The note is on hold and the repository is private**, by the owner's word of 2026-11-30
   (D5). `docs/note-draft.md` is kept up to date and has not been sent to anyone. Do not send
   it, and do not make the repository public, until he says so.
@@ -189,6 +196,9 @@ then (b), whole-number kinds near the geometric world, which is under way.
 - **The first-order formula is for kinds near the exponential one.** Far from it the sign is
   right and the size is not (bell curve: -0.154 against -0.260), and for whole-number kinds
   it is wrong (docs/stage-4.md). `lower_bound` holds everywhere.
+- **In whole-number worlds there is no single best path.** Anything read from "the best
+  path" there depends on the tie-breaking rule (`geodesic.best_path` takes the leftmost);
+  use `gridpaths.ties`. Each tie-aware form alone is noisy; average the two per grid.
 - **Averages over a best path's numbers come to their limit slowly in the far tail**: take
   them to an endless grid, and do not trust the highest levels on oblong grids.
 - **Other sessions edit `~/Documents/dev/research-loop` and

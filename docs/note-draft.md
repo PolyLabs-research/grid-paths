@@ -11,6 +11,8 @@ This is the draft, kept up to date so that it is ready when he wants it.
   distributions is brought up to date.
 - Expanded 2026-11-30 after stage 4b: the derivative along the gamma family from the
   geodesic's own environment.
+- Expanded 2026-11-30 after stage 5: integer weights, the identity, and the derivative
+  through the union of geodesics.
 
 The literature search suggests Timo Seppäläinen, Firas Rassoul-Agha or James Martin for the
 percolation side and Ward Whitt for the queueing side ([literature.md](literature.md)).
@@ -157,6 +159,30 @@ gave -0.0801, -0.0677 and -0.0359, against -0.0827 +- 0.0027, -0.0686 +- 0.0020 
 -0.0408 +- 0.0017 measured from the time constants at k / sqrt(2) and k sqrt(2). With nu in
 place of pi_k it gives -0.0528, -0.0901 and -0.0514. So pi_k depends on k (the geodesic
 uses the upper tail less as k grows), and it is pi_k, not nu, that carries the derivative.
+
+**Integer weights.** For lattice weights the geodesic is not unique, and the argument above
+fails with any single geodesic: with the leftmost one, the one-sided rates are off by an
+order of magnitude. What works is the set of all geodesics. Move the law so that the
+distribution function at j falls by c_j per unit of a parameter, with the uniform variables
+fixed. Raising a vertex by one gains one if and only if it lies on some geodesic; lowering
+one loses one if and only if it lies on every geodesic. The two rates agree because of an
+identity I could not find stated: raising a vertex of weight j on some geodesic by one makes
+it lie on every geodesic, and conversely. Hence, on average, at any size and for any i.i.d.
+integer law,
+
+    #{vertices of weight j + 1 on every geodesic}  =  P(j + 1) / P(j)  ×
+    #{vertices of weight j on some geodesic}.
+
+So, if the rare raised vertices act independently (which I have not proved),
+
+    d g / d t  =  2 Σ_j  u_j c_j / P(j),
+
+with u_j the expected number of weight-j vertices on some geodesic per anti-diagonal. For
+Poisson weights moved along the mean, c_j = P(j), so dg/dλ = 2 u, the number of vertices
+per anti-diagonal on some geodesic. With predictions fixed in advance this gave, for
+dr/dλ, -0.0428 at λ = 1 and -0.0080 at λ = 4, against -0.0503 +- 0.0031 and
+-0.0085 +- 0.0004 measured from coupled samples; for geometric weights with q = 0.7
+moved toward the negative binomial, -0.0790 against -0.0810 +- 0.0014.
 
 **3. Thin rectangles.** For normal and uniform weights r(p) rises steadily toward 2 as p
 falls: 1.740 and 1.725 at p = 1; 1.943 and 1.938 at p = 1/181. From p = 1/16 down the two

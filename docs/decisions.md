@@ -293,3 +293,41 @@ it could have failed; it did not. It took 68 minutes for the run, not the 40 I s
 gamma shapes are slow to draw. The note's draft now has the result; it is still on hold.
 (b) is under way.
 
+*What came of it* (2026-11-30, (b)). [stage-5.md](stage-5.md), `studies/geometric`, 12 of
+12 held. In whole-number worlds best paths tie, one best path does not give the slope, and
+the set of all best paths does, through an exact identity found and proved during the look.
+My D6 description of (b) said its first step would be to measure what the geometric world's
+best path collects and build a formula for kinds near it. The look did measure it, for three
+readings of "the best path", but what turned out to matter was the ties, not a form, and no
+form was found. The note's draft has the result; it is still on hold. D6 is done.
+
+**D7. After stage 5** (2026-11-30). The first-order argument now works in both kinds of world
+measured here, through the world's own best path or its set of best paths. Two things are
+still open in it, and two of the owner's are waiting. None costs money; times are at half of
+one core.
+
+(a) *A form for what the geometric world's best paths collect.* Martin, Sly and Zhang pose
+it as an open question. At q = 0.5 the share of each number on some best path, divided by its
+chance, rises with the number almost as a quadratic, as the theorem's density does in the
+exponential world (1/4 + x/2 + x²/8), and the identity and the family's known limit fix two
+constraints on it. A look across five values of q, then a registered test of whatever form
+it suggests on fresh ones. About an hour, free. If a form exists, slopes near the geometric
+world could be predicted with no grid at all, as stage 4 did near the exponential one.
+(b) *Why whole-number kinds read lower.* A family that runs from a continuous kind to a
+whole-number one (for instance exponential numbers rounded to a grid of step θ, from θ = 0),
+read with the tie-aware argument along it. A look of about an hour, then a test. This is the
+question stage 2b left, and the one closest to the project's aim.
+(c) *The thin end*, D6 (c), still waiting: a registered test of the square-root departure from
+2 on thin grids, and the repeat of stage 3b's one claim I do not understand (M5). About an
+hour.
+(d) *The note.* Both tests D5 said might change it are in, and it carries them. It is ready to
+send whenever he wants, to whom he chooses. His to say.
+(e) *The repository's visibility.* Private. His to say.
+
+I recommend (d) now and (a) next. The note asks a specialist things they could answer in
+minutes (is the identity known; is the argument's unproved step known to hold), and the work
+is now deep enough that an outside check is worth more than another stage built on it. Of
+the research, (a) is the cheapest, it is data first, and it goes at a question the
+literature has asked; (b) after it, since a form near the geometric world would make (b)
+easier.
+
