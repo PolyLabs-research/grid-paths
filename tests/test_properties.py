@@ -137,6 +137,9 @@ NEWER = [
     ("negative_binomial", {"r": 2.0, "q": 0.1}),
     ("weibull", {"c": 1.5}),
     ("mixed_exponential", {"p": 0.5, "ratio": 4.0}),
+    ("eased_exponential", {"bend": 0.4}),
+    ("eased_exponential", {"bend": -0.4}),
+    ("wavy_exponential", {"wave": 0.25}),
 ]
 
 
@@ -158,3 +161,17 @@ def test_hazard_directions_of_the_newer_kinds():
         assert hazard(name) == "rising"
     assert hazard("beta", a=2, b=5) == "rising" and hazard("beta", a=0.5, b=0.5) == "mixed"
     assert hazard("lognormal", sigma=0.5) == "mixed"
+
+
+def test_the_bent_exponential_kinds():
+    assert hazard("eased_exponential", bend=0.4) == "falling"
+    assert hazard("eased_exponential", bend=-0.4) == "rising"
+    assert hazard("wavy_exponential", wave=0.25) == "mixed"
+    with pytest.raises(ValueError):
+        kind("eased_exponential").draw(np.random.default_rng(1), 5, bend=1.5)
+    # every number of a bent kind grows with the exponential number it is made from
+    e = np.linspace(0.0, 30.0, 3001)
+    for bend in (0.9, -0.9):
+        assert np.all(np.diff(e + bend * np.exp(-e)) > 0)
+    for wave in (0.9, -0.9):
+        assert np.all(np.diff(e + wave * np.sin(e)) > 0)

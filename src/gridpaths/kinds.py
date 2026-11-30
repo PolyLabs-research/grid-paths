@@ -110,6 +110,18 @@ def _beta(rng, size, a, b):
     return rng.beta(a, b, size)
 
 
+def _eased(rng, size, bend):
+    _need(abs(bend) < 1, "eased_exponential: bend must be between -1 and 1")
+    e = rng.exponential(1.0, size)
+    return e + bend * np.exp(-e)
+
+
+def _wavy(rng, size, wave):
+    _need(abs(wave) < 1, "wavy_exponential: wave must be between -1 and 1")
+    e = rng.exponential(1.0, size)
+    return e + wave * np.sin(e)
+
+
 def _poisson(rng, size, mean):
     _need(mean > 0, "poisson: mean must be positive")
     return rng.poisson(mean, size).astype(float)
@@ -248,6 +260,26 @@ KINDS: dict[str, Kind] = {
             mean=lambda a, b: a / (a + b),
             spread=lambda a, b: math.sqrt(a * b / (a + b + 1.0)) / (a + b),
             settings=("a", "b"),
+        ),
+        # Two kinds made by bending the exponential kind a little, for testing what a small
+        # departure from it does (gridpaths.firstorder). E is an exponential number.
+        Kind(
+            "eased_exponential",
+            "E + bend * exp(-E): the exponential kind with its small numbers pushed up "
+            "(bend > 0, a falling hazard) or down (bend < 0, a rising one)",
+            draw=_eased,
+            mean=lambda bend: 1.0 + bend / 2.0,
+            spread=lambda bend: math.sqrt(1.0 - bend / 2.0 + bend**2 / 12.0),
+            settings=("bend",),
+        ),
+        Kind(
+            "wavy_exponential",
+            "E + wave * sin(E): the exponential kind with a ripple, whose hazard rises and "
+            "falls by turns",
+            draw=_wavy,
+            mean=lambda wave: 1.0 + wave / 2.0,
+            spread=lambda wave: math.sqrt(1.0 + 0.15 * wave**2),
+            settings=("wave",),
         ),
         Kind(
             "poisson",

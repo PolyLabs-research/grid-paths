@@ -73,9 +73,23 @@ def properties(name: str, **settings) -> dict:
     raise ValueError(f"no exact properties are written down for the kind {name!r}")
 
 
+def _bent_moment(name: str, settings: dict, power: int) -> float:
+    """The average of the levelled number to a power, for the two kinds made by bending the
+    exponential kind: an integral over the exponential number they are made from."""
+    from scipy import integrate
+
+    from gridpaths.firstorder import quantile
+
+    q = quantile(name, **settings)
+    value, _ = integrate.quad(lambda e: float(q(e)) ** power * math.exp(-e), 0.0, 80.0, limit=400)
+    return float(value)
+
+
 def kurtosis(name: str, **settings) -> float:
     """The kurtosis (less the bell curve's 3) of a kind, exactly, for the kinds where it is
     written down here."""
+    if name in ("eased_exponential", "wavy_exponential"):
+        return _bent_moment(name, settings, 4) - 3.0
     if name in ("exponential", "geometric", "gamma", "normal", "uniform"):
         return properties(name, **settings)["kurtosis"]
     table = {"triangular": -0.6, "logistic": 1.2, "laplace": 3.0, "gumbel": 2.4}
@@ -119,6 +133,8 @@ def kurtosis(name: str, **settings) -> float:
 
 def skewness(name: str, **settings) -> float:
     """The skewness of any kind in `gridpaths.kinds`, exactly."""
+    if name in ("eased_exponential", "wavy_exponential"):
+        return _bent_moment(name, settings, 3)
     if name in ("exponential", "geometric", "gamma", "normal", "uniform"):
         return properties(name, **settings)["skewness"]
     if name in ("triangular", "logistic", "laplace"):
@@ -169,6 +185,11 @@ def hazard(name: str, **settings) -> str:
         return "rising"  # it rises up to 0 and is level from there on: it never falls
     if name == "lognormal":
         return "mixed"  # it rises and then falls
+    if name == "wavy_exponential":
+        return "mixed" if settings["wave"] else "level"  # it rises and falls by turns
+    if name == "eased_exponential":
+        bend = settings["bend"]
+        return "level" if bend == 0 else "falling" if bend > 0 else "rising"
     if name == "beta":
         # a density on an interval whose logarithm is concave has a rising hazard
         return "rising" if settings["a"] >= 1 and settings["b"] >= 1 else "mixed"
