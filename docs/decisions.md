@@ -285,3 +285,11 @@ comparison of groups (09125cc), and the stray lock file the branch carried taken
 (8ac861e); 70 tests pass. Not pushed: research-loop's main reads Kepler from a local branch
 that is waiting on his word in another session, and pushing main is part of that.
 
+*What came of it* (2026-11-30, (a)). [stage-4b.md](stage-4b.md), `studies/slope`, 9 of 9
+held. The argument gives the gamma family's slope from each world's own best path at three
+fresh shapes far from the solved world, and the exponential world's path numbers in its
+place do not. My recommendation of (a) as the place where the idea could fail was right that
+it could have failed; it did not. It took 68 minutes for the run, not the 40 I said: small
+gamma shapes are slow to draw. The note's draft now has the result; it is still on hold.
+(b) is under way.
+

@@ -9,6 +9,8 @@ This is the draft, kept up to date so that it is ready when he wants it.
 - Expanded 2026-11-30 after stages 3b and 4: the first-order expansion at the exponential
   distribution, the lower bound, and the thin-rectangle observation. The count of
   distributions is brought up to date.
+- Expanded 2026-11-30 after stage 4b: the derivative along the gamma family from the
+  geodesic's own environment.
 
 The literature search suggests Timo Seppäläinen, Firas Rassoul-Agha or James Martin for the
 percolation side and Ward Whitt for the queueing side ([literature.md](literature.md)).
@@ -142,6 +144,19 @@ As a check of the simulation against the theorem: on exponential grids up to 400
 the weights along the middle half of the geodesic, extrapolated in N, have mean
 2.0002 +- 0.0010 and variance 2.489 +- 0.010 (nu has mean 2 and variance 5/2), and their
 mean excess over eleven levels matches nu within 2.3 standard errors.
+
+Away from the exponential distribution the same argument, with the geodesic's own
+environment in place of nu, appears to give the derivative too. Along the gamma family,
+writing X_k(E) for the standardised Gamma(k) weight with cumulative hazard E,
+
+    d r / d log k  =  2k E_{pi_k}[ dX_k(E)/dk ],
+
+where pi_k is the empirical law of E along the Gamma(k) geodesic, measured by simulation
+(grids up to 4000 by 4000). With predictions fixed in advance, at shapes 0.6, 3.4 and 19 this
+gave -0.0801, -0.0677 and -0.0359, against -0.0827 +- 0.0027, -0.0686 +- 0.0020 and
+-0.0408 +- 0.0017 measured from the time constants at k / sqrt(2) and k sqrt(2). With nu in
+place of pi_k it gives -0.0528, -0.0901 and -0.0514. So pi_k depends on k (the geodesic
+uses the upper tail less as k grows), and it is pi_k, not nu, that carries the derivative.
 
 **3. Thin rectangles.** For normal and uniform weights r(p) rises steadily toward 2 as p
 falls: 1.740 and 1.725 at p = 1; 1.943 and 1.938 at p = 1/181. From p = 1/16 down the two

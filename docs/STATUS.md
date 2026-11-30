@@ -15,10 +15,12 @@ travel measured); for continuous kinds that lean right, skewness predicts the li
 whole-number kinds read lower. Stage 4 found why the hazard rule holds near the solved
 world: a formula with nothing fitted gives a kind's limit there to first order, from the
 numbers the solved world's best path collects (a published theorem), and it passed a
-registered test on eight fresh kinds and four oblong worlds. Nothing found in the literature
+registered test on eight fresh kinds and four oblong worlds; and the same argument, using
+each world's own best path, gives the slope of the gamma family's curve at shapes far from
+the solved one (stage 4b, registered, 9 of 9). Nothing found in the literature
 states the hazard rule or the formula. A note to a specialist is drafted and on hold, and
-the repository is private, both by the owner's word (D5). What comes next is his choice (D6
-in docs/decisions.md).
+the repository is private, both by the owner's word (D5). D6 chose (a), done as stage 4b,
+then (b), whole-number kinds near the geometric world, which is under way.
 
 ## How to resume
 
@@ -82,6 +84,12 @@ in docs/decisions.md).
   four oblong limits within 0.003. It decides the two kinds whose hazard rises and falls by
   turns, where the hazard rule is silent. That it holds to first order is a conjecture: the
   argument is not proved.
+- **The argument works away from the solved world** (registered, 9 of 9 held;
+  `studies/slope`, docs/stage-4b.md). In the gamma family the slope of the limit against
+  the shape is twice the average, over the world's own best-path numbers, of how each number
+  moves with the shape. At fresh shapes 0.6, 3.4 and 19 the prediction was within 0.7, 0.3
+  and 2.0 errors of slopes measured from fresh limits; the exponential world's path numbers
+  in its place miss by 9.3, 8.1 and 4.4 errors.
 - **A bound for every kind** (`gridpaths.firstorder.lower_bound`): no fresh limit is under
   it (registered, held), and no square world on record is by more than a third of an error.
   For kinds bounded below it is proved, granted the published theorem; an independent
@@ -146,7 +154,10 @@ in docs/decisions.md).
 
 ## Open
 
-- D6 in docs/decisions.md: what follows stage 4. Not yet answered.
+- D6 (b): whole-number kinds near the geometric world. A look is in `studies/geometric`.
+  Where best paths tie, the argument splits: raising sparse numbers gains what lies on some
+  best path, lowering them costs what lies on every best path, so the two one-sided slopes
+  at the geometric world can differ.
 - **The note is on hold and the repository is private**, by the owner's word of 2026-11-30
   (D5). `docs/note-draft.md` is kept up to date and has not been sent to anyone. Do not send
   it, and do not make the repository public, until he says so.
