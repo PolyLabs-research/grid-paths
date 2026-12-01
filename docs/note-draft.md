@@ -204,7 +204,7 @@ For the union of geodesics there is a form that held at every fresh q tried (0.2
 anti-diagonal on some geodesic is P(j)(A + B j + C j^2) with B = theta/2 + theta^2/4 and
 C = theta^2/8, the j and j^2 terms of your 1/4 + x/2 + x^2/8 at x = theta (j + 1), and A
 fixed by the identity sum_j (j + 1) u_j = (1 + sqrt q)^2 / (2 sqrt q (1 - q)), which the
-derivative along the geometric family, being 0 for r, requires. By the identity above, the
+derivative formula requires along the geometric family, where r is constant. By the identity above, the
 vertices on every geodesic then follow your density read at x = theta j. It fails at
 q = 0.2.
 
