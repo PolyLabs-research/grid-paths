@@ -13,6 +13,8 @@ This is the draft, kept up to date so that it is ready when he wants it.
   geodesic's own environment.
 - Expanded 2026-11-30 after stage 5: integer weights, the identity, and the derivative
   through the union of geodesics.
+- Expanded 2026-12-01 after stages 5b and 6 (D8): the geometric geodesic's near-form, and
+  what rounding does; the repository's address, now that it is public.
 
 The literature search suggests Timo Seppäläinen, Firas Rassoul-Agha or James Martin for the
 percolation side and Ward Whitt for the queueing side ([literature.md](literature.md)).
@@ -184,6 +186,19 @@ dr/dλ, -0.0428 at λ = 1 and -0.0080 at λ = 4, against -0.0503 +- 0.0031 and
 -0.0085 +- 0.0004 measured from coupled samples; for geometric weights with q = 0.7
 moved toward the negative binomial, -0.0790 against -0.0810 +- 0.0014.
 
+**The geometric geodesic.** You ask what the geodesic collects for geometric weights. With
+theta = -ln q, the empirical law of the weights along the leftmost geodesic is, to about 1%
+in each class for q from 0.3 to 0.8,
+
+    P(j) (a + b j + (theta j)^2 / 8),     P(j) = (1 - q) q^j,
+
+with a and b fixed by total mass 1 and mean (q + sqrt q)/(1 - q): nothing fitted. The
+x^2/8 of your density survives, at x = theta j. With predictions fixed in advance it fitted
+at q = 0.3, 0.58 and 0.72 and not at q = 0.42, and the misses lean one way (slightly more
+zeros and fewer ones than it says at eight of nine values of q), so it is close and not
+exact. Your law simply rounded down, floor(E / theta) with E ~ nu, does not fit at q <= 0.42.
+The union of geodesics has the same j^2 coefficient; I have no form for the rest of it.
+
 **3. Thin rectangles.** For normal and uniform weights r(p) rises steadily toward 2 as p
 falls: 1.740 and 1.725 at p = 1; 1.943 and 1.938 at p = 1/181. From p = 1/16 down the two
 agree within their errors, and Laplace weights agree with them at p = 1/16 and 1/32, though
@@ -204,13 +219,18 @@ eigenvalue of a Laguerre ensemble) this recovers 4 with an honest standard error
 every non-solvable case the standard deviation of G(N, N) scales as N^(1/3) to within error,
 as it should if the model is in the KPZ class. Rectangles are handled the same way at fixed
 aspect ratio. Every test above was written down, with its pass mark, before the grids that
-test it were generated. Code and data are available on request.
+test it were generated. Code, data and the full record are public:
+https://github.com/PolyLabs-research/grid-paths.
 
 Two further observations, in case they are of interest. For continuous right-skewed
 distributions, r is very nearly a function of the skewness alone: nine such distributions lie
 within 0.005 of the curve traced by the gamma family. Lattice distributions fall below that
 curve, and at zero skewness r increases with the weight of the tails (uniform 1.7254, normal
-1.7404, Laplace 1.7561).
+1.7404, Laplace 1.7561). Rounding suggests why lattice laws fall below it: W = floor(X / s)
+has nearly the time constant of X (r within 0.04 for s up to 1.5 sd(X); exactly, for X
+exponential), while rounding moves the skewness, so every rounded law I tried lands below
+the curve, by about 0.02 (s / sd(X))^2. What little r does move goes down for X with an
+increasing hazard rate; for the two decreasing ones I tested it did not measurably move.
 
 With thanks for any pointer,
 

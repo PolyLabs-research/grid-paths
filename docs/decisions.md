@@ -383,3 +383,18 @@ I recommend (a) and (f) now, since the repository is public and a reader landing
 fifteen write-ups and no way in, then (c), the oldest open question and the one with a
 registered prediction already shaped.
 
+*Chosen:* (2026-12-01) "agree on all".
+
+*How I read it.* All five items of my message: (a) a licence, (f) the one-page summary, (c)
+the thin end, (b) making the repository installable by others, and adding stages 5b and 6 to
+the note, which stays unsent (D7's hold stands). For the licence I took Apache-2.0, which I
+had named first and which his other public repositories (lattice-lab, the_organisation,
+research-loop) use; he can change it. Done the same day: the licence (1b098c0) and the
+note's new sections. (b) is blocked: it needs research-loop public, and the permission
+system on this machine refused my changing that repository's visibility, which I have not
+tried to get round. It is one command for him (`gh repo edit
+PolyLabs-research/research-loop --visibility public`); research-loop was checked first and
+holds no secrets, its author address is already public, and Kepler is already public. Until
+then pyproject.toml reads research-loop from this machine, since a GitHub address would
+break installs here while the repository is private.
+
