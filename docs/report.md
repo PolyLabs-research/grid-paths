@@ -12,30 +12,33 @@ corner to corner stepping right or up. Its best total grows in proportion to the
 After the numbers are levelled to average 0 and spread 1, the constant of proportion on a
 square grid is the world's *limit* (in the field's words: the time constant of directed
 last-passage percolation, standardised). It is known exactly for two kinds of number,
-exponential and geometric, where it is 2, and for no other.
+exponential and geometric, where it is 2, and for coins so weighted toward 1 that a best path
+can avoid every 0; for every other kind it is unknown.
 
 Over three days this project measured the limit in more than 130 worlds by simulation,
 read with an instrument checked on the solved worlds, and tested its readings with 172
-predictions written down before the data that tested them; 145 held, 16 failed and 11 could
-not be tested. What it found:
+predictions written down before the data that tested them (one amendment of 12, below, was
+registered part way through its run); 145 held, 16 failed and 11 could not be tested. What
+it found:
 
 1. **A rule for which side of 2 a world reads.** A kind of number whose hazard falls reads
-   above 2, one whose hazard rises reads below 2, and a memoryless kind reads 2. Held in 42
+   above 2, one whose hazard rises reads below 2, and a memoryless kind reads 2. Held in 53
    kinds from 16 families and in every direction of travel measured, including the cases
-   chosen to break it. Not found in the literature. Its falling side is proved for large
-   families of kinds, given a published theorem.
+   chosen to break it. Not found in the literature. Its falling side is proved, given a
+   published theorem, for gamma kinds of shape 0.15 to 1, Weibull kinds of 0.49 to 1 and
+   Lomax kinds above 3.3.
 2. **A formula for the limit near the solved world, with nothing fitted,** from what the
-   exponential world's best path collects (a 2021 theorem). Near that world it is
-   2 + (skewness − 2)/12. Eight fresh kinds landed within 0.006 of it (the largest miss
-   0.0052).
+   exponential world's best path collects (a 2021 theorem). Eight fresh kinds landed within
+   0.006 of it (the largest miss 0.0052). Near that world it reduces, to first order, to
+   2 + (skewness − 2)/12 (found after the test, by an independent reviewer).
 3. **The same argument away from the solved world**, through each world's own best path, and
    **in whole-number worlds**, through the set of all best paths, resting on an exact
    identity proved here.
 4. **Why whole-number kinds seem to read low**: rounding a kind to whole numbers hardly
    moves its limit but does move its skewness, so measured against skewness it lands low.
 5. **The shape**: off the square the limit moves steadily toward 2 as the grid thins, and
-   continuous kinds of no skew approach 2 at nearly one rate, about 0.22 times a factor that
-   goes as the square root of the grid's proportion.
+   continuous kinds of no skew approach 2 at nearly one rate, about 0.22 to 0.23 times a
+   factor that goes as the square root of the grid's proportion.
 
 None of the formulas is proved; each rests on a step that is named below. No specialist has
 reviewed the work.
@@ -64,6 +67,9 @@ average 0 and spread 1, and a grid's *reading* is its levelled best total divide
   2004), and simulations put a fair coin's limit between 1.60 and 1.70 (Greenberg, Schlunk
   and Whitt 1993). Glynn and Whitt (1991) conjectured that the limit depends on more than
   the first two moments.
+- A coin heavily weighted toward 1 (p = 0.8, say) has a limit known exactly, 1 in these
+  units: above a critical p a best path can avoid every 0, the "flat edge" (Rassoul-Agha
+  2018).
 - For any other kind, the limit is unknown. A search of the literature found no sweep of
   the limit across kinds of number for this model.
 - Martin, Sly and Zhang (2021) proved what the exponential world's best path collects: its
@@ -95,22 +101,27 @@ negative binomial (`gridpaths.kinds`).
 - a sharper one (`gridpaths.limits.fixed_power_limit`): a weighted straight-line fit of the
   mean reading on side^(−2/3) and 1/side, the power being that of the solved worlds. Its
   error is about 0.002 against the loop's 0.007. It was checked on 300 draws of the twin and
-  on fresh solved worlds before being used (stage `errors`), and the spread of the readings
-  confirms the assumed power in every unsolved world measured (−0.666 on average).
+  on fresh solved worlds before being used (stage `errors`). The power it assumes is checked
+  another way, by how fast the readings' spread shrinks: in the 22 unsolved worlds of that
+  check, −0.666 on average against the solved world's −0.661. Of the 38 square worlds now on
+  record that are not memoryless, three sit off it: the p = 0.8 coin (−1.03, a flat-edge
+  world, outside this behaviour), and beta (5, 2) and uniform numbers (−0.71, about three
+  errors off).
 
 **The protocol.** Each test is a registered study (`studies/NAME`): a first look on look
 streams claims nothing and suggests predictions; the predictions, each a number and a bound
 set by a stated rule, go into a ledger that is committed and pushed before the run; the run
 uses fresh random streams, claimed in `data/ledger.jsonl`; and each prediction is judged
 held, failed or not tested by the rule fixed beforehand. Nothing in a registered study is
-changed after registration, with one exception that is recorded (stage 3). A miss by a hair
-is a failure. `lab verify` checks the chain of hashes, the order of entries, and remakes
+changed after registration, with one exception that is recorded (stage 3), and one
+amendment (`shape-turned`) was registered after 10 of its 33 worlds had run, which its
+registration says. A miss by a hair is a failure. `lab verify` checks the chain of hashes, the order of entries, and remakes
 records where it can.
 
 **Money and machines.** None and one: every run went on one shared desktop machine, as one
 process at half of one core. Registered runs took 4 to 86 minutes each. The repository
-installs from GitHub on any machine with `uv`, and an anonymous clean install reproduces 45
-records exactly.
+installs from GitHub alone: an anonymous clone in a fresh home installed with `uv`, passed
+its tests, and made 45 records again exactly.
 
 ## 3. Results
 
@@ -124,16 +135,18 @@ held.** The loop's stated errors turned out about a fifth too wide; the sharper 
 honest on the twin and on fresh solved worlds. **Registered, 8 of 8 held.** All limits after
 this are quoted with the power fixed.
 
-Off the square, solved worlds read 2 within one error at every proportion tried, down to 1
+Off the square, solved worlds read 2 within 1.5 errors at every proportion tried, down to 1
 by 128 and 1 by 181 (stages 3, 3b, 7).
 
 ### 3.2 One family through the solved world (stage 1)
 
 Gamma numbers of shape 1 are exponential. In fourteen gamma worlds from shape 0.35 to 32 the
 limit falls steadily as the shape grows: 2.083 at 0.35, 2.003 at 1, 1.801 at 32. The solved
-world is one point on a smooth curve. The loop found a law for the family,
-1.684 + 0.309 × shape^(−0.284), which predicted the largest shapes from the smaller ones.
-Its level was registered as a prediction of the bell-curve world (the family's end) and
+world is one point on a smooth curve. The loop found a law for the family, a level
+approached as a power of the shape: fitted to shapes up to 8, it predicted shapes 16 to 32
+(two of three inside its band, jointly consistent, p = 0.24), and every other law on offer
+was rejected there; refitted to all the shapes, 1.684 + 0.309 × shape^(−0.284). Its level
+was registered as a prediction of the bell-curve world (the family's end) and
 **failed**: the bell-curve world reads 1.740, above the law's 1.684 ± 0.024.
 
 ### 3.3 Which side of 2: the hazard rule (stages 2 and 2b)
@@ -144,15 +157,17 @@ exponential and geometric numbers, falls for kinds with a fat upper tail and ris
 with a thin one.
 
 **The rule: a falling hazard reads above 2, a rising one below, a level one 2.** Registered on
-nine kinds nothing had simulated, from five families: falling 2.059 to 2.079, rising 1.771 to
-1.922, the memoryless control 2.0021 (as the loop read them). **10 of 10 held.** It was then put where it could break:
+nine kinds nothing had simulated, from five families: falling 2.048 to 2.077, rising 1.770 to
+1.920, the memoryless control 1.998 (with the power fixed; the loop's own readings, which the
+claims were judged on, were 2.059 to 2.079, 1.771 to 1.922 and 2.0021). **10 of 10 held.** It was then put where it could break:
 sparse whole-number kinds, whose skewness is above 2 like the falling-hazard kinds' but whose
 hazard rises. All four read below 2 (1.934 to 1.979). Two published values came out right on
 the way: a fair coin reads 1.6394 ± 0.0009 (published 1.60 to 1.70) and a coin with p = 0.8
 reads 1.0000 (known to be 1).
 
-Over the project the rule has held in 42 kinds from 16 families, on the square and in every
-direction measured, with no world on the wrong side. It says nothing about how far from 2.
+Over the project the rule has held in 53 kinds from 16 families (42 by stage 4, and since
+then nine gamma worlds and two Poisson worlds), on the square and in every direction
+measured, with no world on the wrong side. It says nothing about how far from 2.
 
 ### 3.4 How far from 2: skewness and tails (stage 2b)
 
@@ -160,7 +175,8 @@ For continuous kinds that lean right, skewness nearly decides the limit: four ki
 advance on the gamma family's curve against skewness landed within 0.003 of it (**registered,
 held**). At skewness 0 it does not: five kinds read in the order of their tails, uniform
 1.7254, triangular 1.7359, bell curve 1.7404, logistic 1.7494, Laplace 1.7561 (**registered:
-that they read as the bell curve does failed for two of the four kinds tested**). Whole-number kinds read below the curve, the
+the order of the tails held, and Laplace above uniform by more than 0.02 held; that they
+read as the bell curve does failed for two of the four kinds tested**). Whole-number kinds read below the curve, the
 sparse ones by up to 0.12 (exploratory; section 3.8).
 
 ### 3.5 Why, near the solved world: a first-order formula (stage 4)
@@ -218,8 +234,8 @@ The path's numbers are measured on grids; nothing is fitted and no limit goes in
 fresh shapes the predicted slopes were −0.0801, −0.0677 and −0.0359; the slopes measured
 from fresh limits either side were −0.0827, −0.0686 and −0.0408 (0.7, 0.3 and 2.0 errors).
 The same prediction made with the exponential world's path numbers missed by 9.3, 8.1 and
-4.4 errors. **Registered, 9 of 9 held.** What the best path collects changes from world to
-world: it leans on the largest numbers less as the shape grows.
+4.4 errors. **Registered, 9 of 9 held.** Read after the verdict: what the best path collects
+changes from world to world, leaning on the largest numbers less as the shape grows.
 
 ### 3.7 Whole-number worlds: ties (stages 5 and 5b)
 
@@ -259,18 +275,20 @@ Nothing is fitted; the j² term is the theorem's x²/8 at x = j ln(1/q). **Regis
 fitted at q = 0.3, 0.58 and 0.72 and failed at 0.42** (chi-square per class 2.28 against a
 bound of 2). After the verdict the misses lean one way, with more zeros and fewer ones than
 the form says at 8 of 9 values of q, by 0.2% to 2%. It is good to about 1% and not exact.
-The exponential theorem simply rounded down does not fit. The j² coefficient of the share on
-*some* best path was (ln q)²/8 at all four fresh values.
+The exponential theorem simply rounded down fails where the two differ (q = 0.42 and below;
+the registered control held at 0.3 and 0.42) and fits as well as the form from q = 0.58 up.
+The j² coefficient of the share on *some* best path was within three errors of (ln q)²/8 at
+all four fresh values (0.3, 1.1, 0.3 and 2.3 errors).
 
 ### 3.8 Whole-number kinds against the skewness curve (stage 6)
 
 Rounding a continuous kind X down to whole numbers, W = floor(X / s), and measuring both on
 the same grids:
 
-- **The limit hardly moves**: for kinds without bounds by at most 0.04 at scales up to 1.5
-  times the spread (**registered, 4 of 4 held**; uniform numbers, bounded, moved 0.059 in the
-  look), and not at all for exponential numbers, whose roundings are geometric (**registered,
-  held**).
+- **The limit hardly moves**: for the four fresh kinds by at most 0.04 at scales up to 1.5
+  times the spread (**registered, 4 of 4 held**; in the look, uniform numbers, bounded on both
+  sides, moved 0.059), and not at all for exponential numbers, whose roundings are geometric
+  (**registered, held**).
 - **The skewness does move**, in ways that depend on the kind: the exponential's rises from 2
   to 2.59 at 1.5 spreads, the bell curve's stays 0.
 - **So every rounded kind lands below the skewness curve**, further than the kind itself
@@ -295,48 +313,65 @@ and 1.938) and read the same as each other within 1.3 errors; Laplace numbers jo
 worlds' distance from 2 settles on one constant on thin grids, 0.2216 ± 0.0018
 (exploratory, stage 3b). Registered on three fresh kinds of no skew (stage 7): logistic and
 triangular numbers gave 0.221 to 0.230 at 1 by 64 and 1 by 128, Laplace 0.229 at 1 by 64
-(**held**) and 0.258 at 1 by 128 (**failed**, 4.2 errors); pooled, 0.2297 ± 0.0024 (held,
-2.7 errors). So on thin grids the limit leaves 2 nearly as the square root of the
+(**held**) and 0.258 at 1 by 128 (**failed**, 4.2 errors), so the three did not read the same
+at 1 by 128 (**failed**, 3.1 errors); pooled, 0.2297 ± 0.0024 (held, 2.7 errors). So on thin grids the limit leaves 2 nearly as the square root of the
 proportion, at nearly one rate for continuous kinds of no skew, with the heaviest-tailed
 kind lagging at the thinnest grid. A single-power form in a symmetric variable, fitted all
 the way from the square, puts the strip level above 2 and is wrong (**registered, failed**).
 
 ## 4. What failed, and what was learned from it
 
-| Failed | Stage | What it taught |
-| --- | --- | --- |
-| The gamma family's law reaches the bell curve | 1 | A law that fits a family need not be its form at the end |
-| Every kind of no skew reads as the bell curve does | 2b | Tails matter beyond skewness |
-| A thin-strip fit that ignored the grid's symmetry | 3 | My design mistake: a grid on its side is the same world. Amended openly mid-run; the one change ever made to a registered study, a guard against a crash, is recorded |
-| The amended fit places the strip level (2 of 3 worlds) | 3 | The grids were not thin enough |
-| A fair coin meets uniform numbers on thin grids; a single-power form to the strip; poisson and gamma agree at 1 by 16 | 3b | Lattices stay apart longer; the last of these did not repeat in stage 7 (held at 1.2 errors) |
-| The best path's far tail at 1 by 16 | 4 | Large numbers arrive slowly on finite grids (a reading, not shown) |
-| The geometric path's form at q = 0.42 | 5b | The form is close, not exact |
-| Rounding raises falling-hazard kinds | 6 | Only the rising side moves measurably |
-| One thin-grid constant at 1 by 128 | 7 | Heavy tails may slow the approach, or the fit strains there |
+The sixteen registered failures, by study:
 
-Two of my own expectations were wrong and are recorded as such: that the loop's errors were
-half again too wide (they were a fifth), and an early guess at the best path's mixture on
-oblong grids (the published one is right).
+| Study | Failed | What it taught |
+| --- | --- | --- |
+| `bell-curve` (1) | The gamma family's law reaches the bell curve | A law that fits a family need not be its form at the end |
+| `rivals` (2) | Uniform and Laplace numbers read as the bell curve does | Tails matter beyond skewness |
+| `shape-turned` (2) | The amended fit places the strip level, for the bell-curve and gamma worlds | The grids were not thin enough |
+| `strip` (5) | A fair coin meets uniform numbers at 1 by 16 and 1 by 32; a single-power form reaches 2 at the strip, in two worlds; poisson and gamma agree at 1 by 16 | Lattices stay apart longer; the form is wrong near the strip; the last did not repeat in stage 7 (held at 1.2 errors) |
+| `collected` (1) | The best path's far tail at 1 by 16 matches the theorem | Large numbers arrive slowly on finite grids (a reading, not shown) |
+| `geometric-form` (1) | The form fits at q = 0.42 | The form is close, not exact |
+| `rounding` (2) | Rounding raises two falling-hazard kinds | Only the rising side moves measurably |
+| `thin` (2) | Laplace at 1 by 128 shares the constant; the three kinds read the same there | Heavy tails may slow the approach, or the fit strains there |
+
+Not a failure in the count, but my mistake: `studies/shape` registered a fit of the thin-strip
+level that ignored that a grid on its side is the same world. Its six claims about the level
+could not fail, and were recorded as not tested; the amendment above was registered while
+the run was going, and the one change ever made to a registered study (a guard against a
+crash) is recorded with it.
+
+Some of my own expectations were wrong, and the record says so where each was made: that the
+loop's errors were half again too wide (a fifth); a first guess at the best path's mixture
+on oblong grids (the published one is right); running a test I had listed as the owner's to
+decide (D2); that the second property would be another statistic rather than an argument
+(D5); that (b) of D6 would need a form for the geometric world before anything else (it
+needed the ties); the hope that the geometric form would be exact (D7); and which stage 5b
+claim was most likely to fail.
 
 ## 5. What is new, what is known, what is proved
 
-**Known before this project**, and reproduced here as checks: the solved limits; the thin
-strip; the fair coin's range; the exponential world's best-path numbers (found here from the
-grids before the literature search reported the theorem); the first-order argument for the
-sister problem.
+**Known before this project.** Reproduced here as checks: the solved limits, on the square
+and off it; the fair coin's range and the p = 0.8 coin's exact limit; the exponential world's
+best-path numbers (found here from the grids before the literature search reported the
+theorem). Consistent with, but not sharply confirmed here: that every kind reads 2 on a thin
+strip (the grids were not thin enough to place the level to better than a few hundredths).
+Carried over from the sister problem, not reproduced: the first-order argument.
 
-**Not found in the literature** by two searches (an agent's; the two key statements were
-then fetched and checked, the proofs not read): the hazard rule in any form; the first-order
-formula for this model and its skewness form; the direction factor; the bound and its
-consequence for the falling side; the identity between some and every best path; the
-tie-aware slope; the geometric world's near-form; a sweep of limits across kinds.
+**Not found in the literature.** Two searches were made (an agent's; the two key statements
+were then fetched and checked, the proofs not read). The first looked for the hazard rule and
+for sweeps of the limit across kinds, and found neither. The second looked for the
+first-order formula for this model, the direction factor and the bound, and found none of
+them, while finding the theorem and the sister problem's argument they rest on. The later
+results (the skewness form, the identity between some and every best path, the tie-aware
+slope, the geometric near-form, the rounding and thin-grid results) came after both searches
+and have not been searched for; Martin, Sly and Zhang pose the geometric question as open.
 
 **Proved here or from published theorems**: the bound for kinds bounded below (given Martin,
 Sly and Zhang's convergence, which is stated for bounded functions and extends to these by
-approximation from below); the identity (elementary, one paragraph). **Conjectured, with
-registered support**: the hazard rule, the first-order formula, the tie-aware slope, the
-geometric near-form, the thin-grid rate.
+approximation from below), and so the falling side of the hazard rule for the families
+named; the identity (elementary, one paragraph). **Conjectured, with registered support**:
+the hazard rule in general, the first-order formula, the tie-aware slope, the geometric
+near-form, the thin-grid rate.
 
 ## 6. Limitations
 
@@ -346,6 +381,8 @@ geometric near-form, the thin-grid rate.
   thinnest proportions the smallest grids are a few rows tall.
 - **Precision.** Limits are good to about 0.001 to 0.003. Differences smaller than that are
   invisible, and several claims sit within one or two errors of their bounds.
+- **Counts that move.** "53 kinds" counts kinds with a rising or falling hazard measured on
+  the square to date; the families are those of docs/STATUS.md.
 - **Unproved steps.** The formula needs the limit to have a derivative at the exponential
   kind; the tie-aware slope needs rare raised cells to act independently; the bound needs an
   extra step for kinds unbounded below.
@@ -413,7 +450,8 @@ family's law (stage 1), and two questions against skewness (inconclusive).
 - **Skewness**: how far a kind leans to one side (0 for symmetric kinds, 2 for exponential).
 - **Direction factor** v(p) = 4√p / (1 + √p)², for a grid of rows over columns p.
 - **Some / every best path**: the cells that lie on at least one best path / on all of them.
-- **Registered**: predicted, with a pass mark, before the data that tests it existed.
+- **Registered**: predicted, with a pass mark, before the data that tests it existed (one
+  amendment, `shape-turned`, was registered when 10 of its 33 worlds had run, and says so).
 
 ## References
 
@@ -427,7 +465,9 @@ family's law (stage 1), and two questions against skewness (inconclusive).
 - Johansson, K. (2000). Shape fluctuations and random matrices. Comm. Math. Phys.
 - Martin, J. B. (2004). Limiting shape for directed percolation models. Ann. Probab.
   arXiv:math/0301055.
-- Martin, J. B., Sly, A., Zhang, L. (2021). Convergence of the environment seen from
-  geodesics in exponential last-passage percolation. J. Eur. Math. Soc. arXiv:2106.05242.
+- Martin, J. B., Sly, A., Zhang, L. (preprint 2021; J. Eur. Math. Soc. 2025). Convergence of
+  the environment seen from geodesics in exponential last-passage percolation.
+  arXiv:2106.05242.
+- Rassoul-Agha, F. (2018). arXiv:1804.05715 (the flat edge, for the p = 0.8 coin).
 - Rost, H. (1981). Non-equilibrium behaviour of a many particle process: density profile and
   local equilibria. Z. Wahrsch. Verw. Gebiete.

@@ -39,7 +39,7 @@ kind it is an open problem, and has been for decades.
 
 **What was found**, most solid first.
 
-1. **The hazard rule** (registered, held in every test; 42 kinds from 16 families). A kind
+1. **The hazard rule** (registered, held in every test; 53 kinds from 16 families). A kind
    whose hazard falls (the chance of a number ending, given it has got this far, shrinks as
    it grows) reads above 2; one whose hazard rises reads below 2; memoryless kinds read 2.
    It holds in every direction of travel measured. Nothing in the literature states it.

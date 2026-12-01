@@ -49,7 +49,7 @@ r(p) -> 2 as p -> 0 for every weight distribution with enough moments.
 - if the weight distribution has an increasing hazard rate, r < 2;
 - if it has a decreasing hazard rate, r > 2.
 
-This holds in 42 distributions from sixteen families (32 IFR, 10 DFR), with r determined to
+This holds in 53 distributions from sixteen families (40 IFR, 13 DFR), with r determined to
 about 0.002 in each, and in every direction I have measured for three of them (p from 1 to
 1/181). A few values on the diagonal:
 
