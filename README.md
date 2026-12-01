@@ -57,16 +57,19 @@ kind it is an open problem, and has been for decades.
 4. **In whole-number worlds best paths tie, and the argument still works**, through the set
    of all best paths, not any one of them (registered, 12 of 12). It rests on an exact
    identity, proved here, about which cells lie on some best path and which on every one.
-5. **What the geometric world's best path collects**, which the 2021 paper asks: a form
-   with nothing fitted, good to about 1% in each class, but **not exact** (registered: it
-   fitted at three new values of the world's parameter and failed at the fourth).
+5. **What the geometric world's best paths collect**, which the 2021 paper asks. For the
+   leftmost best path, a form with nothing fitted, good to about 1% in each class, but **not
+   exact** (registered: it fitted at three new values of the world's parameter and failed at
+   the fourth). For the set of all best paths, a form with nothing fitted that **held at all
+   four fresh values** (registered, 14 of 14; stage 5c).
 6. **Why whole-number kinds seem to read low**: rounding a kind to whole numbers hardly
    moves its limit but does move its skewness, so against the skewness curve it lands low
    (registered, 11 of 13; the two failures are below).
 7. **On thin grids** the limit approaches 2 in every kind measured, as a theorem says it
    must, and continuous kinds of no skew approach it at nearly one rate: their distance from
-   2 is about 0.22 to 0.23 times a factor that goes as the square root of the grid's
-   proportion (registered, 9 of 11; laplace numbers lag at the thinnest grid, stage 7).
+   2 is about 0.22 times a factor that goes as the square root of the grid's proportion
+   (registered, 9 of 11, stage 7), and a little more, about 0.24, for heavy-tailed kinds
+   (registered, 5 of 5, stage 8).
 
 **What failed**, among others (each is in its write-up and in the findings table):
 a law for the gamma family that was supposed to reach the bell curve (stage 1); "every kind
@@ -121,6 +124,8 @@ lists every finding with its status.
 | Rounding lowers kinds with a rising hazard (two fresh, by 7.0 and 5.3 errors); that it raises kinds with a falling hazard | **registered: rising held (2 of 2); falling failed (0 of 2)** | [docs/stage-6.md](docs/stage-6.md) | `studies/rounding` |
 | On thin grids continuous kinds of no skew leave 2 by about one constant times the direction factor (0.2216 from stage 3b; fresh logistic, triangular and laplace within 1.5 errors at 1 by 64, logistic and triangular at 1 by 128, pooled 0.2297 ± 0.0024) | **registered, held** (7 of 8 such claims); laplace at 1 by 128, and the three reading the same there, **registered, failed** | [docs/stage-7.md](docs/stage-7.md) | `studies/thin` |
 | Stage 3b's failed claim M5 (poisson and gamma of one skewness apart at 1 by 16) does not repeat: 1.2 errors apart on fresh grids | **registered, held** (the protocol's repeat) | [docs/stage-7.md](docs/stage-7.md) | `studies/thin` |
+| What the geometric world's set of all best paths collects: P(j)(A + B j + C j²), B and C the exponential theorem's at the top of each class, A fixed by an exact constraint, nothing fitted. Fitted every class at fresh q = 0.27, 0.45, 0.62, 0.86, and gave the union's size per diagonal within 0.1 to 1.9 errors | **registered, held** (14 of 14) | [docs/stage-5c.md](docs/stage-5c.md) | `studies/union-form` |
+| On thin grids heavy-tailed kinds leave 2 a little more slowly: laplace 0.239 and Student's t (5) 0.237 times the direction factor, against 0.222 for light tails; no lag growing with thinness; stage 7's laplace failure was this excess plus chance | **registered, held** (5 of 5) | [docs/stage-8.md](docs/stage-8.md) | `studies/thin-tails` |
 | Most of the sharper limit's gain is in weighting each grid size by its own error (0.007 to 0.0029), not in holding the power (to 0.0018) | **exploratory** (twelve solved worlds on record) | [docs/errors.md](docs/errors.md) | |
 | Nothing in the literature states, proves or refutes the hazard rule; no sweep across kinds has been published for this world | **a reading** (a search by an agent; papers not read by me) | [docs/literature.md](docs/literature.md) | |
 | The best path's numbers are a 2021 theorem (Martin, Sly and Zhang); the first-order argument is proved for the sister problem (Bates); nothing found states the formula, the direction factor or the bound for this world | **a reading** (a second search by an agent; the two statements then fetched and checked, the proofs not read) | [docs/literature.md](docs/literature.md) | |
@@ -136,7 +141,7 @@ Status is one of: **registered, held** (n of m predictions) · **registered, fai
   and against what is known of the solved kinds
 - `docs/plan.md`: the plan and its stages
 - `docs/decisions.md`: the decisions log (D1, D2, ...)
-- `docs/stage-0.md` to `docs/stage-7.md`, `docs/errors.md`, `docs/literature.md`: the write-ups
+- `docs/stage-0.md` to `docs/stage-8.md`, `docs/errors.md`, `docs/literature.md`: the write-ups
 - `docs/report.md`: the whole project in one account
 - `docs/note-draft.md`: a note to a specialist, kept up to date and not sent (on hold, D5)
 - `docs/next-projects.md`: other open worlds, logged as projects that could follow this one

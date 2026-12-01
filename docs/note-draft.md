@@ -15,6 +15,8 @@ This is the draft, kept up to date so that it is ready when he wants it.
   through the union of geodesics.
 - Expanded 2026-12-01 after stages 5b and 6 (D8): the geometric geodesic's near-form, and
   what rounding does; the repository's address, now that it is public.
+- Expanded 2026-12-01 after stages 5c and 8: a form for the union of geodesics, and the
+  tails' small effect at the thin end.
 
 The literature search suggests Timo Seppäläinen, Firas Rassoul-Agha or James Martin for the
 percolation side and Ward Whitt for the queueing side ([literature.md](literature.md)).
@@ -197,7 +199,14 @@ x^2/8 of your density survives, at x = theta j. With predictions fixed in advanc
 at q = 0.3, 0.58 and 0.72 and not at q = 0.42, and the misses lean one way (slightly more
 zeros and fewer ones than it says at eight of nine values of q), so it is close and not
 exact. Your law simply rounded down, floor(E / theta) with E ~ nu, does not fit at q <= 0.42.
-The union of geodesics has the same j^2 coefficient; I have no form for the rest of it.
+For the union of geodesics there is a form that held at every fresh q tried (0.27, 0.45,
+0.62, 0.86; predictions fixed in advance): the expected number of weight-j vertices per
+anti-diagonal on some geodesic is P(j)(A + B j + C j^2) with B = theta/2 + theta^2/4 and
+C = theta^2/8, the j and j^2 terms of your 1/4 + x/2 + x^2/8 at x = theta (j + 1), and A
+fixed by the identity sum_j (j + 1) u_j = (1 + sqrt q)^2 / (2 sqrt q (1 - q)), which the
+derivative along the geometric family, being 0 for r, requires. By the identity above, the
+vertices on every geodesic then follow your density read at x = theta j. It fails at
+q = 0.2.
 
 **3. Thin rectangles.** For normal and uniform weights r(p) rises steadily toward 2 as p
 falls: 1.740 and 1.725 at p = 1; 1.943 and 1.938 at p = 1/181. From p = 1/16 down the two
@@ -210,7 +219,9 @@ make the next term in Martin's expansion linear in p,
     g(1, p) = mu + 2 sigma sqrt(p) + (mu - c sigma) p + ...,    c close to 0.9
 
 for these two distributions (c = 0 for the solvable ones). Is the order of that term, or
-its dependence on the distribution, known?
+its dependence on the distribution, known? (For Laplace and Student t(5) weights the constant
+c above comes out about 7% larger than for normal, uniform, logistic and triangular ones, in
+tests fixed in advance; the order of the correction does not change.)
 
 **Method, briefly.** G(N, N) for N from 100 to 4,800, at least 100 independent grids at
 each N; the limit is the intercept of a weighted least-squares fit of the mean of G(N, N)/N

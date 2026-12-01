@@ -433,3 +433,34 @@ anonymous clone with no credentials, in a fresh home, `uv sync` installed it, al
 passed, and `lab verify` passed with 45 records made again, all identical. (e) is
 [report.md](report.md).
 
+*Chosen:* (2026-12-01, after the report) "Go on 1 and 2": D9's (c), laplace at the thin
+end, and (d), what the geometric world's set of best paths collects.
+
+*What came of it* (2026-12-01). (d) is [stage-5c.md](stage-5c.md), `studies/union-form`, 14 of
+14 held: a form with nothing fitted for the union of best paths, which held at every fresh
+value of q. (c) is [stage-8.md](stage-8.md), `studies/thin-tails`, 5 of 5 held: stage 7's
+laplace failure was neither the fit straining nor a growing lag but a small real excess for
+heavy tails, made larger by chance at one point. Along the way Student's t joined the kinds
+(c239cfa). The report (report.md), README, STATUS and the note draft (still not sent) carry
+both.
+
+**D10. After stages 5c and 8** (2026-12-01). The project's open questions are now mostly
+"why" questions about forms that fit. What is open, cheapest first; none costs money.
+
+(a) *The note.* It is complete and carries every stage; the union form and the identity are
+the parts a specialist could most quickly confirm or place. His to send, to whom he chooses.
+(b) *Why the class top?* A look for an argument that the union's share follows the theorem at
+the top of each class: perhaps by building the geometric world from the exponential one
+(geometric = exponential rounded down) and asking which exponential paths stay best. Pencil
+first, then a check; no runs needed to start.
+(c) *Skewed kinds on thin grids*: whether the thin-grid rate depends on skewness as it does on
+tails. A look of about an hour, then a test.
+(d) *Below q = 0.27*: where both geometric forms fail. A look across q from 0.1 to 0.3. About
+an hour.
+(e) *Stop here.* The record is complete, public and installable, with a report.
+
+I recommend (a), then (e) unless he wants to pursue a particular edge: the project has
+answered what it set out to ask as far as simulation can, and what is left is better done
+with a specialist's eyes on it. Of the research, (b) is the most interesting and the least
+certain to get anywhere.
+

@@ -112,6 +112,8 @@ a law of one's own (a branch of research-loop, not merged). What follows is D6.
 | 5b | What does the geometric world's best path collect? (D7 (a)) | a look that found a form, then a registered test at fresh q (`studies/geometric-form`), 13 of 14 held; the form failed at one q of four |
 | 6 | Why do whole-number kinds read below the skewness curve? (D7 (b)) | a look at rounded kinds, then a registered test on fresh kinds (`studies/rounding`), 11 of 13 held |
 | 7 | How does the limit leave 2 on thin grids? (D6 (c), D8) | a registered test of stage 3b's constant on fresh kinds, and M5 repeated (`studies/thin`), 9 of 11 held |
+| 5c | What does the geometric world's set of best paths collect? (D9) | a look over stage 5b's tallies, then a registered test at fresh q (`studies/union-form`), 14 of 14 held |
+| 8 | Do heavy tails slow the approach to 2 on thin grids? (D9) | a look, then a registered test on fresh grids (`studies/thin-tails`), 5 of 5 held |
 
 Stages 2 and 3 were my proposal when this plan was written and were agreed in D3 and D4. The owner's third
 step, the two-strings world, is logged as a separate project at his request

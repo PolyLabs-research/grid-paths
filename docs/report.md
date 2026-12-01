@@ -16,9 +16,9 @@ exponential and geometric, where it is 2, and for coins so weighted toward 1 tha
 can avoid every 0; for every other kind it is unknown.
 
 Over three days this project measured the limit in more than 130 worlds by simulation,
-read with an instrument checked on the solved worlds, and tested its readings with 172
+read with an instrument checked on the solved worlds, and tested its readings with 191
 predictions written down before the data that tested them (one amendment of 12, below, was
-registered part way through its run); 145 held, 16 failed and 11 could not be tested. What
+registered part way through its run); 164 held, 16 failed and 11 could not be tested. What
 it found:
 
 1. **A rule for which side of 2 a world reads.** A kind of number whose hazard falls reads
@@ -33,12 +33,14 @@ it found:
    2 + (skewness − 2)/12 (found after the test, by an independent reviewer).
 3. **The same argument away from the solved world**, through each world's own best path, and
    **in whole-number worlds**, through the set of all best paths, resting on an exact
-   identity proved here.
+   identity proved here. What the geometric world's set of best paths collects has a form
+   with nothing fitted that held at every fresh value tried.
 4. **Why whole-number kinds seem to read low**: rounding a kind to whole numbers hardly
    moves its limit but does move its skewness, so measured against skewness it lands low.
 5. **The shape**: off the square the limit moves steadily toward 2 as the grid thins, and
-   continuous kinds of no skew approach 2 at nearly one rate, about 0.22 to 0.23 times a
-   factor that goes as the square root of the grid's proportion.
+   continuous kinds of no skew approach 2 at nearly one rate, about 0.22 times a factor
+   that goes as the square root of the grid's proportion for light tails and about 0.24 for
+   heavy ones.
 
 None of the formulas is proved; each rests on a step that is named below. No specialist has
 reviewed the work.
@@ -280,6 +282,18 @@ the registered control held at 0.3 and 0.42) and fits as well as the form from q
 The j² coefficient of the share on *some* best path was within three errors of (ln q)²/8 at
 all four fresh values (0.3, 1.1, 0.3 and 2.3 errors).
 
+**What the set of all best paths collects** (stage 5c). Here there is a form that held at
+every fresh value tried. The cells of number j on some best path, per diagonal, are
+
+    P(j) × (A + B j + C j²),    B = θ/2 + θ²/4,   C = θ²/8,   θ = ln(1/q),
+
+with B and C the j and j² terms of the exponential theorem's ratio 1/4 + x/2 + x²/8 read at
+the top of each class, x = θ(j + 1), and A fixed by stage 5's exact constraint. Nothing is
+fitted. **Registered, 14 of 14 held**: at q = 0.27, 0.45, 0.62 and 0.86 it fitted every class
+(chi-square per class 1.72, 1.70, 0.53, 1.07), and the union's size per diagonal, which it
+gives in closed form, was within 0.1 to 1.9 errors; the theorem with its own constant failed
+where the two differ (the control). Like the leftmost form it fails at q = 0.2.
+
 ### 3.8 Whole-number kinds against the skewness curve (stage 6)
 
 Rounding a continuous kind X down to whole numbers, W = floor(X / s), and measuring both on
@@ -314,9 +328,16 @@ worlds' distance from 2 settles on one constant on thin grids, 0.2216 ± 0.0018
 (exploratory, stage 3b). Registered on three fresh kinds of no skew (stage 7): logistic and
 triangular numbers gave 0.221 to 0.230 at 1 by 64 and 1 by 128, Laplace 0.229 at 1 by 64
 (**held**) and 0.258 at 1 by 128 (**failed**, 4.2 errors), so the three did not read the same
-at 1 by 128 (**failed**, 3.1 errors); pooled, 0.2297 ± 0.0024 (held, 2.7 errors). So on thin grids the limit leaves 2 nearly as the square root of the
-proportion, at nearly one rate for continuous kinds of no skew, with the heaviest-tailed
-kind lagging at the thinnest grid. A single-power form in a symmetric variable, fitted all
+at 1 by 128 (**failed**, 3.1 errors); pooled, 0.2297 ± 0.0024 (held, 2.7 errors).
+
+**Heavy tails** (stage 8). Laplace's failure at 1 by 128 was neither the fit straining (it
+does not move when the smallest grids are dropped) nor a lag growing as the grid thins, and
+on fresh grids the same world gave 0.235. What is left is a small real excess for heavy
+tails: on fresh grids laplace's values pool to 0.239 ± 0.005 and Student's t (5) to
+0.237 ± 0.005, 3.5 and 3.0 errors above 0.2216, and 2.7 combined errors above the bell curve
+on the same grids, which sits on 0.2216 (**registered, 5 of 5 held**). So on thin grids the
+limit leaves 2 nearly as the square root of the proportion, at about 0.222 times the
+direction factor for light tails and about 0.238 for heavy ones. A single-power form in a symmetric variable, fitted all
 the way from the square, puts the strip level above 2 and is wrong (**registered, failed**).
 
 ## 4. What failed, and what was learned from it
@@ -363,15 +384,16 @@ for sweeps of the limit across kinds, and found neither. The second looked for t
 first-order formula for this model, the direction factor and the bound, and found none of
 them, while finding the theorem and the sister problem's argument they rest on. The later
 results (the skewness form, the identity between some and every best path, the tie-aware
-slope, the geometric near-form, the rounding and thin-grid results) came after both searches
-and have not been searched for; Martin, Sly and Zhang pose the geometric question as open.
+slope, the geometric forms, the rounding and thin-grid results) came after both searches and
+have not been searched for; Martin, Sly and Zhang pose the geometric question as open.
 
 **Proved here or from published theorems**: the bound for kinds bounded below (given Martin,
 Sly and Zhang's convergence, which is stated for bounded functions and extends to these by
 approximation from below), and so the falling side of the hazard rule for the families
 named; the identity (elementary, one paragraph). **Conjectured, with registered support**:
 the hazard rule in general, the first-order formula, the tie-aware slope, the geometric
-near-form, the thin-grid rate.
+near-forms (the leftmost path's close, the union's held at every fresh value), the thin-grid
+rate and its small dependence on the tails.
 
 ## 6. Limitations
 
@@ -398,9 +420,9 @@ near-form, the thin-grid rate.
 - Why does the first-order formula stay good far from the exponential kind for continuous
   right-leaning kinds, and what is its second-order term? The eight fresh kinds lean slightly
   below it.
-- What exactly does the geometric world's best path collect, and what does the set of all
-  best paths collect?
-- Do heavy tails slow the approach to 2 on thin grids?
+- Why does what the geometric world's set of best paths collects follow the exponential
+  theorem read at the top of each class (stage 5c), and what happens below q = 0.27?
+- How does the thin-grid rate depend on the tails, and what is it for skewed kinds?
 - What is the natural continuous partner of a whole-number kind such as the Poisson, so that
   its limit can be predicted and not only placed?
 
@@ -436,7 +458,9 @@ single process.
 | `geometric-form` | 5b | A form for the geometric world's best path | 14 | 13 | 1 | 0 | e9be318 |
 | `rounding` | 6 | What rounding to whole numbers does | 13 | 11 | 2 | 0 | 56de59c |
 | `thin` | 7 | One thin-grid rate for kinds of no skew? | 11 | 9 | 2 | 0 | b2d5e9b |
-| **All** | | | **172** | **145** | **16** | **11** | |
+| `union-form` | 5c | A form for the geometric world's set of best paths | 14 | 14 | 0 | 0 | 0d7bb96 |
+| `thin-tails` | 8 | Do heavy tails leave 2 more slowly on thin grids? | 5 | 5 | 0 | 0 | b151236 |
+| **All** | | | **191** | **164** | **16** | **11** | |
 
 Besides these, the research loop's own questions (`lab/`): the fifteen gamma worlds and the
 family's law (stage 1), and two questions against skewness (inconclusive).
