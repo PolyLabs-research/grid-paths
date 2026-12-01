@@ -111,6 +111,7 @@ a law of one's own (a branch of research-loop, not merged). What follows is D6.
 | 5 | And in whole-number worlds, where best paths tie? (D6 (b)) | a look that found the tie-aware form and an exact identity, then a registered test (`studies/geometric`), 12 of 12 held |
 | 5b | What does the geometric world's best path collect? (D7 (a)) | a look that found a form, then a registered test at fresh q (`studies/geometric-form`), 13 of 14 held; the form failed at one q of four |
 | 6 | Why do whole-number kinds read below the skewness curve? (D7 (b)) | a look at rounded kinds, then a registered test on fresh kinds (`studies/rounding`), 11 of 13 held |
+| 7 | How does the limit leave 2 on thin grids? (D6 (c), D8) | a registered test of stage 3b's constant on fresh kinds, and M5 repeated (`studies/thin`), 9 of 11 held |
 
 Stages 2 and 3 were my proposal when this plan was written and were agreed in D3 and D4. The owner's third
 step, the two-strings world, is logged as a separate project at his request

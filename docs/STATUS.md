@@ -5,7 +5,7 @@ established, what is open, and how to carry on. Brought up to date at the end of
 
 ## In one paragraph
 
-Stages 0 to 6 are done (2026-11-29 and 30). The instrument reads solved worlds right, and a
+Stages 0 to 7 are done (2026-11-29 to 12-01). The instrument reads solved worlds right, and a
 limit four times sharper than the loop's has been checked and is now the one quoted. Across
 45 unsolved kinds on the square (some in up to fifteen further directions) and the solved
 worlds: the direction of a kind's hazard says which side of 2 its world reads (42 kinds,
@@ -23,12 +23,15 @@ path (stage 5, registered, 12 of 12), resting on an exact identity proved here. 
 geometric world's best path collects, which the literature asks, has a close form here with
 nothing fitted, good to about 1% but not exact (stage 5b, 3 of 4 registered fits). Why
 whole-number kinds read below the skewness curve is mostly the ruler: rounding a kind to
-whole numbers hardly moves its limit but moves its skewness (stage 6, 11 of 13). Nothing
+whole numbers hardly moves its limit but moves its skewness (stage 6, 11 of 13). On thin
+grids continuous kinds of no skew leave 2 at nearly one rate, the heaviest-tailed lagging at
+the thinnest grid (stage 7, 9 of 11). Nothing
 found in the literature
 states the hazard rule or the formula. A note to a specialist is drafted and on hold by
 the owner's word (D5, D7). The repository is public since 2026-11-30 (D7). D6's (a) and (b)
-are done (stages 4b and 5); D7's (a) and (b) are done (stages 5b and 6). What comes next is
-his choice (D8 in docs/decisions.md).
+are done (stages 4b and 5); D7's (a) and (b) are done (stages 5b and 6); D8's thin-end test
+is done (stage 7), the licence is in, and making the repository installable waits on
+research-loop being made public, which is his to do. What comes next is his choice (D9).
 
 ## How to resume
 
@@ -178,11 +181,13 @@ his choice (D8 in docs/decisions.md).
 
 ## Open
 
-- D8 in docs/decisions.md: what follows stage 6. Not yet answered.
+- D9 in docs/decisions.md: what follows stage 7. Not yet answered.
+- **Installable by others** waits on research-loop being public (his one command, D8); then
+  point `pyproject.toml` at https://github.com/PolyLabs-research/research-loop at 79aea86.
 - **The note is on hold**, by the owner's word (D5, D7). `docs/note-draft.md` is kept up to
   date and has not been sent to anyone. Do not send it until he says so.
-- **The repository is public** (D7, 2026-11-30), with no licence file; a licence is his to
-  choose. Others cannot install it yet: research-loop is read from a path on this machine.
+- **The repository is public** (D7, 2026-11-30), under the Apache License 2.0 (D8). Others
+  cannot install it yet: research-loop is read from a path on this machine.
 - **research-loop has a branch waiting**: `own-laws`, in the worktree
   `~/Documents/dev/research-loop-own-laws` (two commits on research-loop's main at 09c7969,
   69 tests pass, not merged). It lets a question carry a law of its own: a formula and

@@ -398,3 +398,29 @@ holds no secrets, its author address is already public, and Kepler is already pu
 then pyproject.toml reads research-loop from this machine, since a GitHub address would
 break installs here while the repository is private.
 
+*What came of it* (2026-12-01). The licence (Apache-2.0) and the note's new sections were done
+first; the one-page summary is at the top of the README. The thin end is
+[stage-7.md](stage-7.md), `studies/thin`, 9 of 11 held: continuous kinds of no skew leave 2
+at nearly one rate on thin grids, but laplace numbers lag at 1 by 128 (failed), and stage
+3b's unexplained miss did not repeat. Installability is blocked as above. D8 is done except
+that.
+
+**D9. After stage 7** (2026-12-01). Every question this project has asked has a registered
+answer or a stated failure. What is open, cheapest first; none costs money.
+
+(a) *Make research-loop public*, so that this repository installs for others: one command of
+his (D8). Then I switch `pyproject.toml` to GitHub at the same commit and check a clean
+install from nothing.
+(b) *The note.* Ready, on hold. His to send, to whom he chooses.
+(c) *Laplace at the thin end*: whether heavy tails slow the approach to 2, or the 1 by 128
+value was the extrapolation straining. A look with the twin-style check on heavy-tailed
+kinds at 1 by 128 and 1 by 181, then a test. About an hour.
+(d) *What some best path collects in the geometric world*, and the small lean at 0 in the
+leftmost path's form (stage 5b). A look across q, about an hour.
+(e) *Stop here and write it up as a paper-style report* from the stage write-ups, for the
+public repository and for a specialist if the note goes. A few hours of writing, no runs.
+
+I recommend (a), which is his and unblocks the public repository, then (e): the project has
+reached a natural resting point, and a single readable account is what a specialist or a
+reader would need next. Of the research, (c) is the sharpest open edge.
+

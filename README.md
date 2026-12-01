@@ -24,6 +24,66 @@ and a verdict by a rule fixed beforehand. `lab verify` checks the order.
 
 **Picking this up?** [docs/STATUS.md](docs/STATUS.md) says where things stand.
 
+## In brief
+
+*Written 2026-12-01 for someone arriving here. Every number below is on the record in this
+repository; what kind of claim each one is ("registered", "exploratory", "proved") is said
+beside it, and the write-ups in `docs/` give the detail.*
+
+**The world.** Fill a grid with random numbers, all drawn the same way. A path crosses it
+from corner to corner, stepping only right or up, and collects the numbers it passes. The
+best total grows in proportion to the grid's side; after levelling the numbers (average 0,
+spread 1), the constant of proportion on a square grid is the world's *limit*. It is known
+exactly for two kinds of number, exponential and geometric, where it is 2. For every other
+kind it is an open problem, and has been for decades.
+
+**What was found**, most solid first.
+
+1. **The hazard rule** (registered, held in every test; 42 kinds from 16 families). A kind
+   whose hazard falls (the chance of a number ending, given it has got this far, shrinks as
+   it grows) reads above 2; one whose hazard rises reads below 2; memoryless kinds read 2.
+   It holds in every direction of travel measured. Nothing in the literature states it.
+   For gamma kinds of shape 0.15 to 1, Weibull kinds of 0.49 to 1 and Lomax kinds above
+   3.3 its falling side is *proved*, given a published theorem (stage 4).
+2. **Why, near the solved world: a formula with nothing fitted** (registered, 21 of 22).
+   Change every number a little and the best total changes by the change along the best
+   path. At the exponential world what that path collects is a theorem (Martin, Sly and
+   Zhang, 2021), and together they give any nearby kind's limit to first order; for a small
+   change of the exponential kind that is 2 + (skewness − 2)/12. Eight fresh kinds landed
+   within 0.005 of the formula.
+3. **The same argument works far from the solved world** (registered, 9 of 9). Along the
+   gamma family the slope of the limit is predicted, again with nothing fitted, from what
+   each world's own best path collects.
+4. **In whole-number worlds best paths tie, and the argument still works**, through the set
+   of all best paths, not any one of them (registered, 12 of 12). It rests on an exact
+   identity, proved here, about which cells lie on some best path and which on every one.
+5. **What the geometric world's best path collects**, which the 2021 paper asks: a form
+   with nothing fitted, good to about 1% in each class, but **not exact** (registered: it
+   fitted at three new values of the world's parameter and failed at the fourth).
+6. **Why whole-number kinds seem to read low**: rounding a kind to whole numbers hardly
+   moves its limit but does move its skewness, so against the skewness curve it lands low
+   (registered, 11 of 13; the two failures are below).
+7. **On thin grids** the limit approaches 2 in every kind measured, as a theorem says it
+   must, and continuous kinds of no skew approach it at nearly one rate: their distance from
+   2 is about 0.22 to 0.23 times a factor that goes as the square root of the grid's
+   proportion (registered, 9 of 11; laplace numbers lag at the thinnest grid, stage 7).
+
+**What failed**, among others (each is in its write-up and in the findings table):
+a law for the gamma family that was supposed to reach the bell curve (stage 1); "every kind
+of no skew reads as the bell curve does" (stage 2b); a single-power form for the thin end
+(stage 3b); the closed form at one of four values (stage 5b); "rounding raises kinds with a
+falling hazard" (stage 6, 0 of 2); one shared thin-grid constant at 1 by 128 (stage 7).
+
+**How sure.** A *registered* finding was predicted, with a pass mark, before the data that
+tests it existed, and the prediction and the data are in this repository with a chain of
+hashes (`lab verify`). Nothing here is a proof unless it says so; the formulas are supported
+conjectures, and the arguments behind them have steps that are not proved, each named in
+its write-up. No specialist has reviewed any of it yet.
+
+**Where to read.** `docs/STATUS.md` says where things stand; `docs/stage-*.md` are the
+write-ups in order; `docs/decisions.md` is every decision and who made it; the table below
+lists every finding with its status.
+
 ## Findings so far
 
 | Finding | Status | Write-up | Study |
@@ -59,6 +119,8 @@ and a verdict by a rule fixed beforehand. `lab verify` checks the order.
 | The form's misses lean one way (more zeros than it says, fewer ones, at 8 of 9 values of q, by 0.2% to 2%): close to 1%, not exact | **exploratory** | [docs/stage-5b.md](docs/stage-5b.md) | `studies/geometric-form` |
 | Rounding a continuous kind down to whole numbers moves its limit by little (at most 0.04 at 1.5 spreads; exponential numbers not at all) while moving its skewness, so every rounded kind falls further below the continuous skewness curve (6.9 to 9.1 errors at one spread, four fresh kinds): why whole-number kinds read "low" is mostly the ruler | **registered, held** (control, 4 of 4 small changes, 4 of 4 below the curve) | [docs/stage-6.md](docs/stage-6.md) | `studies/rounding` |
 | Rounding lowers kinds with a rising hazard (two fresh, by 7.0 and 5.3 errors); that it raises kinds with a falling hazard | **registered: rising held (2 of 2); falling failed (0 of 2)** | [docs/stage-6.md](docs/stage-6.md) | `studies/rounding` |
+| On thin grids continuous kinds of no skew leave 2 by about one constant times the direction factor (0.2216 from stage 3b; fresh logistic, triangular and laplace within 1.5 errors at 1 by 64, logistic and triangular at 1 by 128, pooled 0.2297 ± 0.0024) | **registered, held** (7 of 8 such claims); laplace at 1 by 128, and the three reading the same there, **registered, failed** | [docs/stage-7.md](docs/stage-7.md) | `studies/thin` |
+| Stage 3b's failed claim M5 (poisson and gamma of one skewness apart at 1 by 16) does not repeat: 1.2 errors apart on fresh grids | **registered, held** (the protocol's repeat) | [docs/stage-7.md](docs/stage-7.md) | `studies/thin` |
 | Most of the sharper limit's gain is in weighting each grid size by its own error (0.007 to 0.0029), not in holding the power (to 0.0018) | **exploratory** (twelve solved worlds on record) | [docs/errors.md](docs/errors.md) | |
 | Nothing in the literature states, proves or refutes the hazard rule; no sweep across kinds has been published for this world | **a reading** (a search by an agent; papers not read by me) | [docs/literature.md](docs/literature.md) | |
 | The best path's numbers are a 2021 theorem (Martin, Sly and Zhang); the first-order argument is proved for the sister problem (Bates); nothing found states the formula, the direction factor or the bound for this world | **a reading** (a second search by an agent; the two statements then fetched and checked, the proofs not read) | [docs/literature.md](docs/literature.md) | |
@@ -74,7 +136,7 @@ Status is one of: **registered, held** (n of m predictions) · **registered, fai
   and against what is known of the solved kinds
 - `docs/plan.md`: the plan and its stages
 - `docs/decisions.md`: the decisions log (D1, D2, ...)
-- `docs/stage-0.md` to `docs/stage-6.md`, `docs/errors.md`, `docs/literature.md`: the write-ups
+- `docs/stage-0.md` to `docs/stage-7.md`, `docs/errors.md`, `docs/literature.md`: the write-ups
 - `docs/note-draft.md`: a note to a specialist, kept up to date and not sent (on hold, D5)
 - `docs/next-projects.md`: other open worlds, logged as projects that could follow this one
 - `docs/data.md`: how runs are generated and told apart
