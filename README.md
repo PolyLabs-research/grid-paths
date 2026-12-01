@@ -93,3 +93,7 @@ uv run lab verify
 
 This machine is shared and overheats under load: run anything longer than a few seconds as
 one throttled process (docs/STATUS.md, "Things that bite").
+
+## Licence
+
+Apache License 2.0 ([LICENSE](LICENSE)), as for the owner's other public repositories.
