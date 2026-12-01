@@ -424,3 +424,12 @@ I recommend (a), which is his and unblocks the public repository, then (e): the 
 reached a natural resting point, and a single readable account is what a specialist or a
 reader would need next. Of the research, (c) is the sharpest open edge.
 
+*Chosen:* (2026-12-01) "made public" (research-loop), then "go ahead with the install fix,
+then the report". So: (a) and (e).
+
+*What came of it, (a)* (2026-12-01). `pyproject.toml` reads research-loop from GitHub at the
+same commit, 79aea86 (aef9cd8; the lock changed only in the source address). From an
+anonymous clone with no credentials, in a fresh home, `uv sync` installed it, all 127 tests
+passed, and `lab verify` passed with 45 records made again, all identical. (e) is
+[report.md](report.md).
+

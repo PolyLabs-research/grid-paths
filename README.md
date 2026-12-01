@@ -146,7 +146,11 @@ Status is one of: **registered, held** (n of m predictions) · **registered, fai
 
 ## Setting up
 
+Everything it needs is public, so it installs anywhere with `uv` and Python 3.12 or later:
+
 ```
+git clone https://github.com/PolyLabs-research/grid-paths
+cd grid-paths
 uv sync
 uv run pytest -q
 uv run lab status

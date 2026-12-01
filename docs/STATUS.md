@@ -30,8 +30,8 @@ found in the literature
 states the hazard rule or the formula. A note to a specialist is drafted and on hold by
 the owner's word (D5, D7). The repository is public since 2026-11-30 (D7). D6's (a) and (b)
 are done (stages 4b and 5); D7's (a) and (b) are done (stages 5b and 6); D8's thin-end test
-is done (stage 7), the licence is in, and making the repository installable waits on
-research-loop being made public, which is his to do. What comes next is his choice (D9).
+is done (stage 7), the licence is in, and the repository installs for anyone (research-loop
+was made public 2026-12-01). D9: a report of the whole project, docs/report.md.
 
 ## How to resume
 
@@ -181,13 +181,12 @@ research-loop being made public, which is his to do. What comes next is his choi
 
 ## Open
 
-- D9 in docs/decisions.md: what follows stage 7. Not yet answered.
-- **Installable by others** waits on research-loop being public (his one command, D8); then
-  point `pyproject.toml` at https://github.com/PolyLabs-research/research-loop at 79aea86.
+- D9: the report (docs/report.md). After it, the open edges are in D9's list.
 - **The note is on hold**, by the owner's word (D5, D7). `docs/note-draft.md` is kept up to
   date and has not been sent to anyone. Do not send it until he says so.
-- **The repository is public** (D7, 2026-11-30), under the Apache License 2.0 (D8). Others
-  cannot install it yet: research-loop is read from a path on this machine.
+- **The repository is public** (D7, 2026-11-30), under the Apache License 2.0 (D8), and
+  installs from GitHub alone: checked on 2026-12-01 from an anonymous clone, where all 127
+  tests passed and `lab verify` made 45 records again, all identical.
 - **research-loop has a branch waiting**: `own-laws`, in the worktree
   `~/Documents/dev/research-loop-own-laws` (two commits on research-loop's main at 09c7969,
   69 tests pass, not merged). It lets a question carry a law of its own: a formula and
@@ -209,7 +208,7 @@ research-loop being made public, which is his to do. What comes next is his choi
   theirs. Run anything longer than a few seconds as one throttled process:
   `systemd-run --user --wait --collect --pipe -q -p CPUQuota=50% -p Nice=10
   --working-directory=$PWD .venv/bin/python ...`. Never several workers.
-- **Kepler and research-loop are read at fixed commits** (pyproject.toml). Kepler's
+- **Kepler and research-loop are read at fixed commits, from GitHub** (pyproject.toml). Kepler's
   `intervals()` raised OverflowError for a law whose amplitude the data do not pin down,
   which ended a table question offered the nine laws. The fix is commit 1b49dc1, since
   merged; this project overrides research-loop's own Kepler pin to read it.
