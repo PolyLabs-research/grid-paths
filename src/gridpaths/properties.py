@@ -97,6 +97,8 @@ def kurtosis(name: str, **settings) -> float:
         return table[name]
     if name == "half_normal":
         return 8.0 * (math.pi - 3.0) / (math.pi - 2.0) ** 2
+    if name == "student_t":
+        return 6.0 / (settings["df"] - 4.0)
     if name == "bernoulli":
         p = settings["p"]
         return (1.0 - 6.0 * p * (1.0 - p)) / (p * (1.0 - p))
@@ -137,7 +139,7 @@ def skewness(name: str, **settings) -> float:
         return _bent_moment(name, settings, 3)
     if name in ("exponential", "geometric", "gamma", "normal", "uniform"):
         return properties(name, **settings)["skewness"]
-    if name in ("triangular", "logistic", "laplace"):
+    if name in ("triangular", "logistic", "laplace", "student_t"):
         return 0.0
     if name == "gumbel":
         return 12.0 * math.sqrt(6.0) * 1.2020569031595942 / math.pi**3  # with zeta(3)
@@ -185,6 +187,8 @@ def hazard(name: str, **settings) -> str:
         return "rising"  # it rises up to 0 and is level from there on: it never falls
     if name == "lognormal":
         return "mixed"  # it rises and then falls
+    if name == "student_t":
+        return "mixed"  # it rises, then falls as (df + 1) / w far out
     if name == "wavy_exponential":
         return "mixed" if settings["wave"] else "level"  # it rises and falls by turns
     if name == "eased_exponential":

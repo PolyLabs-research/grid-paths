@@ -140,6 +140,7 @@ NEWER = [
     ("eased_exponential", {"bend": 0.4}),
     ("eased_exponential", {"bend": -0.4}),
     ("wavy_exponential", {"wave": 0.25}),
+    ("student_t", {"df": 10.0}),  # df above 8, so that the sample kurtosis settles
 ]
 
 
@@ -161,6 +162,7 @@ def test_hazard_directions_of_the_newer_kinds():
         assert hazard(name) == "rising"
     assert hazard("beta", a=2, b=5) == "rising" and hazard("beta", a=0.5, b=0.5) == "mixed"
     assert hazard("lognormal", sigma=0.5) == "mixed"
+    assert hazard("student_t", df=5) == "mixed"
 
 
 def test_the_bent_exponential_kinds():

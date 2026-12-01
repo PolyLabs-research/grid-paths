@@ -122,6 +122,11 @@ def _wavy(rng, size, wave):
     return e + wave * np.sin(e)
 
 
+def _student_t(rng, size, df):
+    _need(df > 4, "student_t: df must be above 4, or the kurtosis is not finite")
+    return rng.standard_t(df, size)
+
+
 def _poisson(rng, size, mean):
     _need(mean > 0, "poisson: mean must be positive")
     return rng.poisson(mean, size).astype(float)
@@ -280,6 +285,15 @@ KINDS: dict[str, Kind] = {
             mean=lambda wave: 1.0 + wave / 2.0,
             spread=lambda wave: math.sqrt(1.0 + 0.15 * wave**2),
             settings=("wave",),
+        ),
+        Kind(
+            "student_t",
+            "symmetric, with tails that thin as a power: the chance of exceeding w falls as "
+            "w**-df; heavier-tailed than any other symmetric kind here",
+            draw=_student_t,
+            mean=lambda df: 0.0,
+            spread=lambda df: math.sqrt(df / (df - 2.0)),
+            settings=("df",),
         ),
         Kind(
             "poisson",
