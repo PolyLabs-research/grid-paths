@@ -14,14 +14,15 @@ dependencies = [
 [dependency-groups]
 dev = ["pytest>=8.0", "ruff>=0.6"]
 
-# Both are pinned to commits, read from the local repositories, so that work going on in those
-# checkouts cannot change what runs here. (Until 2026-11-29 18:25 research-loop was a live
+# Both are pinned to commits, read from their public GitHub repositories (research-loop was
+# read from the local checkout until 2026-12-01, when it was made public; the commit is the
+# same), so that work going on in those repositories cannot change what runs here. (Until 2026-11-29 18:25 research-loop was a live
 # editable install of its checkout; another session edited that checkout during stage 1, see
 # docs/stage-1.md.)
 #
 # research-loop: its main, 79aea86, which every question here has been asked on.
 [tool.uv.sources]
-research-loop = { git = "file:///home/michael/Documents/dev/research-loop", rev = "79aea865aac0c8096674b6797a5788900945ce67" }
+research-loop = { git = "https://github.com/PolyLabs-research/research-loop", rev = "79aea865aac0c8096674b6797a5788900945ce67" }
 
 # Kepler: its fix to intervals(), commit 1b49dc1, merged into Kepler's main on 2026-11-29 as
 # pull request 11. Without it a table question offered a law whose amplitude the data do not

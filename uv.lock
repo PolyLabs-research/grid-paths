@@ -33,7 +33,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "numpy", specifier = ">=1.26" },
-    { name = "research-loop", git = "file:///home/michael/Documents/dev/research-loop?rev=79aea865aac0c8096674b6797a5788900945ce67" },
+    { name = "research-loop", git = "https://github.com/PolyLabs-research/research-loop?rev=79aea865aac0c8096674b6797a5788900945ce67" },
     { name = "scipy", specifier = ">=1.10" },
 ]
 
@@ -190,7 +190,7 @@ wheels = [
 [[package]]
 name = "research-loop"
 version = "0.1.0"
-source = { git = "file:///home/michael/Documents/dev/research-loop?rev=79aea865aac0c8096674b6797a5788900945ce67#79aea865aac0c8096674b6797a5788900945ce67" }
+source = { git = "https://github.com/PolyLabs-research/research-loop?rev=79aea865aac0c8096674b6797a5788900945ce67#79aea865aac0c8096674b6797a5788900945ce67" }
 dependencies = [
     { name = "kepler" },
     { name = "numpy" },
