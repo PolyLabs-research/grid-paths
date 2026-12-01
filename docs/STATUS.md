@@ -91,8 +91,8 @@ was made public 2026-12-01). D9: a report of the whole project, docs/report.md.
   average is 2.0002 ± 0.0010 and the spread squared 2.489 ± 0.010.
 - **A formula for the limit near the exponential kind** (registered, 14 of 14 held;
   `studies/collected`, docs/stage-4.md): limit = 2 + E[E² × Q(E)] / 4 − E[E × Q(E)], times
-  4 × √p / (1 + √p)² in a direction of rows over columns p. Eight fresh kinds within 0.005,
-  four oblong limits within 0.003. It decides the two kinds whose hazard rises and falls by
+  4 × √p / (1 + √p)² in a direction of rows over columns p. Eight fresh kinds within 0.0052,
+  four oblong limits within 0.0032. It decides the two kinds whose hazard rises and falls by
   turns, where the hazard rule is silent. That it holds to first order is a conjecture: the
   argument is not proved.
 - **The argument works away from the solved world** (registered, 9 of 9 held;

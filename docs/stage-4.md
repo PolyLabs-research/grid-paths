@@ -22,7 +22,8 @@ second statistic. Near the solved world there is a formula, with nothing fitted 
 
   which is 2 plus half the average of Q's second derivative over sums of three exponential
   numbers. Eight kinds near the exponential one, none of them measured before, read within
-  0.005 of it. Their departures from 2 are 0.013 to 0.035.
+  0.0052 of it (the registered bound was 0.006). Their departures from 2 are 0.013 to 0.035.
+  (Corrected 2026-12-01: this line first said "within 0.005".)
 - **The hazard rule follows from it, near the solved world, and it says more than the rule.**
   Q curves upward for a falling hazard and downward for a rising one, so the formula's sign
   is the rule's. Two kinds were made with a hazard that rises and falls by turns, where the
@@ -30,7 +31,7 @@ second statistic. Near the solved world there is a formula, with nothing fitted 
   2.026.
 - **It gives the direction too.** In another direction a kind's departure from 2 is its
   departure on the square times 4 × √p / (1 + √p)², for rows over columns p. Four oblong
-  limits read within 0.003 of that.
+  limits read within 0.0032 of that (corrected 2026-12-01 from "within 0.003").
 - **And a bound that holds for every kind**, near or far: a world's limit is at least twice
   the average of its levelled Q over the numbers on the exponential world's best path. No
   limit measured in this project is below it. For the seven continuous kinds with a falling
