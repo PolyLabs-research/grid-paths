@@ -34,14 +34,14 @@ it found:
 3. **The same argument away from the solved world**, through each world's own best path, and
    **in whole-number worlds**, through the set of all best paths, resting on an exact
    identity proved here. What the geometric world's set of best paths collects has a form
-   with nothing fitted that held at every fresh value tried down to q = 0.27 (it breaks
-   between q = 0.18 and 0.12).
+   with nothing fitted that fitted at every fresh value tried from q = 0.18 up, and breaks
+   by q = 0.12, where zeros dominate.
 4. **Why whole-number kinds seem to read low**: rounding a kind to whole numbers hardly
    moves its limit but does move its skewness, so measured against skewness it lands low.
 5. **The shape**: off the square the limit moves steadily toward 2 as the grid thins, and
    kinds of one skewness approach 2 at one rate, a factor that goes as the square root of
    the grid's proportion times about 0.22 at skewness 0 (0.24 for heavy tails), 0.16 at 0.5,
-   0.10 at 1 and 0 at 2.
+   about 0.10 at 1 (a look) and 0 at 2.
 
 None of the formulas is proved; each rests on a step that is named below. No specialist has
 reviewed the work.
