@@ -114,6 +114,8 @@ a law of one's own (a branch of research-loop, not merged). What follows is D6.
 | 7 | How does the limit leave 2 on thin grids? (D6 (c), D8) | a registered test of stage 3b's constant on fresh kinds, and M5 repeated (`studies/thin`), 9 of 11 held |
 | 5c | What does the geometric world's set of best paths collect? (D9) | a look over stage 5b's tallies, then a registered test at fresh q (`studies/union-form`), 14 of 14 held |
 | 8 | Do heavy tails slow the approach to 2 on thin grids? (D9) | a look, then a registered test on fresh grids (`studies/thin-tails`), 5 of 5 held |
+| 9 | Do kinds of one skewness meet on thin grids? (D10) | a look at skewness 1, then a registered test at 0.5 (`studies/thin-skew`), 4 of 4 held |
+| 5d | Below q = 0.27, and why the class top (D10) | a look, a registered test of the miss's direction (`studies/geometric-small`), 6 of 8 held; the class top as a reading |
 
 Stages 2 and 3 were my proposal when this plan was written and were agreed in D3 and D4. The owner's third
 step, the two-strings world, is logged as a separate project at his request

@@ -5,7 +5,7 @@ established, what is open, and how to carry on. Brought up to date at the end of
 
 ## In one paragraph
 
-Stages 0 to 8 are done (2026-11-29 to 12-01). The instrument reads solved worlds right, and a
+Stages 0 to 9 are done (2026-11-29 to 12-02). The instrument reads solved worlds right, and a
 limit four times sharper than the loop's has been checked and is now the one quoted. Across
 56 unsolved kinds on the square (some in up to fifteen further directions) and the solved
 worlds: the direction of a kind's hazard says which side of 2 its world reads (53 kinds,
@@ -25,8 +25,10 @@ nothing fitted, good to about 1% but not exact (stage 5b, 3 of 4 registered fits
 whole-number kinds read below the skewness curve is mostly the ruler: rounding a kind to
 whole numbers hardly moves its limit but moves its skewness (stage 6, 11 of 13). On thin
 grids continuous kinds of no skew leave 2 at nearly one rate, a little higher for heavy
-tails (stages 7 and 8). The set of all best paths in the geometric world has a form with
-nothing fitted that held at every fresh value tried (stage 5c, 14 of 14). Nothing
+tails (stages 7 and 8), and kinds of one skewness meet there at a rate that falls with
+the skewness (stage 9, 4 of 4). The set of all best paths in the geometric world has a form
+with nothing fitted that held at every fresh value tried (stage 5c, 14 of 14), down to about
+q = 0.18 (stage 5d). Nothing
 found in the literature
 states the hazard rule or the formula. A note to a specialist is drafted and on hold by
 the owner's word (D5, D7). The repository is public since 2026-11-30 (D7). D6's (a) and (b)
@@ -118,6 +120,11 @@ was made public 2026-12-01). D9: a report of the whole project, docs/report.md.
 - **What the geometric world's set of best paths collects** (registered, 14 of 14;
   `studies/union-form`, docs/stage-5c.md): P(j)(A + B j + C j²), B = θ/2 + θ²/4, C = θ²/8,
   θ = ln(1/q), A from stage 5's exact constraint; held at q = 0.27, 0.45, 0.62, 0.86.
+- **Kinds of one skewness meet on thin grids** (registered, 4 of 4; `studies/thin-skew`,
+  docs/stage-9.md), whole-number Poisson included; the thin value falls with the skewness
+  (0.222, 0.164, 0.10, 0 at 0, 0.5, 1, 2) and sits below the square's.
+- **The geometric forms break between q = 0.18 and 0.12** (registered, 6 of 8;
+  `studies/geometric-small`, docs/stage-5d.md); the union then holds fewer zeros than its form.
 - **Heavy tails leave 2 a little more slowly on thin grids** (registered, 5 of 5;
   `studies/thin-tails`, docs/stage-8.md): laplace 0.239, Student's t (5) 0.237 times the
   direction factor against 0.222 for light tails.
@@ -188,7 +195,7 @@ was made public 2026-12-01). D9: a report of the whole project, docs/report.md.
 
 ## Open
 
-- D10 in docs/decisions.md: what follows stages 5c and 8. Not yet answered.
+- D11 in docs/decisions.md: what follows stages 5d and 9. Not yet answered.
 - **The note is on hold**, by the owner's word (D5, D7). `docs/note-draft.md` is kept up to
   date and has not been sent to anyone. Do not send it until he says so.
 - **The repository is public** (D7, 2026-11-30), under the Apache License 2.0 (D8), and

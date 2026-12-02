@@ -464,3 +464,27 @@ answered what it set out to ask as far as simulation can, and what is left is be
 with a specialist's eyes on it. Of the research, (b) is the most interesting and the least
 certain to get anywhere.
 
+*Chosen:* (2026-12-02) "Carry on with open edges": (b), (c) and (d).
+
+*What came of it* (2026-12-02). (c) is [stage-9.md](stage-9.md), `studies/thin-skew`, 4 of 4
+held: on thin grids kinds of one skewness meet, Poisson included, at a rate that falls with the
+skewness. A guess I made on the way, that the thin rate is (2 − skewness)/9, fitted three
+points and failed at two others; it is recorded as set aside. (d) and (b) are
+[stage-5d.md](stage-5d.md): `studies/geometric-small`, 6 of 8 held, puts the geometric forms'
+breakdown between q = 0.18 and 0.12 (the look had suggested 0.2; that it fails at 0.18 was
+registered and failed), with the union taking fewer zeros than its form; the class top has a
+reading and closed forms, not a proof. The note's draft carries both; it is still not sent.
+
+**D11. After stages 5d and 9** (2026-12-02). What is open now is mostly theory: why the forms
+that fit do fit. None costs money.
+
+(a) *The note.* Complete, and now with the thin-grid picture by skewness and the coarse end of
+the geometric forms. His to send.
+(b) *The thin rate as a function of skewness.* Measure it at two or three more skewnesses
+(0.25, 0.75, 1.5) on thin grids and look for its form. About two hours of runs; a look, then a
+test.
+(c) *Stop here.* Every open edge named so far has a registered answer or a stated failure.
+
+I recommend (a), then (c). The project is at the point where the most useful next thing is
+someone who knows this field reading it.
+
