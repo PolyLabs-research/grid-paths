@@ -71,8 +71,8 @@ kind it is an open problem, and has been for decades.
    2 is about 0.22 times a factor that goes as the square root of the grid's proportion
    (registered, 9 of 11, stage 7), and a little more, about 0.24, for heavy-tailed kinds
    (registered, 5 of 5, stage 8). Kinds of one skewness meet there too, whole-number ones
-   included, at a rate that falls with the skewness: 0.16 at 0.5, 0.10 at 1, 0 at 2
-   (registered, 4 of 4, stage 9).
+   included, at a rate that falls with the skewness s as (2 − s)/12 + 0.0144 (2 − s)²
+   (registered, stages 9 and 10: fitted on the gamma family, it predicted Weibull numbers).
 
 **What failed**, among others (each is in its write-up and in the findings table):
 a law for the gamma family that was supposed to reach the bell curve (stage 1); "every kind
@@ -131,6 +131,7 @@ lists every finding with its status.
 | On thin grids heavy-tailed kinds leave 2 a little more slowly: laplace 0.239 and Student's t (5) 0.237 times the direction factor, against 0.222 for light tails; no lag growing with thinness; stage 7's laplace failure was this excess plus chance | **registered, held** (5 of 5) | [docs/stage-8.md](docs/stage-8.md) | `studies/thin-tails` |
 | On thin grids kinds of one skewness meet: gamma, Weibull and lognormal at skewness 0.5 (0.166, 0.166, 0.168 at 1 by 64), with Poisson of that skewness joining them; the thin value sits below the square's (0.164 against 0.1765) | **registered, held** (4 of 4) | [docs/stage-9.md](docs/stage-9.md) | `studies/thin-skew` |
 | The geometric forms break between q = 0.18 and 0.12: at 0.12 the union form fails and the union holds fewer zeros than it says (held); that it fails at 0.18, and the leftmost path's lean there | **registered: 6 of 8 held, 2 failed** | [docs/stage-5d.md](docs/stage-5d.md) | `studies/geometric-small` |
+| The thin-grid rate as a function of skewness s: (2 − s)/12 + 0.01441 (2 − s)², one constant fitted on the gamma family with the first-order slope held; it predicted Weibull numbers at skewness 0.4, 1.25, 2.25 and 2.75 (1.7, 0.2, 1.2, 0.6 raw errors), where the first-order line alone misses | **registered, held** (5 of 5) | [docs/stage-10.md](docs/stage-10.md) | `studies/thin-rate` |
 | Most of the sharper limit's gain is in weighting each grid size by its own error (0.007 to 0.0029), not in holding the power (to 0.0018) | **exploratory** (twelve solved worlds on record) | [docs/errors.md](docs/errors.md) | |
 | Nothing in the literature states, proves or refutes the hazard rule; no sweep across kinds has been published for this world | **a reading** (a search by an agent; papers not read by me) | [docs/literature.md](docs/literature.md) | |
 | The best path's numbers are a 2021 theorem (Martin, Sly and Zhang); the first-order argument is proved for the sister problem (Bates); nothing found states the formula, the direction factor or the bound for this world | **a reading** (a second search by an agent; the two statements then fetched and checked, the proofs not read) | [docs/literature.md](docs/literature.md) | |
@@ -146,7 +147,7 @@ Status is one of: **registered, held** (n of m predictions) · **registered, fai
   and against what is known of the solved kinds
 - `docs/plan.md`: the plan and its stages
 - `docs/decisions.md`: the decisions log (D1, D2, ...)
-- `docs/stage-0.md` to `docs/stage-9.md`, `docs/errors.md`, `docs/literature.md`: the write-ups
+- `docs/stage-0.md` to `docs/stage-10.md`, `docs/errors.md`, `docs/literature.md`: the write-ups
 - `docs/report.md`: the whole project in one account
 - `docs/note-draft.md`: a note to a specialist, kept up to date and not sent (on hold, D5)
 - `docs/next-projects.md`: other open worlds, logged as projects that could follow this one

@@ -16,9 +16,9 @@ exponential and geometric, where it is 2, and for coins so weighted toward 1 tha
 can avoid every 0; for every other kind it is unknown.
 
 Over three days this project measured the limit in more than 130 worlds by simulation,
-read with an instrument checked on the solved worlds, and tested its readings with 203
+read with an instrument checked on the solved worlds, and tested its readings with 208
 predictions written down before the data that tested them (one amendment of 12, below, was
-registered part way through its run); 174 held, 18 failed and 11 could not be tested. What
+registered part way through its run); 179 held, 18 failed and 11 could not be tested. What
 it found:
 
 1. **A rule for which side of 2 a world reads.** A kind of number whose hazard falls reads
@@ -40,8 +40,9 @@ it found:
    moves its limit but does move its skewness, so measured against skewness it lands low.
 5. **The shape**: off the square the limit moves steadily toward 2 as the grid thins, and
    kinds of one skewness approach 2 at one rate, a factor that goes as the square root of
-   the grid's proportion times about 0.22 at skewness 0 (0.24 for heavy tails), 0.16 at 0.5,
-   about 0.10 at 1 (a look) and 0 at 2.
+   the grid's proportion times a rate set by the skewness s: (2 − s)/12 + 0.0144 (2 − s)²,
+   from s = 0 (about 0.22; 0.24 for heavy tails) through 0 at s = 2 to negative beyond.
+   Fitted on one family, it predicted another.
 
 None of the formulas is proved; each rests on a step that is named below. No specialist has
 reviewed the work.
@@ -354,7 +355,13 @@ grids, the same three read 0.166, 0.166, 0.168 at 1 by 64 and agree within 1.5 e
 128, and Poisson numbers of that skewness join them (**registered, 4 of 4 held**). The thin
 value sits below the square's (0.164 against 0.1765 at skewness 0.5, 4.6 errors), by less as
 the skewness rises toward 2, where it does not move at all. A straight-line guess,
-(2 − skewness)/9, which fits skewness 0, 0.5 and 2, fails at 1 and 3.36. A single-power form in a symmetric variable, fitted all
+(2 − skewness)/9, which fits skewness 0, 0.5 and 2, fails at 1 and 3.36.
+
+**The rate's shape** (stage 10). Mapped along the gamma family from skewness 0.25 to 3 and
+held to the first-order slope 1/12 at skewness 2, one constant describes it:
+c(s) = (2 − s)/12 + 0.01441 (2 − s)². Fixed, it predicted Weibull numbers at skewness 0.4,
+1.25, 2.25 and 2.75 within 1.7 raw errors each, and the line alone missed at 0.4 (**registered,
+5 of 5 held**). A single-power form in a symmetric variable, fitted all
 the way from the square, puts the strip level above 2 and is wrong (**registered, failed**).
 
 ## 4. What failed, and what was learned from it
@@ -441,8 +448,8 @@ rate and its small dependence on the tails.
 - Why does what the geometric world's set of best paths collects follow the exponential
   theorem read at the top of each class (stage 5c; a reading in stage 5d), and what replaces
   it below q = 0.18?
-- What is the thin-grid rate as a function of skewness (stage 9 measures it at 0, 0.5 and 1;
-  a straight line fails), and why does it depend a little on the tails?
+- Why is the thin-grid rate's curvature 0.0144 (stage 10), and why does it depend a little
+  on the tails?
 - What is the natural continuous partner of a whole-number kind such as the Poisson, so that
   its limit can be predicted and not only placed?
 
@@ -482,7 +489,8 @@ single process.
 | `thin-tails` | 8 | Do heavy tails leave 2 more slowly on thin grids? | 5 | 5 | 0 | 0 | b151236 |
 | `thin-skew` | 9 | Do kinds of one skewness meet on thin grids? | 4 | 4 | 0 | 0 | c060529 |
 | `geometric-small` | 5d | Which way the geometric forms miss below q = 0.27 | 8 | 6 | 2 | 0 | 202e44b |
-| **All** | | | **203** | **174** | **18** | **11** | |
+| `thin-rate` | 10 | The thin-grid rate as a function of skewness | 5 | 5 | 0 | 0 | 1ff58e8 |
+| **All** | | | **208** | **179** | **18** | **11** | |
 
 Besides these, the research loop's own questions (`lab/`): the fifteen gamma worlds and the
 family's law (stage 1), and two questions against skewness (inconclusive).

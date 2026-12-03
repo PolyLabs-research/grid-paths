@@ -488,3 +488,20 @@ test.
 I recommend (a), then (c). The project is at the point where the most useful next thing is
 someone who knows this field reading it.
 
+*Chosen:* (2026-12-03) "Go ahead with mapping the thin-grid rate": (b).
+
+*What came of it* (2026-12-03). [stage-10.md](stage-10.md), `studies/thin-rate`, 5 of 5 held:
+the thin-grid rate is (2 − s)/12 + 0.0144 (2 − s)² from skewness 0 to 3, one constant fitted on
+the gamma family with the first-order slope held, and it predicted Weibull numbers on both
+sides of skewness 2. It took about two and a quarter hours of runs, as said. The note's draft
+has it; it is still not sent.
+
+**D12. After stage 10** (2026-12-03). The thin end is described. What is open is why the
+forms that fit do fit: the hazard rule's rising side, the second-order term near the
+exponential kind, the class top in whole-number worlds, the thin rate's curvature.
+
+(a) *The note*, which now carries every stage. His to send.
+(b) *Stop here*, with the record complete, public and installable.
+
+I recommend (a), then (b).
+

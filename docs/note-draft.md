@@ -19,6 +19,7 @@ This is the draft, kept up to date so that it is ready when he wants it.
   tails' small effect at the thin end.
 - Expanded 2026-12-02 after stages 5d and 9: where the union form breaks, and thin
   rectangles for skewed weights.
+- Expanded 2026-12-03 after stage 10: the thin-rectangle constant as a function of skewness.
 
 The literature search suggests Timo Seppäläinen, Firas Rassoul-Agha or James Martin for the
 percolation side and Ward Whitt for the queueing side ([literature.md](literature.md)).
@@ -227,7 +228,9 @@ c above comes out about 7% larger than for normal, uniform, logistic and triangu
 tests fixed in advance; the order of the correction does not change.) For skewed weights the same
 holds by skewness: gamma, Weibull and lognormal weights of skewness 0.5 give one constant on
 thin rectangles (0.164, against 0.222 at skewness 0 and 0 at skewness 2), and Poisson weights
-of that skewness join them.
+of that skewness join them. Across skewness s from 0 to 3 the constant is described by
+(2 - s)/12 + 0.0144 (2 - s)^2, the slope at s = 2 being the first-order one; fitted on gamma
+weights, it predicted Weibull weights at four skewnesses in a test fixed in advance.
 
 **Method, briefly.** G(N, N) for N from 100 to 4,800, at least 100 independent grids at
 each N; the limit is the intercept of a weighted least-squares fit of the mean of G(N, N)/N
