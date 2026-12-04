@@ -505,3 +505,21 @@ exponential kind, the class top in whole-number worlds, the thin rate's curvatur
 
 I recommend (a), then (b).
 
+*Chosen:* (2026-12-04) "ive been thinking and I dont think we should ask why it fits, i think we
+should propose a hypothesis".
+
+*How I read it.* Not the note, and not a search for mechanisms: put forward a hypothesis that
+the record supports and that predicts what has not been measured, and test it. The note stays
+on hold.
+
+*The hypothesis* (`studies/parabola/look.py`). For a continuous kind of skewness s between 0
+and 2, on a grid of rows over columns p, the distance from 2 is
+
+    v(p) [ (2 - s)/12 + b(p) (2 - s)² ],
+
+the first-order line plus a curvature b(p) that depends on the direction alone, read off the
+bell curve (0.023 on the square, falling to about 1/72 on thin grids, where it becomes
+(2 - s)(8 - s)/72). On the record it places 37 worlds in scope within 2.6 errors with nothing
+fitted to them; at skewness exactly 0 on the square the tails move the limit, which is
+outside it. Registered as `studies/parabola`: six worlds never measured, and two controls.
+
