@@ -564,3 +564,9 @@ skewness 0.3, sat only 0.9 low (one world each), so the
 tail effect may fade fast as the skewness leaves 0. That is a sharp thing for a hypothesis to
 say. (d) is the cheapest and could
 be done alongside, since it needs only the record. The note is still his, and still unsent.
+
+*Chosen:* (2026-12-04) "B c and d": (b), (c) and (d). The note stays on hold.
+
+*How I read it.* Three hypotheses, each proposed from a look at the record and tested on fresh
+worlds: the tails near skewness 0 on the square, the curve above skewness 2, and whole-number
+kinds. Each its own study, run one after another as a single throttled process.
