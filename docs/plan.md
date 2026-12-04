@@ -118,6 +118,9 @@ a law of one's own (a branch of research-loop, not merged). What follows is D6.
 | 5d | Below q = 0.27, and why the class top (D10) | a look, a registered test of the miss's direction (`studies/geometric-small`), 6 of 8 held; the class top as a reading |
 | 10 | The thin-grid rate as a function of skewness (D11) | a map along the gamma family, then a registered prediction for Weibull (`studies/thin-rate`), 5 of 5 held |
 | 11 | A hypothesis: one parabola in the skewness, in every direction (D12) | a look over the 37 in-scope worlds on record, then six fresh worlds predicted (`studies/parabola`), 8 of 8 held |
+| 12 | Whole-number kinds through their jittered partners (D13 (d)) | a look over the record, then six fresh whole-number worlds (`studies/whole`), 8 of 8 held |
+| 13 | The tails at skewness 0 on the square (D13 (b)) | a look, then six fresh square worlds (`studies/tails`), 3 of 6 held |
+| 14 | One cubic term above skewness 2 (D13 (c)) | a fit on the record, then six fresh worlds (`studies/above-two`), 5 of 7 held |
 
 Stages 2 and 3 were my proposal when this plan was written and were agreed in D3 and D4. The owner's third
 step, the two-strings world, is logged as a separate project at his request

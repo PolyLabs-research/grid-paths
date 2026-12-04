@@ -13,7 +13,9 @@ Sources, in this order (a world met twice keeps its first entry, so no world cou
   thin-tails, thin-skew, thin-rate, parabola.
 
 Stage 6's rounded worlds are not here: that study kept each rounded world's change in limit,
-not the limit itself (`rounding` below gives those).
+not the limit itself. Nor are the studies from stage 12 on (whole, tails, above-two): the
+looks that used this list read the record as it stood before them, and adding those studies
+would change what the looks print.
 """
 
 from __future__ import annotations

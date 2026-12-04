@@ -22,6 +22,8 @@ This is the draft, kept up to date so that it is ready when he wants it.
 - Expanded 2026-12-03 after stage 10: the thin-rectangle constant as a function of skewness.
 - Expanded 2026-12-04 after stage 11: one formula in the skewness for every direction, with
   its curvature read from normal weights.
+- Expanded 2026-12-04 after stages 12 to 14: integer weights through W + U, the tails at
+  s = 0, and a cubic term above s = 2 (with its failure at p = 1).
 
 The literature search suggests Timo Seppäläinen, Firas Rassoul-Agha or James Martin for the
 percolation side and Ward Whitt for the queueing side ([literature.md](literature.md)).
@@ -254,6 +256,25 @@ The first-order line alone, and the p = 1 curvature used at p = 1/16, both faile
 scatter is somewhat above the errors, so I would call it close, not exact. It does not hold
 at s = 0 for p = 1, where the tails matter (above). Above s = 2 it underestimates r, by up to
 0.013 at p = 1 and less for thin rectangles (observed).
+
+Three further tests, each fixed in advance, refine this:
+
+- **Integer weights.** An integer-valued W is the floor of W + U, with U uniform on (0, 1) and
+  independent. Rounding barely moves r (above), so W should read as W + U, whose skewness
+  is k3 / (Var W + 1/12)^(3/2). With that skewness in the formula, six new Poisson and
+  negative binomial cases (sd at least 0.71, p from 1 to 1/16) came within 0.0034. Their own
+  skewness misses by up to 0.028. It fails for coarse laws (sd 0.56 or less), which read
+  above it.
+- **Tails at s = 0, p = 1.** Symmetric laws read r_N + 0.235 (F1 − F1_N), with F1 the
+  first-order score of section 2. This held for beta(2, 2) and exp(−|w|^4) weights to 0.001.
+  It failed for Student t(6), which reads 0.006 higher: power tails are undercounted. The term
+  does not vanish quickly for skewed laws (it is still 0.5 to 0.9 of itself at s = 0.22).
+- **Above s = 2.** One more term, e (2 − s)^3 v(p) with e = 0.0019 fitted once, carried four
+  new cases at p = 1/2 to 1/16. It failed at p = 1 for Weibull(0.75) and a hyperexponential,
+  which read 0.007 and 0.011 above it.
+
+What remains at p = 1 is a tail effect: at fixed skewness, heavier far tails give a larger r,
+at s = 0 and above s = 2 alike. I have no measure of the tail that captures it.
 
 **Method, briefly.** G(N, N) for N from 100 to 4,800, at least 100 independent grids at
 each N; the limit is the intercept of a weighted least-squares fit of the mean of G(N, N)/N

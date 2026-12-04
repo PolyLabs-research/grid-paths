@@ -79,12 +79,26 @@ kind it is an open problem, and has been for decades.
    curvature read off the bell curve in the same direction. With nothing fitted to them, six
    fresh worlds from the square to 1 by 22.6 landed within 0.004 of it. Close, not shown
    exact; above skewness 2 it runs low on the square (exploratory).
+9. **Whole-number kinds read as their jittered partners** (registered, 8 of 8; stage 12). Add an
+   independent uniform number between 0 and 1 to a whole-number kind and it rounds back down
+   to itself. The parabola at that partner's skewness placed six fresh Poisson and negative
+   binomial worlds within 0.0034, where the kind's own skewness misses by up to 0.028. This
+   is why whole-number kinds seemed to read low: their own skewness is the wrong ruler.
+10. **The edges, in part** (registered; stages 13 and 14). At skewness 0 on the square, the
+   first-order formula's excess over the bell curve's, times 0.235, places light-tailed kinds
+   within 0.001, but not Student's t with power tails (failed). The effect does not fade fast
+   as the skewness grows (failed). Above skewness 2 one cubic term carries the limit off the
+   square (four of four), but not on it, where kinds with heavier tails than gamma's read
+   higher (two failures). On the square, at a given skewness, heavier far tails read higher;
+   no measure tried captures it yet.
 
 **What failed**, among others (each is in its write-up and in the findings table):
 a law for the gamma family that was supposed to reach the bell curve (stage 1); "every kind
 of no skew reads as the bell curve does" (stage 2b); a single-power form for the thin end
 (stage 3b); the closed form at one of four values (stage 5b); "rounding raises kinds with a
-falling hazard" (stage 6, 0 of 2); one shared thin-grid constant at 1 by 128 (stage 7).
+falling hazard" (stage 6, 0 of 2); one shared thin-grid constant at 1 by 128 (stage 7);
+the tail rule for Student's t and a fast fade of the tail term (stage 13); the cubic on the
+square for kinds with heavier tails than gamma's (stage 14).
 
 **How sure.** A *registered* finding was predicted, with a pass mark, before the data that
 tests it existed, and the prediction and the data are in this repository with a chain of
@@ -140,6 +154,13 @@ lists every finding with its status.
 | The thin-grid rate as a function of skewness s: (2 − s)/12 + 0.01441 (2 − s)², one constant fitted on the gamma family with the first-order slope held; it predicted Weibull numbers at skewness 0.4, 1.25, 2.25 and 2.75 (1.7, 0.2, 1.2, 0.6 raw errors), where the first-order line alone misses | **registered, held** (5 of 5) | [docs/stage-10.md](docs/stage-10.md) | `studies/thin-rate` |
 | One parabola in the skewness for every direction: for continuous kinds of skewness s in 0 to 2, limit = 2 − v(p)[(2 − s)/12 + b(p)(2 − s)²], b(p) read off the bell curve at the same proportion, nothing fitted to the kind. Six fresh worlds (lognormal and bounded beta on the square, Weibull 1 by 8, lognormal 1 by 5.66, gamma 1 by 16, half-normal 1 by 22.6) within 0.4 to 2.0 widened errors; the line alone and the square's curvature at 1 by 16 miss | **registered, held** (8 of 8); raw scatter 2.3 per world, so close (about 0.003), not shown exact | [docs/stage-11.md](docs/stage-11.md) | `studies/parabola` |
 | Above skewness 2 the parabola runs low on the square (six continuous worlds 2.1 to 6.0 errors above it, by up to 0.013), less so on thin grids | **exploratory** (read after the verdict) | [docs/stage-11.md](docs/stage-11.md) | `studies/parabola/after.py` |
+| Whole-number kinds of spread at least 0.65 read as their jittered partners W + U: the parabola at k3 / (variance + 1/12)^(3/2), nothing fitted. Six fresh Poisson and negative binomial worlds, square to 1 by 16, within 0.0034 (0.3 to 2.6 widened errors); the kind's own skewness misses Poisson 0.7 and 0.5 by 17 and 21 errors | **registered, held** (8 of 8); raw scatter 3.4 per world, so close, not exact | [docs/stage-12.md](docs/stage-12.md) | `studies/whole` |
+| At skewness 0 on the square, limit = bell curve + 0.235 × (first-order score − the bell curve's): beta (2, 2) on it to 0.0000, generalized normal 4 within 0.0008 | **registered, held** (2 of 3, with the control) | [docs/stage-13.md](docs/stage-13.md) | `studies/tails` |
+| The same rule for Student's t (6), whose tails thin as a power (0.0062 above it); that the term fades to under half by skewness 0.22 (shares 0.87 and 0.51) | **registered, failed** (3 of 6 failed) | [docs/stage-13.md](docs/stage-13.md) | `studies/tails` |
+| The tail term fades gradually with skewness: about 0.8 of it near 0.1 to 0.2, 0.5 at 0.3, near 0 by 1 | **exploratory** (after the verdict) | [docs/stage-13.md](docs/stage-13.md) | `studies/tails/after.py` |
+| One cubic term above skewness 2, e = 0.00191 × (2 − s)³ times the direction factor, fitted once on 64 worlds: off the square, lognormal (1 by 2), Lomax (1 by 4), gamma (1 by 8), eased exponential (1 by 16) within 0.002 | **registered, held** (4 of 4 off the square, with the control) | [docs/stage-14.md](docs/stage-14.md) | `studies/above-two` |
+| The same cubic on the square for Weibull 0.75 (0.0073 above it) and the mixed exponential (0.2, 3) (0.0107 above) | **registered, failed** (2 of 2 on the square) | [docs/stage-14.md](docs/stage-14.md) | `studies/above-two` |
+| On the square, at a given skewness, kinds with heavier far tails than gamma's read higher, at skewness 0 and above 2 alike; neither the first-order score nor the kurtosis measures it | **exploratory** (after the verdicts) | [docs/stage-14.md](docs/stage-14.md) | `studies/above-two/after.py` |
 | Most of the sharper limit's gain is in weighting each grid size by its own error (0.007 to 0.0029), not in holding the power (to 0.0018) | **exploratory** (twelve solved worlds on record) | [docs/errors.md](docs/errors.md) | |
 | Nothing in the literature states, proves or refutes the hazard rule; no sweep across kinds has been published for this world | **a reading** (a search by an agent; papers not read by me) | [docs/literature.md](docs/literature.md) | |
 | The best path's numbers are a 2021 theorem (Martin, Sly and Zhang); the first-order argument is proved for the sister problem (Bates); nothing found states the formula, the direction factor or the bound for this world | **a reading** (a second search by an agent; the two statements then fetched and checked, the proofs not read) | [docs/literature.md](docs/literature.md) | |
@@ -155,7 +176,7 @@ Status is one of: **registered, held** (n of m predictions) · **registered, fai
   and against what is known of the solved kinds
 - `docs/plan.md`: the plan and its stages
 - `docs/decisions.md`: the decisions log (D1, D2, ...)
-- `docs/stage-0.md` to `docs/stage-11.md`, `docs/errors.md`, `docs/literature.md`: the write-ups
+- `docs/stage-0.md` to `docs/stage-14.md`, `docs/errors.md`, `docs/literature.md`: the write-ups
 - `docs/report.md`: the whole project in one account
 - `docs/note-draft.md`: a note to a specialist, kept up to date and not sent (on hold, D5)
 - `docs/next-projects.md`: other open worlds, logged as projects that could follow this one

@@ -5,7 +5,7 @@ established, what is open, and how to carry on. Brought up to date at the end of
 
 ## In one paragraph
 
-Stages 0 to 11 are done (2026-11-29 to 12-04). The instrument reads solved worlds right, and a
+Stages 0 to 14 are done (2026-11-29 to 12-04). The instrument reads solved worlds right, and a
 limit four times sharper than the loop's has been checked and is now the one quoted. Across
 56 unsolved kinds on the square (some in up to fifteen further directions) and the solved
 worlds: the direction of a kind's hazard says which side of 2 its world reads (53 kinds,
@@ -30,7 +30,11 @@ tails (stages 7 and 8), and kinds of one skewness meet there (stage 9) at a rate
 5). Put as a hypothesis (D12), one parabola in the skewness covers every direction: the
 first-order line plus a curvature read off the bell curve in the same direction predicted six
 fresh worlds, square to 1 by 22.6, within about 0.003 (stage 11, 8 of 8), close but not shown
-exact. The set of all best paths in the geometric world has a form
+exact. Whole-number kinds follow it through their jittered partners (stage 12, 8 of 8).
+At skewness 0 on the square the first-order score carries light tails (stage 13, but not
+power tails, and the effect does not fade fast); above skewness 2 one cubic term carries
+the limit off the square but not on it (stage 14). On the square, heavier far tails read
+higher at a given skewness, and no measure tried captures that yet. The set of all best paths in the geometric world has a form
 with nothing fitted that held at every fresh value tried (stage 5c, 14 of 14), down to about
 q = 0.18 (stage 5d). Nothing
 found in the literature
@@ -39,13 +43,13 @@ the owner's word (D5, D7). The repository is public since 2026-11-30 (D7). D6's 
 are done (stages 4b and 5); D7's (a) and (b) are done (stages 5b and 6); D8's thin-end test
 is done (stage 7), the licence is in, and the repository installs for anyone (research-loop
 was made public 2026-12-01). D9: a report of the whole project, docs/report.md. D12: the
-hypothesis of stage 11.
+hypothesis of stage 11. D13: stages 12 to 14.
 
 ## How to resume
 
 1. `uv sync`, then `uv run pytest -q`, `uv run lab status` and `uv run lab verify`.
 2. Read `docs/plan.md` and the last entries of `docs/decisions.md`.
-3. The next step waits on D13. A new world's limit is two calls:
+3. The next step waits on D14. A new world's limit is two calls:
    `gridpaths.asking.world_limit(questions, lab, id, kind, stream, **settings)` asks the loop
    (and takes `proportion=` for a grid that is not square), and
    `gridpaths.limits.fixed_power_limit(by_side(records_of(lab, id)))` reads the sharper limit
@@ -125,6 +129,17 @@ hypothesis of stage 11.
 - **What the geometric world's set of best paths collects** (registered, 14 of 14;
   `studies/union-form`, docs/stage-5c.md): P(j)(A + B j + C j²), B = θ/2 + θ²/4, C = θ²/8,
   θ = ln(1/q), A from stage 5's exact constraint; held at q = 0.27, 0.45, 0.62, 0.86.
+- **Whole-number kinds read as their jittered partners** (registered, 8 of 8;
+  `studies/whole`, docs/stage-12.md): W + U, U uniform on (0, 1); the parabola at
+  k3 / (variance + 1/12)^(3/2), for spreads of at least 0.65 of a step. Six fresh worlds within
+  0.0034; raw scatter 3.4 per world (close, not exact).
+- **The tails at skewness 0 on the square** (registered, 3 of 6; `studies/tails`,
+  docs/stage-13.md): bell curve + 0.235 × the first-order score's excess holds for light
+  tails (beta (2, 2), generalized normal 4), fails for Student's t (6) (power tails, 0.006
+  high); the fast fade failed (shares 0.87, 0.51 at skewness 0.22).
+- **One cubic term above skewness 2** (registered, 5 of 7; `studies/above-two`,
+  docs/stage-14.md): e = 0.00191; holds off the square (4 of 4), fails on it for kinds with
+  heavier tails than gamma's (Weibull 0.75, mixed exponential (0.2, 3)).
 - **One parabola in the skewness, in every direction** (registered, 8 of 8;
   `studies/parabola`, docs/stage-11.md): for continuous kinds of skewness s in 0 to 2,
   limit = 2 − v(p)[(2 − s)/12 + b(p)(2 − s)²], b(p) read off the bell curve at the same
@@ -176,6 +191,14 @@ hypothesis of stage 11.
 - **That the best path's numbers match the published form at every level at 1 by 16**
   (registered, failed at the highest level, 3.8 errors against 3.5; `studies/collected`). I
   read it as the largest numbers arriving slowly on finite grids; that is not shown.
+- **That the first-order score's excess places Student's t (6) at skewness 0** (registered,
+  failed by 3.6 errors; `studies/tails`): it reads 0.006 above the rule. Power tails are
+  undercounted by the score.
+- **That the tail term fades to under half by skewness 0.22** (registered, failed for both
+  kinds, shares 0.87 and 0.51; `studies/tails`). It fades gradually.
+- **That one cubic term carries the limit above skewness 2 on the square for every kind**
+  (registered, failed for Weibull 0.75 and the mixed exponential (0.2, 3), 3.9 and 4.7 errors;
+  `studies/above-two`). It holds for gamma kinds and off the square; heavier tails read high.
 
 ## Seen but not on the record
 
@@ -208,7 +231,7 @@ hypothesis of stage 11.
 
 ## Open
 
-- D13 in docs/decisions.md: what follows stage 11. Not yet answered.
+- D14 in docs/decisions.md: what follows stage 14. Not yet answered.
 - **The note is on hold**, by the owner's word (D5, D7). `docs/note-draft.md` is kept up to
   date and has not been sent to anyone. Do not send it until he says so.
 - **The repository is public** (D7, 2026-11-30), under the Apache License 2.0 (D8), and

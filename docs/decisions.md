@@ -570,3 +570,47 @@ be done alongside, since it needs only the record. The note is still his, and st
 *How I read it.* Three hypotheses, each proposed from a look at the record and tested on fresh
 worlds: the tails near skewness 0 on the square, the curve above skewness 2, and whole-number
 kinds. Each its own study, run one after another as a single throttled process.
+
+*What came of it* (2026-12-04). Three registered studies, 21 predictions, 16 held and 5 failed.
+
+- (d) is [stage-12.md](stage-12.md), `studies/whole`, **8 of 8 held**: a whole-number kind of
+  spread at least 0.65 reads as its jittered partner W + U, the parabola taken at
+  k3 / (variance + 1/12)^(3/2). Six fresh Poisson and negative binomial worlds landed within
+  0.0034, where the kind's own skewness misses by up to 0.028. Close, not exact (raw
+  chi-square 3.4 per world).
+- (b) is [stage-13.md](stage-13.md), `studies/tails`, **3 of 6 held**: at skewness 0 the
+  first-order score's excess, times 0.235, places beta (2, 2) and the generalized normal of
+  shape 4 within 0.001, but Student's t (6), with power tails, reads 0.006 higher (failed).
+  The fast fade I proposed failed: at skewness 0.22 two kinds kept 0.87 and 0.51 of the term,
+  against a bound of 0.5.
+- (c) is [stage-14.md](stage-14.md), `studies/above-two`, **5 of 7 held**: one cubic term
+  carries the limit above skewness 2 off the square (four of four), and fails on the square for
+  Weibull 0.75 and the mixed exponential (0.2, 3), which read 0.007 and 0.011 high.
+
+After the verdicts (not registered) the failures share one thing. On the square, at a given
+skewness, kinds whose far tail is heavier than the gamma kind's read higher, at skewness 0
+(Student's t) and above 2 (Weibull, Lomax, the mixed exponential) alike. Neither the
+first-order score nor the kurtosis measures it well.
+
+**D14. After stages 12 to 14** (2026-12-04). One formula now carries continuous kinds of any
+skewness off the square, and whole-number kinds through their partners. On the square, what
+is left is the tails: at a given skewness, heavier far tails read higher, and no measure
+tried captures that. None of the ways on costs money.
+
+(a) *The note*, which would now carry four hypotheses with registered tests. His to send.
+(b) *A tail measure for the square.* The record holds about fifteen square worlds whose tails
+differ from the gamma kind's at their skewness, at skewness 0 and above 2, five of them new
+today. A look for one quantity of the far tail that orders them all (Student's t above
+Laplace, Weibull and Lomax above gamma), then a registered test on fresh kinds. About an hour
+of looking and an hour of runs. It settles whether the square's last edge has a measure.
+(c) *Where the tail effect changes sign*, between the square (heavy tails read higher) and thin
+grids (stage 8: they read lower). The record has Laplace and uniform in several directions; a
+look first, then perhaps a few runs at 1 by 2 to 1 by 8.
+(d) *Consolidate*: one statement of the law as it stands, with its scope and its known misses.
+An independent reviewer would check stages 11 to 14 and the report against the record, given
+the materials and not my conclusions. Half an hour of writing, plus the review.
+(e) *Stop here.*
+
+I recommend (d), then (b). Four hypotheses went on record today, and two of the three tested
+this afternoon failed in part. Before building on them, an independent check of what is
+claimed is worth more than one more fit. (b) is the research step with the most to settle.

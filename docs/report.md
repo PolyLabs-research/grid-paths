@@ -1,7 +1,7 @@
 # What decides the limit of a best-path world? A report on the grid-paths project
 
 Written 2026-12-01, at the end of stage 7, and brought up to date after each stage since
-(last on 2026-12-04, after stage 11). This is one account of the whole project for a
+(last on 2026-12-04, after stage 14). This is one account of the whole project for a
 reader who was not there. The stage write-ups in `docs/` hold the detail, and every number
 here is in one of them, in a ledger or in a record. Where a statement is a registered result,
 an exploratory reading, a proof or a guess, it says so.
@@ -17,9 +17,9 @@ exponential and geometric, where it is 2, and for coins so weighted toward 1 tha
 can avoid every 0; for every other kind it is unknown.
 
 Over six days this project measured the limit in more than 130 worlds by simulation,
-read with an instrument checked on the solved worlds, and tested its readings with 216
+read with an instrument checked on the solved worlds, and tested its readings with 237
 predictions written down before the data that tested them (one amendment of 12, below, was
-registered part way through its run); 187 held, 18 failed and 11 could not be tested. What
+registered part way through its run); 203 held, 23 failed and 11 could not be tested. What
 it found:
 
 1. **A rule for which side of 2 a world reads.** A kind of number whose hazard falls reads
@@ -49,6 +49,13 @@ it found:
    a curvature read off the bell curve in the same direction. Nothing is fitted to the kind.
    It predicted six fresh worlds, from the square to 1 by 22.6, within 0.004. It is close
    (to about 0.003), not shown exact, and above skewness 2 it runs low on the square.
+7. **Whole-number kinds through their jittered partners.** A whole-number kind plus an
+   independent uniform number rounds back down to itself; the formula at that partner's
+   skewness predicted six fresh whole-number worlds within 0.0034.
+8. **The edges.** Above skewness 2 one cubic term carries the limit off the square. On the
+   square the tails still matter: at a given skewness, heavier far tails read higher. At
+   skewness 0 the first-order formula measures this for light tails, not for power tails, and
+   above 2 no measure tried does. Three of the predictions made about these edges failed.
 
 None of the formulas is proved; each rests on a step that is named below. No specialist has
 reviewed the work.
@@ -398,9 +405,46 @@ the verdict (**exploratory**), every continuous world on record above skewness 2
 the formula, by up to 0.013 on the square and less on thin grids. So the stated scope is a
 real edge.
 
+### 3.11 Whole-number kinds through their jittered partners (stage 12)
+
+Every whole-number kind W is the rounding down of W + U, U uniform on (0, 1) and independent
+of W. Stage 6 found rounding hardly moves the limit, so W should read as W + U. Its skewness is
+k3 / (variance + 1/12)^(3/2), since U adds 1/12 to the variance and nothing to the third
+cumulant. On the record (exploratory), the partner placed the twelve whole-number worlds of
+spread 0.78 or more within 2.5 errors, and stage 6's rounded Weibull worlds within 1.5. It
+failed for coarser kinds (spread 0.56 or less), which read above it. Registered for spreads of
+at least 0.65 (a scope set after looking), it held 8 of 8. Six fresh Poisson and negative
+binomial worlds, from the square to 1 by 16, landed within 0.0034 of their partners. Their own
+skewness missed Poisson 0.7 and 0.5 by 0.021 and 0.028 (the controls, **held**). On raw errors
+the six scatter 3.4 per world, so it is close, not exact. This is the account of stage 2b's
+"whole-number kinds read low": their own skewness is the wrong ruler.
+
+### 3.12 The tails at skewness 0, and above skewness 2 (stages 13 and 14)
+
+**At skewness 0 on the square** the four kinds on record sat off the bell curve by 0.235 ±
+0.015 times their first-order score's excess over the bell curve's (exploratory; kurtosis in
+its place failed). Registered on fresh kinds, the rule placed beta (2, 2) on it to four
+decimals and the generalized normal of shape 4 within 0.0008 (**held**). Student's t (6),
+whose tails thin as a power, read 0.0062 above it (**failed**, 3.6 errors). I had also proposed
+that the term fades fast as the skewness grows. That **failed**: at skewness 0.22 the
+asymmetric Laplace kept 0.87 of the term and beta (1, 1.3) 0.51, against a bound of 0.5. Read
+after the verdict, the term fades gradually, being near 0 by skewness 1.
+
+**Above skewness 2** one cubic term, e (2 − s)³ times the direction factor with
+e = 0.00191 fitted once on 64 worlds, took the record's chi-square from 383 to 84
+(exploratory). Registered on six fresh worlds, it held for all four off the square (1 by 2 to
+1 by 16) and failed for both on the square. There Weibull 0.75 read 0.0073 above it and the
+mixed exponential (0.2, 3) 0.0107 above (**failed**, 3.9 and 4.7 errors). The parabola misses the
+latter by far more (the control, **held**).
+
+Read after the verdicts, the failures on the square share one thing. At a given skewness,
+kinds whose far tail is heavier than the gamma kind's read higher, at skewness 0 and above 2
+alike. The first-order score measures that at skewness 0 for light tails and goes the wrong way
+above 2. On thin grids heavy tails go the other way (stage 8).
+
 ## 4. What failed, and what was learned from it
 
-The eighteen registered failures, by study:
+The twenty-three registered failures, by study:
 
 | Study | Failed | What it taught |
 | --- | --- | --- |
@@ -413,6 +457,8 @@ The eighteen registered failures, by study:
 | `rounding` (2) | Rounding raises two falling-hazard kinds | Only the rising side moves measurably |
 | `thin` (2) | Laplace at 1 by 128 shares the constant; the three kinds read the same there | A small real excess for heavy tails, plus chance (stage 8) |
 | `geometric-small` (2) | At q = 0.18 the union form fails, and the leftmost path's zeros lean above its form | The forms hold lower than the look suggested; the breakdown is between 0.18 and 0.12 |
+| `tails` (3) | Student's t (6) on the tail rule; the tail term fades to under half by skewness 0.22, for two kinds | The first-order score undercounts power tails; the term fades gradually, and the look's fast fade came from kinds with small excesses |
+| `above-two` (2) | The cubic on the square for Weibull 0.75 and the mixed exponential (0.2, 3) | On the square heavier far tails read higher, above skewness 2 too; skewness alone does not settle it there |
 
 Not a failure in the count, but my mistake: `studies/shape` registered a fit of the thin-strip
 level that ignored that a grid on its side is the same world. Its six claims about the level
@@ -425,8 +471,10 @@ loop's errors were half again too wide (a fifth); a first guess at the best path
 on oblong grids (the published one is right); running a test I had listed as the owner's to
 decide (D2); that the second property would be another statistic rather than an argument
 (D5); that (b) of D6 would need a form for the geometric world before anything else (it
-needed the ties); the hope that the geometric form would be exact (D7); and which stage 5b
-claim was most likely to fail.
+needed the ties); the hope that the geometric form would be exact (D7); which stage 5b
+claim was most likely to fail; and, in stage 13, my reading that the tail term fades fast
+(the look had nothing between skewness 0 and 0.17, and I read too much into kinds whose term
+was small).
 
 ## 5. What is new, what is known, what is proved
 
@@ -452,7 +500,9 @@ approximation from below), and so the falling side of the hazard rule for the fa
 named; the identity (elementary, one paragraph). **Conjectured, with registered support**:
 the hazard rule in general, the first-order formula, the tie-aware slope, the geometric
 near-forms (the leftmost path's close, the union's held at every fresh value), the thin-grid
-rate and its small dependence on the tails, and stage 11's parabola for every direction.
+rate and its small dependence on the tails, stage 11's parabola for every direction, the
+jittered partner for whole-number kinds, the tail rule at skewness 0 for light tails, and the
+cubic above skewness 2 off the square.
 
 ## 6. Limitations
 
@@ -483,8 +533,10 @@ rate and its small dependence on the tails, and stage 11's parabola for every di
   theorem read at the top of each class (stage 5c; a reading in stage 5d), and what replaces
   it below q = 0.18?
 - Why does the curvature of stage 11's parabola depend on the direction as the bell curve's
-  limit does, and what replaces the parabola above skewness 2 and, on the square, at
-  skewness 0, where the tails move the limit?
+  limit does?
+- What measure of the far tail sets how much the tails move the limit on the square at a
+  given skewness (stages 13 and 14), and where between the square and thin grids does the
+  effect change sign?
 - Why is the thin-grid rate's curvature 0.0144 (stage 10), and why does it depend a little
   on the tails?
 - What is the natural continuous partner of a whole-number kind such as the Poisson, so that
@@ -528,7 +580,10 @@ single process.
 | `geometric-small` | 5d | Which way the geometric forms miss below q = 0.27 | 8 | 6 | 2 | 0 | 202e44b |
 | `thin-rate` | 10 | The thin-grid rate as a function of skewness | 5 | 5 | 0 | 0 | 1ff58e8 |
 | `parabola` | 11 | A hypothesis: one parabola in the skewness, in every direction | 8 | 8 | 0 | 0 | a11dfbe |
-| **All** | | | **216** | **187** | **18** | **11** | |
+| `whole` | 12 | Whole-number kinds read as their jittered partners | 8 | 8 | 0 | 0 | eb22702 |
+| `tails` | 13 | The tails at skewness 0 on the square, and their fade | 6 | 3 | 3 | 0 | 7afb3df |
+| `above-two` | 14 | One cubic term above skewness 2 | 7 | 5 | 2 | 0 | 7afb3df |
+| **All** | | | **237** | **203** | **23** | **11** | |
 
 Besides these, the research loop's own questions (`lab/`): the fifteen gamma worlds and the
 family's law (stage 1), and two questions against skewness (inconclusive).
