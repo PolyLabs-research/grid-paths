@@ -127,6 +127,19 @@ def _student_t(rng, size, df):
     return rng.standard_t(df, size)
 
 
+def _generalized_normal(rng, size, shape):
+    _need(shape > 0, "generalized_normal: shape must be positive")
+    # |X|**shape is a gamma number of shape 1/shape, and the sign is a fair coin
+    magnitude = rng.gamma(1.0 / shape, 1.0, size) ** (1.0 / shape)
+    return np.where(rng.random(size) < 0.5, -magnitude, magnitude)
+
+
+def _asymmetric_laplace(rng, size, kappa):
+    _need(kappa > 0, "asymmetric_laplace: kappa must be positive")
+    # the difference of two exponential numbers, of averages 1/kappa and kappa
+    return rng.exponential(1.0 / kappa, size) - rng.exponential(kappa, size)
+
+
 def _poisson(rng, size, mean):
     _need(mean > 0, "poisson: mean must be positive")
     return rng.poisson(mean, size).astype(float)
@@ -294,6 +307,24 @@ KINDS: dict[str, Kind] = {
             mean=lambda df: 0.0,
             spread=lambda df: math.sqrt(df / (df - 2.0)),
             settings=("df",),
+        ),
+        Kind(
+            "generalized_normal",
+            "symmetric, density exp(-|w|**shape): shape 1 is the laplace kind, 2 the bell "
+            "curve, and as the shape grows it tends to the uniform kind",
+            draw=_generalized_normal,
+            mean=lambda shape: 0.0,
+            spread=lambda shape: math.sqrt(math.gamma(3.0 / shape) / math.gamma(1.0 / shape)),
+            settings=("shape",),
+        ),
+        Kind(
+            "asymmetric_laplace",
+            "two exponential tails back to back, the right one of average 1/kappa and the "
+            "left of average kappa: kappa 1 is the laplace kind, and below 1 it leans right",
+            draw=_asymmetric_laplace,
+            mean=lambda kappa: 1.0 / kappa - kappa,
+            spread=lambda kappa: math.sqrt(kappa**-2 + kappa**2),
+            settings=("kappa",),
         ),
         Kind(
             "poisson",

@@ -99,6 +99,13 @@ def kurtosis(name: str, **settings) -> float:
         return 8.0 * (math.pi - 3.0) / (math.pi - 2.0) ** 2
     if name == "student_t":
         return 6.0 / (settings["df"] - 4.0)
+    if name == "generalized_normal":
+        b = settings["shape"]
+        g = math.gamma
+        return g(5.0 / b) * g(1.0 / b) / g(3.0 / b) ** 2 - 3.0
+    if name == "asymmetric_laplace":
+        k = settings["kappa"]
+        return 6.0 * (k**-4 + k**4) / (k**-2 + k**2) ** 2
     if name == "bernoulli":
         p = settings["p"]
         return (1.0 - 6.0 * p * (1.0 - p)) / (p * (1.0 - p))
@@ -139,8 +146,11 @@ def skewness(name: str, **settings) -> float:
         return _bent_moment(name, settings, 3)
     if name in ("exponential", "geometric", "gamma", "normal", "uniform"):
         return properties(name, **settings)["skewness"]
-    if name in ("triangular", "logistic", "laplace", "student_t"):
+    if name in ("triangular", "logistic", "laplace", "student_t", "generalized_normal"):
         return 0.0
+    if name == "asymmetric_laplace":
+        k = settings["kappa"]
+        return 2.0 * (k**-3 - k**3) / (k**-2 + k**2) ** 1.5
     if name == "gumbel":
         return 12.0 * math.sqrt(6.0) * 1.2020569031595942 / math.pi**3  # with zeta(3)
     if name == "half_normal":
@@ -183,8 +193,12 @@ def hazard(name: str, **settings) -> str:
     if name in ("normal", "uniform", "poisson", "bernoulli", "triangular", "logistic", "gumbel",
                 "half_normal"):  # fmt: skip
         return "rising"
-    if name == "laplace":
+    if name in ("laplace", "asymmetric_laplace"):
         return "rising"  # it rises up to 0 and is level from there on: it never falls
+    if name == "generalized_normal":
+        # a density whose logarithm is concave (shape 1 or more) has a rising hazard; below
+        # 1 the hazard falls far out
+        return "rising" if settings["shape"] >= 1 else "mixed"
     if name == "lognormal":
         return "mixed"  # it rises and then falls
     if name == "student_t":

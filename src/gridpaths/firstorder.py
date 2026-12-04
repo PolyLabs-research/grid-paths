@@ -130,6 +130,10 @@ def _frozen(name: str, **settings):
         "negative_binomial": lambda r, q: stats.nbinom(r, 1.0 - q),
         "poisson": lambda mean: stats.poisson(mean),
         "bernoulli": lambda p: stats.bernoulli(p),
+        "student_t": lambda df: stats.t(df),
+        "generalized_normal": lambda shape: stats.gennorm(shape),
+        # scipy's kappa: the right tail has rate kappa and the left rate 1/kappa, as here
+        "asymmetric_laplace": lambda kappa: stats.laplace_asymmetric(kappa),
     }
     if name not in table:
         raise ValueError(f"no quantile function is written down for the kind {name!r}")

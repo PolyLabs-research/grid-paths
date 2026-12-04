@@ -141,6 +141,10 @@ NEWER = [
     ("eased_exponential", {"bend": -0.4}),
     ("wavy_exponential", {"wave": 0.25}),
     ("student_t", {"df": 10.0}),  # df above 8, so that the sample kurtosis settles
+    ("generalized_normal", {"shape": 1.5}),
+    ("generalized_normal", {"shape": 4.0}),
+    ("asymmetric_laplace", {"kappa": 0.95}),
+    ("asymmetric_laplace", {"kappa": 0.8}),
 ]
 
 
@@ -163,6 +167,27 @@ def test_hazard_directions_of_the_newer_kinds():
     assert hazard("beta", a=2, b=5) == "rising" and hazard("beta", a=0.5, b=0.5) == "mixed"
     assert hazard("lognormal", sigma=0.5) == "mixed"
     assert hazard("student_t", df=5) == "mixed"
+    assert hazard("generalized_normal", shape=4) == "rising"
+    assert hazard("generalized_normal", shape=0.5) == "mixed"
+    assert hazard("asymmetric_laplace", kappa=0.9) == "rising"
+
+
+def test_the_two_laplace_families_meet_their_known_members():
+    """The generalized normal of shape 1 is the laplace kind and of shape 2 the bell curve; the
+    asymmetric laplace of kappa 1 is the laplace kind. Levelled, each has the same share above
+    a level as the kind it meets."""
+    rng = np.random.default_rng(47)
+    shares = {}
+    for name, settings in (("generalized_normal", {"shape": 1.0}), ("laplace", {}),
+                           ("asymmetric_laplace", {"kappa": 1.0}),
+                           ("generalized_normal", {"shape": 2.0}), ("normal", {})):  # fmt: skip
+        numbers = kind(name).levelled(rng, 1_000_000, **settings)
+        shares[name, tuple(settings.items())] = np.mean(numbers > 1.0)
+    laplace = shares["laplace", ()]
+    assert shares["generalized_normal", (("shape", 1.0),)] == pytest.approx(laplace, abs=0.002)
+    assert shares["asymmetric_laplace", (("kappa", 1.0),)] == pytest.approx(laplace, abs=0.002)
+    bell = shares["normal", ()]
+    assert shares["generalized_normal", (("shape", 2.0),)] == pytest.approx(bell, abs=0.002)
 
 
 def test_the_bent_exponential_kinds():
