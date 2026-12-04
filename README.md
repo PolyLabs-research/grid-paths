@@ -73,6 +73,12 @@ kind it is an open problem, and has been for decades.
    (registered, 5 of 5, stage 8). Kinds of one skewness meet there too, whole-number ones
    included, at a rate that falls with the skewness s as (2 − s)/12 + 0.0144 (2 − s)²
    (registered, stages 9 and 10: fitted on the gamma family, it predicted Weibull numbers).
+8. **One hypothesis for every direction** (registered, 8 of 8; stage 11). For a continuous
+   kind of skewness s from 0 to 2, on a grid of rows over columns p, the limit is
+   2 − v(p)[(2 − s)/12 + b(p)(2 − s)²]. Here v(p) is the direction factor and b(p) a
+   curvature read off the bell curve in the same direction. With nothing fitted to them, six
+   fresh worlds from the square to 1 by 22.6 landed within 0.004 of it. Close, not shown
+   exact; above skewness 2 it runs low on the square (exploratory).
 
 **What failed**, among others (each is in its write-up and in the findings table):
 a law for the gamma family that was supposed to reach the bell curve (stage 1); "every kind
@@ -132,6 +138,8 @@ lists every finding with its status.
 | On thin grids kinds of one skewness meet: gamma, Weibull and lognormal at skewness 0.5 (0.166, 0.166, 0.168 at 1 by 64), with Poisson of that skewness joining them; the thin value sits below the square's (0.164 against 0.1765) | **registered, held** (4 of 4) | [docs/stage-9.md](docs/stage-9.md) | `studies/thin-skew` |
 | The geometric forms break between q = 0.18 and 0.12: at 0.12 the union form fails and the union holds fewer zeros than it says (held); that it fails at 0.18, and the leftmost path's lean there | **registered: 6 of 8 held, 2 failed** | [docs/stage-5d.md](docs/stage-5d.md) | `studies/geometric-small` |
 | The thin-grid rate as a function of skewness s: (2 − s)/12 + 0.01441 (2 − s)², one constant fitted on the gamma family with the first-order slope held; it predicted Weibull numbers at skewness 0.4, 1.25, 2.25 and 2.75 (1.7, 0.2, 1.2, 0.6 raw errors), where the first-order line alone misses | **registered, held** (5 of 5) | [docs/stage-10.md](docs/stage-10.md) | `studies/thin-rate` |
+| One parabola in the skewness for every direction: for continuous kinds of skewness s in 0 to 2, limit = 2 − v(p)[(2 − s)/12 + b(p)(2 − s)²], b(p) read off the bell curve at the same proportion, nothing fitted to the kind. Six fresh worlds (lognormal and bounded beta on the square, Weibull 1 by 8, lognormal 1 by 5.66, gamma 1 by 16, half-normal 1 by 22.6) within 0.4 to 2.0 widened errors; the line alone and the square's curvature at 1 by 16 miss | **registered, held** (8 of 8); raw scatter 2.3 per world, so close (about 0.003), not shown exact | [docs/stage-11.md](docs/stage-11.md) | `studies/parabola` |
+| Above skewness 2 the parabola runs low on the square (six continuous worlds 2.1 to 6.0 errors above it, by up to 0.013), less so on thin grids | **exploratory** (read after the verdict) | [docs/stage-11.md](docs/stage-11.md) | `studies/parabola/after.py` |
 | Most of the sharper limit's gain is in weighting each grid size by its own error (0.007 to 0.0029), not in holding the power (to 0.0018) | **exploratory** (twelve solved worlds on record) | [docs/errors.md](docs/errors.md) | |
 | Nothing in the literature states, proves or refutes the hazard rule; no sweep across kinds has been published for this world | **a reading** (a search by an agent; papers not read by me) | [docs/literature.md](docs/literature.md) | |
 | The best path's numbers are a 2021 theorem (Martin, Sly and Zhang); the first-order argument is proved for the sister problem (Bates); nothing found states the formula, the direction factor or the bound for this world | **a reading** (a second search by an agent; the two statements then fetched and checked, the proofs not read) | [docs/literature.md](docs/literature.md) | |
@@ -147,7 +155,7 @@ Status is one of: **registered, held** (n of m predictions) · **registered, fai
   and against what is known of the solved kinds
 - `docs/plan.md`: the plan and its stages
 - `docs/decisions.md`: the decisions log (D1, D2, ...)
-- `docs/stage-0.md` to `docs/stage-10.md`, `docs/errors.md`, `docs/literature.md`: the write-ups
+- `docs/stage-0.md` to `docs/stage-11.md`, `docs/errors.md`, `docs/literature.md`: the write-ups
 - `docs/report.md`: the whole project in one account
 - `docs/note-draft.md`: a note to a specialist, kept up to date and not sent (on hold, D5)
 - `docs/next-projects.md`: other open worlds, logged as projects that could follow this one

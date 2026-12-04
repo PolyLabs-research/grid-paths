@@ -5,7 +5,7 @@ established, what is open, and how to carry on. Brought up to date at the end of
 
 ## In one paragraph
 
-Stages 0 to 10 are done (2026-11-29 to 12-03). The instrument reads solved worlds right, and a
+Stages 0 to 11 are done (2026-11-29 to 12-04). The instrument reads solved worlds right, and a
 limit four times sharper than the loop's has been checked and is now the one quoted. Across
 56 unsolved kinds on the square (some in up to fifteen further directions) and the solved
 worlds: the direction of a kind's hazard says which side of 2 its world reads (53 kinds,
@@ -26,7 +26,11 @@ whole-number kinds read below the skewness curve is mostly the ruler: rounding a
 whole numbers hardly moves its limit but moves its skewness (stage 6, 11 of 13). On thin
 grids continuous kinds of no skew leave 2 at nearly one rate, a little higher for heavy
 tails (stages 7 and 8), and kinds of one skewness meet there (stage 9) at a rate
-(2 − s)/12 + 0.0144 (2 − s)² that predicted a family it was not fitted to (stage 10, 5 of 5). The set of all best paths in the geometric world has a form
+(2 − s)/12 + 0.0144 (2 − s)² that predicted a family it was not fitted to (stage 10, 5 of
+5). Put as a hypothesis (D12), one parabola in the skewness covers every direction: the
+first-order line plus a curvature read off the bell curve in the same direction predicted six
+fresh worlds, square to 1 by 22.6, within about 0.003 (stage 11, 8 of 8), close but not shown
+exact. The set of all best paths in the geometric world has a form
 with nothing fitted that held at every fresh value tried (stage 5c, 14 of 14), down to about
 q = 0.18 (stage 5d). Nothing
 found in the literature
@@ -34,13 +38,14 @@ states the hazard rule or the formula. A note to a specialist is drafted and on 
 the owner's word (D5, D7). The repository is public since 2026-11-30 (D7). D6's (a) and (b)
 are done (stages 4b and 5); D7's (a) and (b) are done (stages 5b and 6); D8's thin-end test
 is done (stage 7), the licence is in, and the repository installs for anyone (research-loop
-was made public 2026-12-01). D9: a report of the whole project, docs/report.md.
+was made public 2026-12-01). D9: a report of the whole project, docs/report.md. D12: the
+hypothesis of stage 11.
 
 ## How to resume
 
 1. `uv sync`, then `uv run pytest -q`, `uv run lab status` and `uv run lab verify`.
 2. Read `docs/plan.md` and the last entries of `docs/decisions.md`.
-3. The next step waits on D6. A new world's limit is two calls:
+3. The next step waits on D13. A new world's limit is two calls:
    `gridpaths.asking.world_limit(questions, lab, id, kind, stream, **settings)` asks the loop
    (and takes `proportion=` for a grid that is not square), and
    `gridpaths.limits.fixed_power_limit(by_side(records_of(lab, id)))` reads the sharper limit
@@ -120,6 +125,12 @@ was made public 2026-12-01). D9: a report of the whole project, docs/report.md.
 - **What the geometric world's set of best paths collects** (registered, 14 of 14;
   `studies/union-form`, docs/stage-5c.md): P(j)(A + B j + C j²), B = θ/2 + θ²/4, C = θ²/8,
   θ = ln(1/q), A from stage 5's exact constraint; held at q = 0.27, 0.45, 0.62, 0.86.
+- **One parabola in the skewness, in every direction** (registered, 8 of 8;
+  `studies/parabola`, docs/stage-11.md): for continuous kinds of skewness s in 0 to 2,
+  limit = 2 − v(p)[(2 − s)/12 + b(p)(2 − s)²], b(p) read off the bell curve at the same
+  proportion (0.0233 square, 0.0173 at 1 by 16). Six fresh worlds within 0.4 to 2.0 widened
+  errors (raw scatter 2.3 per world: close, to about 0.003, not shown exact); both controls
+  missed as required. Outside it: skewness 0 on the square (tails), above 2, whole numbers.
 - **The thin-grid rate's shape** (registered, 5 of 5; `studies/thin-rate`,
   docs/stage-10.md): (2 − s)/12 + 0.01441 (2 − s)², fitted on gamma, predicting Weibull.
 - **Kinds of one skewness meet on thin grids** (registered, 4 of 4; `studies/thin-skew`,
@@ -197,18 +208,15 @@ was made public 2026-12-01). D9: a report of the whole project, docs/report.md.
 
 ## Open
 
-- D12 in docs/decisions.md: what follows stage 10. Not yet answered.
+- D13 in docs/decisions.md: what follows stage 11. Not yet answered.
 - **The note is on hold**, by the owner's word (D5, D7). `docs/note-draft.md` is kept up to
   date and has not been sent to anyone. Do not send it until he says so.
 - **The repository is public** (D7, 2026-11-30), under the Apache License 2.0 (D8), and
   installs from GitHub alone: checked on 2026-12-01 from an anonymous clone, where all 127
   tests passed and `lab verify` made 45 records again, all identical.
-- **research-loop has a branch waiting**: `own-laws`, in the worktree
-  `~/Documents/dev/research-loop-own-laws` (two commits on research-loop's main at 09c7969,
-  69 tests pass, not merged). It lets a question carry a law of its own: a formula and
-  starting values. Merging it is the owner's call, or that of the session working on
-  research-loop's main. This project does not use it: it is held at research-loop 79aea86.
-- research-loop has no GitHub repository, so this one cannot be installed from GitHub alone.
+- **research-loop's `own-laws`** (a question may carry a law of its own) is merged on
+  research-loop's main (D6). This project does not use it: it is held at research-loop
+  79aea86, read from GitHub (research-loop is public).
 - Kepler's fix (PolyLabs-research/kepler#11) is merged. pyproject.toml reads Kepler from
   GitHub at the fix's commit, 1b49dc1. Moving either pin means running stage 0 again.
 

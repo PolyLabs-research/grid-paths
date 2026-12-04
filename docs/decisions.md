@@ -523,3 +523,44 @@ bell curve (0.023 on the square, falling to about 1/72 on thin grids, where it b
 fitted to them; at skewness exactly 0 on the square the tails move the limit, which is
 outside it. Registered as `studies/parabola`: six worlds never measured, and two controls.
 
+*What came of it* (2026-12-04). [stage-11.md](stage-11.md), `studies/parabola`, 8 of 8 held:
+all six fresh worlds (lognormal and a bounded beta on the square, Weibull at 1 by 8,
+lognormal at 1 by 5.66, gamma at 1 by 16, half-normal at 1 by 22.6) landed within 0.004 of
+the hypothesis, 0.4 to 2.0 of the test's widened errors, and both controls missed as they had
+to (the line alone by 14.8 errors; the square's curvature at 1 by 16 by 4.5, so the curvature
+does depend on the direction). The run took 36 minutes at half a core. On raw errors the six
+scatter 2.3 per world, more than the look's 1.53 (a spread that wide comes about 1 time in 30
+if the formula were exact), so it is close, to about 0.003, and not shown exact. After the
+verdict (not registered), the worlds on record above skewness 2 all sit above it, by up to
+0.013 on the square and less on thin grids: the scope 0 to 2 is a real edge.
+
+**D13. After stage 11** (2026-12-04). For continuous kinds of skewness 0 to 2 the limit, in
+any direction, now follows from the skewness and the bell curve's limit in that direction,
+to about 0.003. Three edges are outside it: skewness 0 on the square, where the tails move
+the limit; skewness above 2, where the square's curve bends less; and whole-number kinds.
+None of the ways on costs money.
+
+(a) *The note*, which would now carry a hypothesis with a registered test. His to send.
+(b) *A hypothesis for the tails at skewness 0 on the square.* The worlds on record there sit
+off the parabola in the order of their tails (uniform −10.7 errors, triangular −3.1, logistic
++6.0, Laplace +9.6), yet the bounded beta at skewness 0.3 sat on it. A look over the record
+for a second term (in the kurtosis beyond the gamma family's, or the tail's kind) that fades
+with skewness and with thinness, then a registered test on fresh worlds. About an hour of
+looking and under an hour of runs. Settles whether the square's last unexplained edge has a
+form.
+(c) *A hypothesis above skewness 2*: what the square's curve does there (stage 2b: it levels
+off near 2.2), given that the parabola runs low by up to 0.013 and thin grids nearly follow
+it. Same cost as (b). Settles the falling-hazard side's shape.
+(d) *Whole-number kinds through their continuous parents*: whether a rounded kind follows the
+parabola at its parent's skewness (stage 6 found rounding moves the skewness, not the limit).
+The record already holds the worlds; a look first, perhaps a test. Under an hour to start.
+(e) *Stop here.*
+
+I recommend (b). It is the edge closest to the hypothesis's own ground (skewness near 0, on
+the square, where most of the record sits), the data for a look are already on the record, and
+the beta result hints at something specific: the triangular kind, whose kurtosis is 0.6 below the
+gamma family's at its skewness, sat 3.1 errors low at skewness 0; the beta, 0.56 below at
+skewness 0.3, sat only 0.9 low (one world each), so the
+tail effect may fade fast as the skewness leaves 0. That is a sharp thing for a hypothesis to
+say. (d) is the cheapest and could
+be done alongside, since it needs only the record. The note is still his, and still unsent.

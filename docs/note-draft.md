@@ -20,6 +20,8 @@ This is the draft, kept up to date so that it is ready when he wants it.
 - Expanded 2026-12-02 after stages 5d and 9: where the union form breaks, and thin
   rectangles for skewed weights.
 - Expanded 2026-12-03 after stage 10: the thin-rectangle constant as a function of skewness.
+- Expanded 2026-12-04 after stage 11: one formula in the skewness for every direction, with
+  its curvature read from normal weights.
 
 The literature search suggests Timo Seppäläinen, Firas Rassoul-Agha or James Martin for the
 percolation side and Ward Whitt for the queueing side ([literature.md](literature.md)).
@@ -231,6 +233,27 @@ thin rectangles (0.164, against 0.222 at skewness 0 and 0 at skewness 2), and Po
 of that skewness join them. Across skewness s from 0 to 3 the constant is described by
 (2 - s)/12 + 0.0144 (2 - s)^2, the slope at s = 2 being the first-order one; fitted on gamma
 weights, it predicted Weibull weights at four skewnesses in a test fixed in advance.
+
+The same form seems to hold in every direction, with a curvature that depends on p alone.
+For continuous weights of skewness s in [0, 2],
+
+    r(p)  =  2 - v(p) [ (2 - s)/12 + b(p) (2 - s)^2 ],
+
+where b(p) = ((2 - r_N(p)) / v(p) - 1/6) / 4 is read from normal weights' r_N(p) at the same
+p. It is 0.0233 at p = 1, 0.0173 at p = 1/16, and about 1/72 for thin rectangles, where the
+form becomes (2 - s)(8 - s)/72. Nothing is fitted to the distribution. In a test fixed in
+advance it predicted six new cases within 0.004:
+
+- lognormal and beta(3, 4.91) weights at p = 1;
+- Weibull at p = 1/8;
+- lognormal at p = 1/5.66;
+- gamma at p = 1/16;
+- half-normal at p = 1/22.6.
+
+The first-order line alone, and the p = 1 curvature used at p = 1/16, both failed there. The
+scatter is somewhat above the errors, so I would call it close, not exact. It does not hold
+at s = 0 for p = 1, where the tails matter (above). Above s = 2 it underestimates r, by up to
+0.013 at p = 1 and less for thin rectangles (observed).
 
 **Method, briefly.** G(N, N) for N from 100 to 4,800, at least 100 independent grids at
 each N; the limit is the intercept of a weighted least-squares fit of the mean of G(N, N)/N

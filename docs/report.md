@@ -1,6 +1,7 @@
 # What decides the limit of a best-path world? A report on the grid-paths project
 
-Written 2026-12-01, at the end of stage 7. This is one account of the whole project for a
+Written 2026-12-01, at the end of stage 7, and brought up to date after each stage since
+(last on 2026-12-04, after stage 11). This is one account of the whole project for a
 reader who was not there. The stage write-ups in `docs/` hold the detail, and every number
 here is in one of them, in a ledger or in a record. Where a statement is a registered result,
 an exploratory reading, a proof or a guess, it says so.
@@ -15,10 +16,10 @@ last-passage percolation, standardised). It is known exactly for two kinds of nu
 exponential and geometric, where it is 2, and for coins so weighted toward 1 that a best path
 can avoid every 0; for every other kind it is unknown.
 
-Over three days this project measured the limit in more than 130 worlds by simulation,
-read with an instrument checked on the solved worlds, and tested its readings with 208
+Over six days this project measured the limit in more than 130 worlds by simulation,
+read with an instrument checked on the solved worlds, and tested its readings with 216
 predictions written down before the data that tested them (one amendment of 12, below, was
-registered part way through its run); 179 held, 18 failed and 11 could not be tested. What
+registered part way through its run); 187 held, 18 failed and 11 could not be tested. What
 it found:
 
 1. **A rule for which side of 2 a world reads.** A kind of number whose hazard falls reads
@@ -43,6 +44,11 @@ it found:
    the grid's proportion times a rate set by the skewness s: (2 − s)/12 + 0.0144 (2 − s)²,
    from s = 0 (about 0.22; 0.24 for heavy tails) through 0 at s = 2 to negative beyond.
    Fitted on one family, it predicted another.
+6. **One hypothesis for every direction.** For continuous kinds of skewness s from 0 to 2,
+   limit = 2 − v(p)[(2 − s)/12 + b(p)(2 − s)²]. Here v(p) is the direction factor and b(p)
+   a curvature read off the bell curve in the same direction. Nothing is fitted to the kind.
+   It predicted six fresh worlds, from the square to 1 by 22.6, within 0.004. It is close
+   (to about 0.003), not shown exact, and above skewness 2 it runs low on the square.
 
 None of the formulas is proved; each rests on a step that is named below. No specialist has
 reviewed the work.
@@ -364,6 +370,34 @@ c(s) = (2 − s)/12 + 0.01441 (2 − s)². Fixed, it predicted Weibull numbers a
 5 of 5 held**). A single-power form in a symmetric variable, fitted all
 the way from the square, puts the strip level above 2 and is wrong (**registered, failed**).
 
+### 3.10 One hypothesis for every direction (stage 11)
+
+Asked to propose a hypothesis rather than explain the forms that fit (D12), I put forward
+this: for a continuous kind of skewness s between 0 and 2, in any direction p,
+
+    limit  =  2 − v(p) [ (2 − s)/12  +  b(p) (2 − s)² ].
+
+The straight term is stage 4's first-order theory, exact at s = 2. The curvature b(p) depends
+on the direction alone and is read off the bell curve's limit at the same proportion. It is
+0.0233 on the square, 0.0173 at 1 by 16, and about 1/72 on thin grids. There the formula
+becomes (2 − s)(8 − s)/72, which is stage 10's form. On the record it placed 37 in-scope
+worlds within 2.6 errors with nothing fitted to them (exploratory). Registered on six
+worlds never measured, it held 8 of 8. Each world landed within 0.004 of the formula:
+
+- lognormal and a bounded beta on the square;
+- Weibull at 1 by 8;
+- lognormal at 1 by 5.66;
+- gamma at 1 by 16;
+- half-normal at 1 by 22.6.
+
+On the widened errors registered for the test, that is 0.4 to 2.0 errors. The first-order
+line alone missed by 14.8 errors, and the square's curvature at 1 by 16 missed by 4.5, so
+the curvature does depend on the direction (**registered, held**). On raw errors the six
+scatter 2.3 per world, so the formula is close, to about 0.003, and not shown exact. After
+the verdict (**exploratory**), every continuous world on record above skewness 2 sits above
+the formula, by up to 0.013 on the square and less on thin grids. So the stated scope is a
+real edge.
+
 ## 4. What failed, and what was learned from it
 
 The eighteen registered failures, by study:
@@ -418,7 +452,7 @@ approximation from below), and so the falling side of the hazard rule for the fa
 named; the identity (elementary, one paragraph). **Conjectured, with registered support**:
 the hazard rule in general, the first-order formula, the tie-aware slope, the geometric
 near-forms (the leftmost path's close, the union's held at every fresh value), the thin-grid
-rate and its small dependence on the tails.
+rate and its small dependence on the tails, and stage 11's parabola for every direction.
 
 ## 6. Limitations
 
@@ -448,6 +482,9 @@ rate and its small dependence on the tails.
 - Why does what the geometric world's set of best paths collects follow the exponential
   theorem read at the top of each class (stage 5c; a reading in stage 5d), and what replaces
   it below q = 0.18?
+- Why does the curvature of stage 11's parabola depend on the direction as the bell curve's
+  limit does, and what replaces the parabola above skewness 2 and, on the square, at
+  skewness 0, where the tails move the limit?
 - Why is the thin-grid rate's curvature 0.0144 (stage 10), and why does it depend a little
   on the tails?
 - What is the natural continuous partner of a whole-number kind such as the Poisson, so that
@@ -490,7 +527,8 @@ single process.
 | `thin-skew` | 9 | Do kinds of one skewness meet on thin grids? | 4 | 4 | 0 | 0 | c060529 |
 | `geometric-small` | 5d | Which way the geometric forms miss below q = 0.27 | 8 | 6 | 2 | 0 | 202e44b |
 | `thin-rate` | 10 | The thin-grid rate as a function of skewness | 5 | 5 | 0 | 0 | 1ff58e8 |
-| **All** | | | **208** | **179** | **18** | **11** | |
+| `parabola` | 11 | A hypothesis: one parabola in the skewness, in every direction | 8 | 8 | 0 | 0 | a11dfbe |
+| **All** | | | **216** | **187** | **18** | **11** | |
 
 Besides these, the research loop's own questions (`lab/`): the fifteen gamma worlds and the
 family's law (stage 1), and two questions against skewness (inconclusive).
