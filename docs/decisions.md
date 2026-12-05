@@ -708,3 +708,5 @@ and a second independent review of stages 15 and 16. About an hour.
 I recommend (b), then (d). The lower tail's sign flip is the largest thing not understood, and
 it is cheap to map with the kinds now built. The review in (d) found real errors last time,
 and it is due again after two more stages.
+
+*Chosen:* (2026-12-05) "go with b then d". The note stays on hold.
