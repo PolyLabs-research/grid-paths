@@ -218,3 +218,27 @@ def hazard(name: str, **settings) -> str:
         raise ValueError(f"the hazard of the kind {name!r} is not written down")
     value = settings[knob]
     return "level" if value == 1 else "rising" if value > 1 else "falling"
+
+
+def expected_largest(name: str, n: int, **settings) -> float:
+    """The average of the largest of n levelled numbers of a kind: a measure of how far its
+    upper tail reaches, the further the larger n is. With U uniform, the largest of n has the
+    chance n u**(n - 1) du of sitting at the kind's quantile u; written over the exponential
+    number E with u = 1 - exp(-E), as `gridpaths.firstorder.quantile` takes it. For the
+    exponential kind it is H_n - 1 exactly (H_n the n-th harmonic number)."""
+    from scipy import integrate
+
+    from gridpaths.firstorder import quantile
+
+    q = quantile(name, **settings)
+
+    def weight(e: float) -> float:
+        return n * math.exp((n - 1) * math.log1p(-math.exp(-e)) - e)
+
+    middle = math.log(n)  # the largest of n sits near E = ln n
+    low = max(1e-9, middle - 12.0)
+    head, _ = integrate.quad(lambda e: float(q(e)) * weight(e), 1e-9, low, limit=400)
+    body, _ = integrate.quad(
+        lambda e: float(q(e)) * weight(e), low, middle + 40.0, limit=800, points=[middle]
+    )
+    return float(head + body)

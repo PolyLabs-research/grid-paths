@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from gridpaths import kind
-from gridpaths.properties import hazard, kurtosis, properties, skewness
+from gridpaths.properties import expected_largest, hazard, kurtosis, properties, skewness
 
 CASES = [
     ("exponential", {}),
@@ -202,3 +202,17 @@ def test_the_bent_exponential_kinds():
         assert np.all(np.diff(e + bend * np.exp(-e)) > 0)
     for wave in (0.9, -0.9):
         assert np.all(np.diff(e + wave * np.sin(e)) > 0)
+
+
+def test_expected_largest():
+    """The exponential kind's largest of n, levelled, is H_n - 1; the largest of two matches
+    `properties`; and a sample of the largest of 16 agrees for a kind with a power tail."""
+    for n in (2, 16, 1024):
+        harmonic = sum(1.0 / i for i in range(1, n + 1))
+        assert expected_largest("exponential", n) == pytest.approx(harmonic - 1.0, abs=1e-6)
+    for name, settings in (("gamma", {"shape": 4.0}), ("normal", {}), ("uniform", {})):
+        exact = properties(name, **settings)["max_of_two"]
+        assert expected_largest(name, 2, **settings) == pytest.approx(exact, abs=1e-6)
+    numbers = kind("student_t").levelled(np.random.default_rng(53), (200_000, 16), df=5.0)
+    sample = numbers.max(axis=1).mean()
+    assert expected_largest("student_t", 16, df=5.0) == pytest.approx(sample, abs=0.01)
