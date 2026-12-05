@@ -87,6 +87,19 @@ skewness. On the square that is not enough:
   third of the term). In the middle, the asymmetric Laplace at s = 1.28, with a long lower
   tail, read 0.0045 low, against the form's claim that tails do not matter there. That a
   long lower tail pulls the limit down is a guess from that one world.
+- **At s = 0 the effect is mostly the lower tail's** (stage 16; registered, 8 of 8):
+
+      limit = L_bell + 0.0010 × (upper reach) + 0.0064 × (lower reach),
+
+  the reaches measured by the largest and smallest of 4,096 levelled numbers against the bell
+  curve's. A longer lower tail reads higher, about six times as much as a longer upper one.
+  Six fresh kinds of skewness 0 came within 0.0055 of it, and "only the upper tail" missed by
+  8 and 12 errors. Kinds with a power tail read about 0.005 below it. At s = 1.3 a longer
+  lower tail reads lower instead (a look, three worlds), so this holds at s = 0 only.
+- **From the square to thin grids** (stage 16, a look): for kinds of no skew the square's
+  tail effect fades by about 1 by 16. Heavy tails change sign on the way, near 1 by 8 for
+  Laplace and beyond 1 by 16 for Student's t (5). Light tails fade to nothing without
+  turning.
 
 **5. Thin grids** (stages 7 to 10). There stage 10 registered the rate on its own:
 

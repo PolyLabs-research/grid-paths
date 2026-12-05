@@ -1,7 +1,7 @@
 # What decides the limit of a best-path world? A report on the grid-paths project
 
 Written 2026-12-01, at the end of stage 7, and brought up to date after each stage since
-(last on 2026-12-05, after stage 15 and an independent review of stages 11 to 14, whose
+(last on 2026-12-05, after stage 16 and an independent review of stages 11 to 14, whose
 corrections are listed in docs/review-2026-12-05.md). This is one account of the whole project for a
 reader who was not there. The stage write-ups in `docs/` hold the detail, and every number
 here is in one of them, in a ledger or in a record. Where a statement is a registered result,
@@ -18,9 +18,9 @@ exponential and geometric, where it is 2, and for coins so weighted toward 1 tha
 can avoid every 0; for every other kind it is unknown.
 
 Over six days this project measured the limit in more than 130 worlds by simulation,
-read with an instrument checked on the solved worlds, and tested its readings with 245
+read with an instrument checked on the solved worlds, and tested its readings with 253
 predictions written down before the data that tested them (one amendment of 12, below, was
-registered part way through its run); 208 held, 26 failed and 11 could not be tested. What
+registered part way through its run); 216 held, 26 failed and 11 could not be tested. What
 it found:
 
 1. **A rule for which side of 2 a world reads.** A kind of number whose hazard falls reads
@@ -61,8 +61,10 @@ it found:
    these edges failed: three in stage 13 and two in stage 14. Read after the verdicts
    (exploratory), the failures share one pattern on the square: at a given skewness, heavier
    far tails read higher. One measure of the upper far tail, registered in stage 15, got the
-   direction right at both ends of the skewness range but not the sizes (5 of 8), so the tails
-   on the square remain open.
+   direction right at both ends of the skewness range but not the sizes (5 of 8). With kinds
+   built as mirror images of each other, stage 16 found that at skewness 0 the effect sits
+   mostly in the lower tail (8 of 8): a longer lower tail reads higher. At skewness 1.3 it
+   reads lower (a look), so the tails on the square remain partly open.
 
 None of the formulas is proved; each rests on a step that is named below. No specialist has
 reviewed the work.
@@ -481,6 +483,32 @@ On raw errors the six scatter at 11.2 per world. After the verdict (exploratory)
 undercounts power tails and overcounts lognormal ones. The asymmetric Laplace, the first
 middle kind on record with a long lower tail, suggests the lower tail pulls the limit down.
 
+### 3.14 Which tail, and where the sign turns (stage 16)
+
+The kinds on record cannot say which tail moves the limit. For a symmetric kind both tails
+reach equally far. A two-piece kind can: a fair coin picks an upper half-kind or a lower one,
+and a kind and its mirror image (halves swapped) share spread, skewness and kurtosis. In
+three mirrored pairs at skewness 0 on the square (exploratory), the limit followed the lower
+tail. "Only the upper tail" left a chi-square of 446 over the six, "only the lower" 21.6. Over
+all fifteen worlds of skewness 0 on the square the best description was
+
+    L_bell + 0.0010 × (upper reach) + 0.0064 × (lower reach),
+
+with reaches of the largest and smallest of 4,096 numbers against the bell curve's. Registered
+on six fresh two-piece kinds built from a power-tailed and a light half-kind, it held 8 of 8.
+All six landed within 0.0055, and the upper-tail-only rival missed the mirrored pair by 12 and
+8 errors (the controls, **held**). The raw scatter was 4.0 per world, the misses on the power
+tail.
+
+A longer lower tail reads higher: with the spread held at 1, rare low numbers a best path can
+step round take up spread the rest would otherwise have (a reading). At skewness 1.3, three
+kinds with one upper half read lower the longer their lower tail (exploratory), as the
+asymmetric Laplace did in stage 15.
+
+Between the square and thin grids (exploratory), heavy tails' effect turns sign: near 1 by 8
+for Laplace, between 1 by 16 and 1 by 64 for Student's t (5). Light tails fade to nothing by
+1 by 16 without turning.
+
 ## 4. What failed, and what was learned from it
 
 The twenty-six registered failures, by study:
@@ -541,8 +569,8 @@ named; the identity (elementary, one paragraph). **Conjectured, with registered 
 the hazard rule in general, the first-order formula, the tie-aware slope, the geometric
 near-forms (the leftmost path's close, the union's held at every fresh value), the thin-grid
 rate and its small dependence on the tails, stage 11's parabola for every direction, the
-jittered partner for whole-number kinds, the tail rule at skewness 0 for light tails, and the
-cubic above skewness 2 off the square.
+jittered partner for whole-number kinds, the tail rule at skewness 0 for light tails, the
+cubic above skewness 2 off the square, and the lower-tail rule at skewness 0 on the square.
 
 ## 6. Limitations
 
@@ -576,8 +604,8 @@ cubic above skewness 2 off the square.
   limit does?
 - What sets how much the tails move the limit on the square at a given skewness? The first-order
   score, the kurtosis and the expected largest of n each fail somewhere (stages 13 to 15);
-  the upper and lower tails may act apart. And where between the square and thin grids does
-  the effect change sign?
+  At skewness 0 it is mostly the lower tail (stage 16); why does a longer lower tail read
+  lower by skewness 1.3? Does the turn between the square and thin grids have a form?
 - Why is the thin-grid rate's curvature 0.0144 (stage 10), and why does it depend a little
   on the tails?
 - What is the natural continuous partner of a whole-number kind such as the Poisson, so that
@@ -625,7 +653,8 @@ single process.
 | `tails` | 13 | The tails at skewness 0 on the square, and their fade | 6 | 3 | 3 | 0 | 7afb3df |
 | `above-two` | 14 | One cubic term above skewness 2 | 7 | 5 | 2 | 0 | 7afb3df |
 | `tail-measure` | 15 | One measure of the far tail for the square | 8 | 5 | 3 | 0 | cf39015 |
-| **All** | | | **245** | **208** | **26** | **11** | |
+| `lower-tail` | 16 | At skewness 0 on the square, the lower tail | 8 | 8 | 0 | 0 | 53b6750 |
+| **All** | | | **253** | **216** | **26** | **11** | |
 
 Besides these, the research loop's own questions (`lab/`): the fifteen gamma worlds and the
 family's law (stage 1), and two questions against skewness (inconclusive).

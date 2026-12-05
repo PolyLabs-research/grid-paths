@@ -5,7 +5,7 @@ established, what is open, and how to carry on. Brought up to date at the end of
 
 ## In one paragraph
 
-Stages 0 to 15 are done (2026-11-29 to 12-05). The instrument reads solved worlds right, and a
+Stages 0 to 16 are done (2026-11-29 to 12-05). The instrument reads solved worlds right, and a
 limit four times sharper than the loop's has been checked and is now the one quoted. Across
 56 unsolved kinds on the square (some in up to fifteen further directions) and the solved
 worlds: the direction of a kind's hazard says which side of 2 its world reads (53 kinds,
@@ -35,7 +35,9 @@ At skewness 0 on the square the first-order score carries light tails (stage 13,
 power tails, and the effect does not fade fast); above skewness 2 one cubic term carries
 the limit off the square but not on it (stage 14). On the square, heavier far tails read
 higher at a given skewness. One measure of the far tail (stage 15, 5 of 8) got the
-direction right at both ends but not the sizes. The law as it stands is docs/law.md, checked by an
+direction right at both ends but not the sizes. At skewness 0 the tails' effect is mostly
+the lower tail's, registered with mirrored kinds (stage 16, 8 of 8); at 1.3 it goes the other
+way (a look). The law as it stands is docs/law.md, checked by an
 independent review (docs/review-2026-12-05.md). The set of all best paths in the geometric world has a form
 with nothing fitted that held at every fresh value tried (stage 5c, 14 of 14), down to about
 q = 0.18 (stage 5d). Nothing
@@ -51,7 +53,7 @@ hypothesis of stage 11. D13: stages 12 to 14.
 
 1. `uv sync`, then `uv run pytest -q`, `uv run lab status` and `uv run lab verify`.
 2. Read `docs/plan.md` and the last entries of `docs/decisions.md`.
-3. The next step waits on D15. A new world's limit is two calls:
+3. The next step waits on D16. A new world's limit is two calls:
    `gridpaths.asking.world_limit(questions, lab, id, kind, stream, **settings)` asks the loop
    (and takes `proportion=` for a grid that is not square), and
    `gridpaths.limits.fixed_power_limit(by_side(records_of(lab, id)))` reads the sharper limit
@@ -131,6 +133,9 @@ hypothesis of stage 11. D13: stages 12 to 14.
 - **What the geometric world's set of best paths collects** (registered, 14 of 14;
   `studies/union-form`, docs/stage-5c.md): P(j)(A + B j + C j²), B = θ/2 + θ²/4, C = θ²/8,
   θ = ln(1/q), A from stage 5's exact constraint; held at q = 0.27, 0.45, 0.62, 0.86.
+- **At skewness 0 on the square, the lower tail** (registered, 8 of 8; `studies/lower-tail`,
+  docs/stage-16.md): L_bell + 0.0010 × upper reach + 0.0064 × lower reach (largest and smallest
+  of 4,096), six fresh two-piece kinds within 0.0055; the upper-only rival misses by 8 and 12.
 - **One measure of the far tail, on the square** (registered, 5 of 8; `studies/tail-measure`,
   docs/stage-15.md): cubic + 0.0053 (s − 1.33)² × the expected largest of 1,024's excess over
   gamma's; right in direction at both ends; failed for Student's t (5) and an asymmetric
@@ -240,7 +245,7 @@ hypothesis of stage 11. D13: stages 12 to 14.
 
 ## Open
 
-- D15 in docs/decisions.md: what follows stage 15. Not yet answered.
+- D16 in docs/decisions.md: what follows stage 16. Not yet answered.
 - **The note is on hold**, by the owner's word (D5, D7). `docs/note-draft.md` is kept up to
   date and has not been sent to anyone. Do not send it until he says so.
 - **The repository is public** (D7, 2026-11-30), under the Apache License 2.0 (D8), and

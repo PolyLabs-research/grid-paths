@@ -678,3 +678,33 @@ worlds is not.
 pattern shows. (c) starts from the record. (b) needs kinds whose two tails can be set apart,
 and the cleanest design is a kind and its mirror image. X and −X share every even moment and
 have opposite odd ones, so at skewness 0 they differ only in which tail is where.
+
+*What came of it* (2026-12-05). [stage-16.md](stage-16.md).
+- (b): at skewness 0 on the square the tails' effect sits mostly in the lower tail.
+  `studies/lower-tail`, **8 of 8 held**: limit = L_bell + 0.0010 × upper reach + 0.0064 ×
+  lower reach placed six fresh two-piece kinds within 0.0055, and the upper-tail-only rival
+  missed by 8 and 12 errors. A longer lower tail reads higher. At skewness 1.3, in the look,
+  it reads lower.
+- (c), a look: for heavy tails the sign turns near 1 by 8 (Laplace) and between 1 by 16 and
+  1 by 64 (Student's t (5)); light tails fade to nothing by 1 by 16 without turning.
+- Found on the way: the bell curve's limits at 1 by 4 and 1 by 32 were not read by the loop's
+  own test, and stages 11 and 14 used them without saying so (added to the review).
+
+**D16. After stage 16** (2026-12-05). At skewness 0 on the square the tails' effect is now
+split into an upper and a lower part, registered. What is open: why the lower tail's sign
+flips by skewness 1.3, and whether the turn between the square and thin grids has a form.
+None of the ways on costs money.
+
+(a) *The note*, now with the lower-tail result. His to send.
+(b) *Map the lower tail's effect across skewness.* The same three lower halves under one
+upper half, at skewness 0.3, 0.6, 1.0 and 2 (and above 2), to find where its sign turns and
+how. About ninety minutes of looks; a hypothesis registered after, if a pattern shows.
+(c) *Register the turn*: that the square's tail effect fades with the direction as the
+uniform's does, and that heavy tails take a thin-grid effect beyond 1 by 16. Tested on fresh
+kinds at fresh directions. About an hour.
+(d) *Consolidate*: bring docs/law.md and the report to one statement with the lower tail in it,
+and a second independent review of stages 15 and 16. About an hour.
+
+I recommend (b), then (d). The lower tail's sign flip is the largest thing not understood, and
+it is cheap to map with the kinds now built. The review in (d) found real errors last time,
+and it is due again after two more stages.

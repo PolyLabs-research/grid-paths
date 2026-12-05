@@ -26,6 +26,7 @@ This is the draft, kept up to date so that it is ready when he wants it.
   s = 0, and a cubic term above s = 2 (with its failure at p = 1).
 - Corrected and expanded 2026-12-05 after an independent review and stage 15: the formula's
   scope near s = 0, and one far-tail measure tried.
+- Expanded 2026-12-05 after stage 16: at s = 0 it is the lower tail.
 
 The literature search suggests Timo Seppäläinen, Firas Rassoul-Agha or James Martin for the
 percolation side and Ward Whitt for the queueing side ([literature.md](literature.md)).
@@ -281,7 +282,12 @@ at s = 0 and above s = 2 alike. One measure, the excess of E[max of 1,024 standa
 weights] over the gamma law's, scaled by (s − 1.33)^2, got the direction right on six new laws
 in a test fixed in advance. It did not get the sizes. It undercounted t(5) by 0.008 and
 overcounted a lognormal, and an asymmetric Laplace law at s = 1.28 read 0.0045 low where it
-predicted nothing. I have no measure of the tail that captures it.
+predicted nothing. With two-piece laws built as mirror images of each other (same variance,
+skewness and kurtosis, tails swapped), it turns out that at s = 0 the effect sits mostly in
+the lower tail. r = r_N + 0.0010 U + 0.0064 L, with U and L how much further the largest and
+smallest of 4,096 standardised weights reach than the normal's, predicted six new laws within
+0.0055 in a test fixed in advance. So a longer lower tail gives a larger r. At s = 1.3 it gives
+a smaller one (observed).
 
 **Method, briefly.** G(N, N) for N from 100 to 4,800, at least 100 independent grids at
 each N; the limit is the intercept of a weighted least-squares fit of the mean of G(N, N)/N
