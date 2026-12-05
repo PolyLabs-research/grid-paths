@@ -73,6 +73,18 @@ def properties(name: str, **settings) -> dict:
     raise ValueError(f"no exact properties are written down for the kind {name!r}")
 
 
+def _two_piece_shape(settings: dict) -> tuple[float, float]:
+    """(skewness, kurtosis less 3) of a two-piece kind, from its raw moments."""
+    from gridpaths.kinds import two_piece_moment
+
+    up, low, b = settings["up"], settings["low"], settings["b"]
+    m1, m2, m3, m4 = (two_piece_moment(up, low, b, k) for k in (1, 2, 3, 4))
+    var = m2 - m1**2
+    third = m3 - 3 * m1 * m2 + 2 * m1**3
+    fourth = m4 - 4 * m1 * m3 + 6 * m1**2 * m2 - 3 * m1**4
+    return third / var**1.5, fourth / var**2 - 3.0
+
+
 def _bent_moment(name: str, settings: dict, power: int) -> float:
     """The average of the levelled number to a power, for the two kinds made by bending the
     exponential kind: an integral over the exponential number they are made from."""
@@ -106,6 +118,8 @@ def kurtosis(name: str, **settings) -> float:
     if name == "asymmetric_laplace":
         k = settings["kappa"]
         return 6.0 * (k**-4 + k**4) / (k**-2 + k**2) ** 2
+    if name == "two_piece":
+        return _two_piece_shape(settings)[1]
     if name == "bernoulli":
         p = settings["p"]
         return (1.0 - 6.0 * p * (1.0 - p)) / (p * (1.0 - p))
@@ -151,6 +165,8 @@ def skewness(name: str, **settings) -> float:
     if name == "asymmetric_laplace":
         k = settings["kappa"]
         return 2.0 * (k**-3 - k**3) / (k**-2 + k**2) ** 1.5
+    if name == "two_piece":
+        return _two_piece_shape(settings)[0]
     if name == "gumbel":
         return 12.0 * math.sqrt(6.0) * 1.2020569031595942 / math.pi**3  # with zeta(3)
     if name == "half_normal":
@@ -195,6 +211,8 @@ def hazard(name: str, **settings) -> str:
         return "rising"
     if name in ("laplace", "asymmetric_laplace"):
         return "rising"  # it rises up to 0 and is level from there on: it never falls
+    if name == "two_piece":
+        return "mixed"  # its density jumps at 0, so its hazard does not move one way
     if name == "generalized_normal":
         # a density whose logarithm is concave (shape 1 or more) has a rising hazard; below
         # 1 the hazard falls far out

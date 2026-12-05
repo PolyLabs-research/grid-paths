@@ -158,9 +158,36 @@ def quantile(name: str, **settings):
         )
     if name == "mixed_exponential":
         return _mixed(**settings)
+    if name == "two_piece":
+        return _two_piece(**settings)
     kind = _frozen(name, **settings)
     mean, spread = float(kind.mean()), float(kind.std())
     return lambda e: (kind.isf(np.exp(-np.asarray(e, dtype=float))) - mean) / spread
+
+
+def _two_piece(up: float, low: float, b: float):
+    """The two-piece kind's quantile, levelled: above its median the upper half-kind's, below
+    it the lower one's, mirrored and scaled by b."""
+    from gridpaths.kinds import two_piece_moment
+
+    mean = two_piece_moment(up, low, b, 1)
+    spread = math.sqrt(two_piece_moment(up, low, b, 2) - mean**2)
+
+    def half(code: int, tail):  # the half-kind's value exceeded with chance `tail`
+        if code == 0:
+            return 1.0 - tail
+        if code == 1:
+            return stats.norm.isf(tail / 2.0)
+        return -np.log(tail)
+
+    def q(e):
+        e = np.asarray(e, dtype=float)
+        tail = np.exp(-e)  # the chance a number exceeds the quantile
+        upper = half(int(up), np.minimum(2.0 * tail, 1.0))
+        lower = -b * half(int(low), np.minimum(2.0 * (1.0 - tail), 1.0))
+        return (np.where(tail <= 0.5, upper, lower) - mean) / spread
+
+    return q
 
 
 def _mixed(p: float, ratio: float):

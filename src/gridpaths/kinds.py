@@ -140,6 +140,44 @@ def _asymmetric_laplace(rng, size, kappa):
     return rng.exponential(1.0 / kappa, size) - rng.exponential(kappa, size)
 
 
+# The two-piece kind: a fair coin chooses the upper piece (a "half-kind" of scale 1, above 0)
+# or the lower one (a half-kind of scale b, mirrored below 0). The half-kinds, by code:
+# 0 uniform on (0, 1), 1 the size of a bell-curve number, 2 an exponential number.
+HALVES = {0: "uniform", 1: "half-normal", 2: "exponential"}
+
+
+def half_moment(code: int, k: int) -> float:
+    """The k-th moment of a half-kind of scale 1."""
+    if code == 0:
+        return 1.0 / (k + 1.0)
+    if code == 1:
+        return 2.0 ** (k / 2.0) * math.gamma((k + 1.0) / 2.0) / math.sqrt(math.pi)
+    if code == 2:
+        return float(math.factorial(k))
+    raise ValueError(f"no half-kind {code}")
+
+
+def _half(rng, size, code):
+    if code == 0:
+        return rng.random(size)
+    if code == 1:
+        return np.abs(rng.standard_normal(size))
+    return rng.exponential(1.0, size)
+
+
+def two_piece_moment(up, low, b, k: int) -> float:
+    """The k-th raw moment of a two-piece number."""
+    return 0.5 * (half_moment(int(up), k) + (-b) ** k * half_moment(int(low), k))
+
+
+def _two_piece(rng, size, up, low, b):
+    _need(int(up) in HALVES and int(low) in HALVES and b > 0,
+          "two_piece: up and low are 0, 1 or 2 and b is positive")  # fmt: skip
+    upper = _half(rng, size, int(up))
+    lower = -b * _half(rng, size, int(low))
+    return np.where(rng.random(size) < 0.5, upper, lower)
+
+
 def _poisson(rng, size, mean):
     _need(mean > 0, "poisson: mean must be positive")
     return rng.poisson(mean, size).astype(float)
@@ -325,6 +363,18 @@ KINDS: dict[str, Kind] = {
             mean=lambda kappa: 1.0 / kappa - kappa,
             spread=lambda kappa: math.sqrt(kappa**-2 + kappa**2),
             settings=("kappa",),
+        ),
+        Kind(
+            "two_piece",
+            "a fair coin chooses an upper half-kind of scale 1 or a lower one of scale b, "
+            "mirrored below 0 (codes 0 uniform, 1 half-normal, 2 exponential): built to set "
+            "the two tails apart, so that a kind and its mirror image can be compared",
+            draw=_two_piece,
+            mean=lambda up, low, b: two_piece_moment(up, low, b, 1),
+            spread=lambda up, low, b: math.sqrt(
+                two_piece_moment(up, low, b, 2) - two_piece_moment(up, low, b, 1) ** 2
+            ),
+            settings=("up", "low", "b"),
         ),
         Kind(
             "poisson",

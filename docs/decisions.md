@@ -671,3 +671,10 @@ I recommend (b), or (d) if he would rather close. The record's kinds cannot sepa
 upper and lower tails, and three fits to them have each overreached. Designed data, looked at
 before anything is registered, is the honest next step. Fitting a fourth form to the same
 worlds is not.
+
+*Chosen:* (2026-12-05) "b + c". The note stays on hold.
+
+*How I read it.* Both are looks first, on open streams, with nothing registered until a
+pattern shows. (c) starts from the record. (b) needs kinds whose two tails can be set apart,
+and the cleanest design is a kind and its mirror image. X and −X share every even moment and
+have opposite odd ones, so at skewness 0 they differ only in which tail is where.

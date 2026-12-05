@@ -145,6 +145,9 @@ NEWER = [
     ("generalized_normal", {"shape": 4.0}),
     ("asymmetric_laplace", {"kappa": 0.95}),
     ("asymmetric_laplace", {"kappa": 0.8}),
+    ("two_piece", {"up": 2.0, "low": 0.0, "b": 4.1479}),
+    ("two_piece", {"up": 1.0, "low": 2.0, "b": 0.55211}),
+    ("two_piece", {"up": 2.0, "low": 2.0, "b": 0.50908}),
 ]
 
 
@@ -216,3 +219,20 @@ def test_expected_largest():
     numbers = kind("student_t").levelled(np.random.default_rng(53), (200_000, 16), df=5.0)
     sample = numbers.max(axis=1).mean()
     assert expected_largest("student_t", 16, df=5.0) == pytest.approx(sample, abs=0.01)
+
+
+def test_a_two_piece_kind_and_its_mirror_image():
+    """-X for a two-piece X is the two-piece kind with its halves swapped and scale 1/b: the
+    same spread and kurtosis, the opposite skewness; and its largest of n is X's smallest."""
+    a = {"up": 2.0, "low": 0.0, "b": 3.0}
+    m = {"up": 0.0, "low": 2.0, "b": 1.0 / 3.0}
+    assert skewness("two_piece", **m) == pytest.approx(-skewness("two_piece", **a), abs=1e-12)
+    assert kurtosis("two_piece", **m) == pytest.approx(kurtosis("two_piece", **a), abs=1e-12)
+    numbers = kind("two_piece").levelled(np.random.default_rng(59), (200_000, 16), **a)
+    assert expected_largest("two_piece", 16, **m) == pytest.approx(
+        -numbers.min(axis=1).mean(), abs=0.01
+    )
+    # with both halves exponential and b = 1 it is the laplace kind
+    both = kind("two_piece").levelled(np.random.default_rng(61), 1_000_000, up=2, low=2, b=1.0)
+    laplace = kind("laplace").levelled(np.random.default_rng(67), 1_000_000)
+    assert np.mean(both > 1.0) == pytest.approx(np.mean(laplace > 1.0), abs=0.002)
