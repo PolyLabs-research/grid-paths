@@ -96,8 +96,13 @@ other; this is one account.
   numbers, got the direction right at both ends but held only 5 of 8. Its sizes were right
   for Weibull 0.7 and the generalized normal 8, and wrong for Student's t (5) and the
   lognormal 0.75.
+- **Across skewness** (stage 17, a look): lengthening the lower half of kinds with one upper
+  half raises the limit at s = 0 (+0.0066 per unit of lower reach). The effect falls to
+  +0.0037 at 0.3 and about 0 at 0.6, then lowers it from about 1 to 2.5 (about −0.003). At s =
+  2 such kinds read up to 0.004 below 2. The upper reach moved with the lower there, so the
+  two tails are not separated.
 - So at s = 0 the tails' effect is understood as mostly the lower tail's. Elsewhere on the
-  square no measure captures it.
+  square no registered measure captures it.
 - **From the square to thin grids** (stage 16, a look): heavy tails' effect is positive to 1 by
   4 and negative by 1 by 64, so it turns somewhere between. The values from 1 by 8 to 1 by 32
   are consistent with 0. The uniform's fades to about 0 by 1 by 16 without turning. It is the

@@ -18,7 +18,24 @@ reach: how much further the smallest of 4,096 levelled numbers goes below than t
 kind's of the same skewness (the bell curve's at 0). The upper reach's part, taken at its
 skewness-0 share (0.0010), is removed first.
 
-**What it showed**: see docs/stage-17.md once written.
+**What it showed** (2026-12-05). With the upper reach's part removed at its skewness-0 share,
+the lower-tail share falls steadily with the skewness and changes sign near 0.6:
+
+| skewness | 0 | 0.3 | 0.6 | 1.0 | 1.3 | 2.0 | 2.5 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| share | +0.0066 | +0.0037 | +0.0002 | −0.0027 | −0.0036 | −0.0020 | −0.0034 |
+| ± | 0.0006 | 0.0005 | 0.0005 | 0.0005 | 0.0006 | 0.0008 | 0.0027 |
+
+The three points at each skewness sit on a line through the gamma kind (chi-square at most 4.4
+over 2), except at 0.6 (18.4) and 1.0 (8.4). At 0.6 they rise with the lower reach along a line
+that passes about 0.003 below the cubic at zero reach. At skewness 2, the two kinds with long
+lower tails read 0.0014 and 0.0036 below 2, which the exponential kind reads exactly, and the
+one with a short lower tail reads 2.0001.
+
+What it cannot say: within each skewness the three kinds' upper reach, after levelling, grows
+with their lower one, so "the lower tail" here means the two tails together. The upper part is
+removed at its share at skewness 0 (0.0010), an assumption. Telling the tails apart away from
+0 needs kinds whose upper half also varies. Read after the data; nothing here is registered.
 """
 
 from __future__ import annotations

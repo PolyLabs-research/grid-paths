@@ -728,3 +728,29 @@ and it is due again after two more stages.
   read. That was not said before.
 
 Every verdict stands.
+
+*What came of it* (2026-12-05).
+- (b) is [stage-17.md](stage-17.md), a look (`studies/lower-sweep`, fifteen two-piece kinds).
+  The share per unit of lower reach falls from +0.0066 at skewness 0 through +0.0037 at 0.3 and
+  about 0 at 0.6, to about −0.003 from 1.0 to 2.5. It changes sign near 0.6. At skewness 2,
+  kinds with long lower tails read up to 0.004 below 2. Within each skewness the upper reach
+  moves with the lower, so this is the two tails together, the upper part removed at its
+  skewness-0 share. It took 51 minutes.
+- (d) is [review-2026-12-05-b.md](review-2026-12-05-b.md) and docs/law.md's point 4, rewritten
+  as one account. The second review found no wrong verdict, and 13 corrections, all made.
+
+**D17. After stage 17** (2026-12-05). At skewness 0 on the square the lower tail is registered.
+Away from 0 the tails' effect turns sign near skewness 0.6, but the sweep could not tell the two
+tails apart. None of the ways on costs money.
+
+(a) *The note.* His to send.
+(b) *Tell the tails apart away from 0.* Add a second upper half (half-normal) under the same three
+lower halves at skewness 0.3, 0.6 and 1.0: nine more worlds, about 45 minutes as a look. Then,
+if the two tails separate cleanly, register a rule for the share across skewness on fresh
+kinds.
+(c) *Register the turn as it stands*: that the combined tail share changes sign between
+skewness 0.3 and 1.0, on fresh kinds of this family. About an hour.
+(d) *Stop here*, with the tails on the square described at 0, and their turn mapped as a look.
+
+I recommend (b): it answers the one question the sweep could not, cheaply, before anything is
+registered. If he would rather close, (d) leaves a clear record.

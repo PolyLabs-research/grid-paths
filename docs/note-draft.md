@@ -287,7 +287,8 @@ skewness and kurtosis, tails swapped), it turns out that at s = 0 the effect sit
 the lower tail. r = r_N + 0.0010 U + 0.0064 L, with U and L how much further the largest and
 smallest of 4,096 standardised weights reach than the normal's, predicted six new laws within
 0.0056 in a test fixed in advance. So a longer lower tail gives a larger r. Away from s = 0 I
-cannot yet say which tail acts.
+cannot yet say which tail acts. With one upper half fixed and the lower half lengthened, the
+effect changes sign near s = 0.6 and lowers r from s = 1 on (observed).
 
 **Method, briefly.** G(N, N) for N from 100 to 4,800, at least 100 independent grids at
 each N; the limit is the intercept of a weighted least-squares fit of the mean of G(N, N)/N

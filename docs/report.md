@@ -1,8 +1,9 @@
 # What decides the limit of a best-path world? A report on the grid-paths project
 
 Written 2026-12-01, at the end of stage 7, and brought up to date after each stage since
-(last on 2026-12-05, after stage 16 and an independent review of stages 11 to 14, whose
-corrections are listed in docs/review-2026-12-05.md). This is one account of the whole project for a
+(last on 2026-12-05, after stage 17 and two independent reviews, of stages 11 to 14 and 15 to
+16, whose corrections are listed in docs/review-2026-12-05.md and docs/review-2026-12-05-b.md).
+This is one account of the whole project for a
 reader who was not there. The stage write-ups in `docs/` hold the detail, and every number
 here is in one of them, in a ledger or in a record. Where a statement is a registered result,
 an exploratory reading, a proof or a guess, it says so.
@@ -64,7 +65,8 @@ it found:
    direction right at both ends of the skewness range and the sizes for some kinds, not
    others (5 of 8). With kinds built as mirror images of each other, stage 16 found that at
    skewness 0 the effect sits mostly in the lower tail (8 of 8): a longer lower tail reads
-   higher. Away from 0 the tails on the square remain open.
+   higher. A look (stage 17) finds the effect turning sign near skewness 0.6; away from 0 the
+   tails on the square remain open.
 
 None of the formulas is proved; each rests on a step that is named below. No specialist has
 reviewed the work.
@@ -510,6 +512,15 @@ upper reach grows with the lower one, so that look cannot say which tail it is.
 Between the square and thin grids (exploratory), heavy tails' effect is positive to 1 by 4 and
 negative by 1 by 64, consistent with 0 in between. The uniform, the only light-tailed kind
 measured in between, fades to nothing by 1 by 16 without turning.
+
+### 3.15 The tails' effect across skewness (stage 17)
+
+A look with fifteen more two-piece kinds put the same three lower halves under one exponential
+upper half, at skewness 0.3, 0.6, 1.0, 2.0 and 2.5. The share per unit of lower reach, with the
+upper part removed at its skewness-0 share, falls steadily: +0.0066 at 0, +0.0037 at 0.3, about
+0 at 0.6, and about −0.003 from 1.0 to 2.5. At skewness 2, kinds with long lower tails read up
+to 0.004 below 2. Within each skewness the upper reach moves with the lower, so the two tails
+are not told apart away from 0 (**exploratory**).
 
 ## 4. What failed, and what was learned from it
 

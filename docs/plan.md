@@ -123,6 +123,7 @@ a law of one's own (a branch of research-loop, not merged). What follows is D6.
 | 14 | One cubic term above skewness 2 (D13 (c)) | a fit on the record, then six fresh worlds (`studies/above-two`), 5 of 7 held |
 | 15 | One measure of the far tail for the square (D14 (b)) | a look over 29 square worlds, then six fresh ones (`studies/tail-measure`), 5 of 8 held |
 | 16 | Which tail, and where the sign turns (D15) | looks with mirrored two-piece kinds and heavy tails across directions (`studies/tail-split`, `studies/tail-turn`), then six fresh kinds (`studies/lower-tail`), 8 of 8 held |
+| 17 | The tails' effect across skewness (D16 (b)) | a look, fifteen two-piece kinds at skewness 0.3 to 2.5 (`studies/lower-sweep`); a second independent review (D16 (d)) |
 
 Stages 2 and 3 were my proposal when this plan was written and were agreed in D3 and D4. The owner's third
 step, the two-strings world, is logged as a separate project at his request
