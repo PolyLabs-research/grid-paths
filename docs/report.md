@@ -1,7 +1,7 @@
 # What decides the limit of a best-path world? A report on the grid-paths project
 
 Written 2026-12-01, at the end of stage 7, and brought up to date after each stage since
-(last on 2026-12-05, after stage 14 and an independent review of stages 11 to 14, whose
+(last on 2026-12-05, after stage 15 and an independent review of stages 11 to 14, whose
 corrections are listed in docs/review-2026-12-05.md). This is one account of the whole project for a
 reader who was not there. The stage write-ups in `docs/` hold the detail, and every number
 here is in one of them, in a ledger or in a record. Where a statement is a registered result,
@@ -18,9 +18,9 @@ exponential and geometric, where it is 2, and for coins so weighted toward 1 tha
 can avoid every 0; for every other kind it is unknown.
 
 Over six days this project measured the limit in more than 130 worlds by simulation,
-read with an instrument checked on the solved worlds, and tested its readings with 237
+read with an instrument checked on the solved worlds, and tested its readings with 245
 predictions written down before the data that tested them (one amendment of 12, below, was
-registered part way through its run); 203 held, 23 failed and 11 could not be tested. What
+registered part way through its run); 208 held, 26 failed and 11 could not be tested. What
 it found:
 
 1. **A rule for which side of 2 a world reads.** A kind of number whose hazard falls reads
@@ -60,7 +60,9 @@ it found:
    the light tails tested, not for power tails. Five of the thirteen predictions made about
    these edges failed: three in stage 13 and two in stage 14. Read after the verdicts
    (exploratory), the failures share one pattern on the square: at a given skewness, heavier
-   far tails read higher, and above 2 no measure tried captures it.
+   far tails read higher. One measure of the upper far tail, registered in stage 15, got the
+   direction right at both ends of the skewness range but not the sizes (5 of 8), so the tails
+   on the square remain open.
 
 None of the formulas is proved; each rests on a step that is named below. No specialist has
 reviewed the work.
@@ -456,9 +458,32 @@ kinds whose far tail is heavier than the gamma kind's read higher, at skewness 0
 alike. The first-order score measures that at skewness 0 for light tails and goes the wrong way
 above 2. On thin grids heavy tails go the other way (stage 8).
 
+### 3.13 One measure of the far tail (stage 15)
+
+On the record (exploratory), no measure of the tails fitted the 29 non-gamma square worlds
+with one constant. The middle (skewness 0.3 to 2.4) read on the cubic whatever its tails, while
+the ends moved. With the term made to vanish at one middle skewness, the expected largest of
+1,024 levelled numbers fitted best:
+
+    cubic + 0.0053 (s − 1.33)² × (its excess over the gamma kind's).
+
+That gave a chi-square of 47.5 against 837, chosen after looking among about forty variants.
+Registered on six fresh square worlds it held 5 of 8:
+- it placed the generalized normal of shape 8 and Weibull 0.7 within 1 raw error;
+- it placed beta (1, 2) and the lognormal 0.75 within its bound;
+- Student's t (5) read 0.0082 above it (**failed**);
+- the asymmetric Laplace at skewness 1.28 read 0.0045 below the cubic, where the form says
+  the tails do not matter (**failed**);
+- the lognormal's control, that the cubic alone misses it, **failed** (1.6 errors): it kept
+  a third of the term.
+
+On raw errors the six scatter at 11.2 per world. After the verdict (exploratory): the measure
+undercounts power tails and overcounts lognormal ones. The asymmetric Laplace, the first
+middle kind on record with a long lower tail, suggests the lower tail pulls the limit down.
+
 ## 4. What failed, and what was learned from it
 
-The twenty-three registered failures, by study:
+The twenty-six registered failures, by study:
 
 | Study | Failed | What it taught |
 | --- | --- | --- |
@@ -473,6 +498,7 @@ The twenty-three registered failures, by study:
 | `geometric-small` (2) | At q = 0.18 the union form fails, and the leftmost path's zeros lean above its form | The forms hold lower than the look suggested; the breakdown is between 0.18 and 0.12 |
 | `tails` (3) | Student's t (6) on the tail rule; the tail term fades to under half by skewness 0.22, for two kinds | The first-order score undercounts power tails; the term fades gradually, and the look's fast fade came from kinds with small excesses |
 | `above-two` (2) | The cubic on the square for Weibull 0.75 and the mixed exponential (0.2, 3) | On the square heavier far tails read higher, above skewness 2 too; skewness alone does not settle it there |
+| `tail-measure` (3) | The far-tail measure for Student's t (5) and the asymmetric Laplace 0.7; the lognormal's control | One upper-tail measure does not carry power and lognormal tails together; a long lower tail may matter in the middle |
 
 Not a failure in the count, but my mistake: `studies/shape` registered a fit of the thin-strip
 level that ignored that a grid on its side is the same world. Its six claims about the level
@@ -548,9 +574,10 @@ cubic above skewness 2 off the square.
   it below q = 0.18?
 - Why does the curvature of stage 11's parabola depend on the direction as the bell curve's
   limit does?
-- What measure of the far tail sets how much the tails move the limit on the square at a
-  given skewness (stages 13 and 14), and where between the square and thin grids does the
-  effect change sign?
+- What sets how much the tails move the limit on the square at a given skewness? The first-order
+  score, the kurtosis and the expected largest of n each fail somewhere (stages 13 to 15);
+  the upper and lower tails may act apart. And where between the square and thin grids does
+  the effect change sign?
 - Why is the thin-grid rate's curvature 0.0144 (stage 10), and why does it depend a little
   on the tails?
 - What is the natural continuous partner of a whole-number kind such as the Poisson, so that
@@ -597,7 +624,8 @@ single process.
 | `whole` | 12 | Whole-number kinds read as their jittered partners | 8 | 8 | 0 | 0 | eb22702 |
 | `tails` | 13 | The tails at skewness 0 on the square, and their fade | 6 | 3 | 3 | 0 | 7afb3df |
 | `above-two` | 14 | One cubic term above skewness 2 | 7 | 5 | 2 | 0 | 7afb3df |
-| **All** | | | **237** | **203** | **23** | **11** | |
+| `tail-measure` | 15 | One measure of the far tail for the square | 8 | 5 | 3 | 0 | cf39015 |
+| **All** | | | **245** | **208** | **26** | **11** | |
 
 Besides these, the research loop's own questions (`lab/`): the fifteen gamma worlds and the
 family's law (stage 1), and two questions against skewness (inconclusive).

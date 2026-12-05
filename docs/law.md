@@ -80,6 +80,13 @@ skewness. On the square that is not enough:
   and 4.7 errors). There the score's excess goes the wrong way (exploratory).
 - So, on the square, at a given skewness, heavier far tails read higher. No measure tried
   captures it.
+- Stage 15 registered one: 0.0053 (s − 1.33)² times the excess of the expected largest of
+  1,024 numbers over the gamma kind's. It held 5 of 8. It got the direction right at both
+  ends and the size right for Weibull and the generalized normal. It failed for Student's
+  t (5), which reads 0.008 higher, and its lognormal control failed (the lognormal kept a
+  third of the term). In the middle, the asymmetric Laplace at s = 1.28, with a long lower
+  tail, read 0.0045 low, against the form's claim that tails do not matter there. That a
+  long lower tail pulls the limit down is a guess from that one world.
 
 **5. Thin grids** (stages 7 to 10). There stage 10 registered the rate on its own:
 

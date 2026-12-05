@@ -24,6 +24,8 @@ This is the draft, kept up to date so that it is ready when he wants it.
   its curvature read from normal weights.
 - Expanded 2026-12-04 after stages 12 to 14: integer weights through W + U, the tails at
   s = 0, and a cubic term above s = 2 (with its failure at p = 1).
+- Corrected and expanded 2026-12-05 after an independent review and stage 15: the formula's
+  scope near s = 0, and one far-tail measure tried.
 
 The literature search suggests Timo Seppäläinen, Firas Rassoul-Agha or James Martin for the
 percolation side and Ward Whitt for the queueing side ([literature.md](literature.md)).
@@ -275,7 +277,11 @@ Three further tests, each fixed in advance, refine this:
   which read 0.007 and 0.011 above it.
 
 What remains at p = 1 is a tail effect: at fixed skewness, heavier far tails give a larger r,
-at s = 0 and above s = 2 alike. I have no measure of the tail that captures it.
+at s = 0 and above s = 2 alike. One measure, the excess of E[max of 1,024 standardised
+weights] over the gamma law's, scaled by (s − 1.33)^2, got the direction right on six new laws
+in a test fixed in advance. It did not get the sizes. It undercounted t(5) by 0.008 and
+overcounted a lognormal, and an asymmetric Laplace law at s = 1.28 read 0.0045 low where it
+predicted nothing. I have no measure of the tail that captures it.
 
 **Method, briefly.** G(N, N) for N from 100 to 4,800, at least 100 independent grids at
 each N; the limit is the intercept of a weighted least-squares fit of the mean of G(N, N)/N

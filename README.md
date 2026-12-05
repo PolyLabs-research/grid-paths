@@ -92,7 +92,12 @@ kind it is an open problem, and has been for decades.
    as the skewness grows (failed). Above skewness 2 one cubic term carries the limit off the
    square (four of four), but not on it, where kinds with heavier tails than gamma's read
    higher (two failures). Read after the verdicts (exploratory): on the square, at a given
-   skewness, heavier far tails read higher, and no measure tried captures it yet.
+   skewness, heavier far tails read higher.
+11. **No single measure of the tails, on the square** (registered, 5 of 8; stage 15). The
+   expected largest of 1,024 numbers, scaled by (s − 1.33)², got the direction right at both
+   ends but not the sizes. It failed for Student's t (5) and in the middle for an asymmetric
+   Laplace, whose long lower tail read 0.0045 low. The tails on the square remain an open
+   edge; see docs/law.md.
 
 **What failed**, among others (each is in its write-up and in the findings table):
 a law for the gamma family that was supposed to reach the bell curve (stage 1); "every kind
@@ -100,7 +105,8 @@ of no skew reads as the bell curve does" (stage 2b); a single-power form for the
 (stage 3b); the closed form at one of four values (stage 5b); "rounding raises kinds with a
 falling hazard" (stage 6, 0 of 2); one shared thin-grid constant at 1 by 128 (stage 7);
 the tail rule for Student's t and a fast fade of the tail term (stage 13); the cubic on the
-square for kinds with heavier tails than gamma's (stage 14).
+square for kinds with heavier tails than gamma's (stage 14); one far-tail measure for Student's
+t (5), the asymmetric Laplace and the lognormal's control (stage 15).
 
 **How sure.** A *registered* finding was predicted, with a pass mark, before the data that
 tests it existed, and the prediction and the data are in this repository with a chain of
@@ -163,6 +169,9 @@ lists every finding with its status.
 | One cubic term above skewness 2: e(2 − s)³ added inside the bracket with b(p) lowered by 2e, keeping the bell curve at s = 0 (a net shift of v(p)·e·s(2 − s)²), e = 0.00191 fitted once on 64 worlds: off the square, lognormal (1 by 2), Lomax (1 by 4), gamma (1 by 8), eased exponential (1 by 16) within 0.0021 | **registered, held** (4 of 4 off the square, with the control) | [docs/stage-14.md](docs/stage-14.md) | `studies/above-two` |
 | The same cubic on the square for Weibull 0.75 (0.0073 above it) and the mixed exponential (0.2, 3) (0.0107 above) | **registered, failed** (2 of 2 on the square) | [docs/stage-14.md](docs/stage-14.md) | `studies/above-two` |
 | On the square, at a given skewness, kinds with heavier far tails than gamma's read higher, at skewness 0 and above 2 alike; neither the first-order score nor the kurtosis measures it | **exploratory** (after the verdicts) | [docs/stage-14.md](docs/stage-14.md) | `studies/above-two/after.py` |
+| On the square, limit = cubic + 0.0053 (s − 1.33)² × the excess of the expected largest of 1,024 levelled numbers over the gamma kind's: generalized normal 8, Weibull 0.7, beta (1, 2) and lognormal 0.75 within the bound; the cubic alone misses Student's t (5) | **registered, held** (5 of 8) | [docs/stage-15.md](docs/stage-15.md) | `studies/tail-measure` |
+| The same for Student's t (5) (0.0082 above it) and the asymmetric Laplace at skewness 1.28 (0.0045 below); that the cubic alone misses the lognormal (only 1.6 errors) | **registered, failed** (3 of 8) | [docs/stage-15.md](docs/stage-15.md) | `studies/tail-measure` |
+| A long lower tail may pull the limit down in the middle (the asymmetric Laplace, one world) | **exploratory** (after the verdict) | [docs/stage-15.md](docs/stage-15.md) | `studies/tail-measure/after.py` |
 | Most of the sharper limit's gain is in weighting each grid size by its own error (0.007 to 0.0029), not in holding the power (to 0.0018) | **exploratory** (twelve solved worlds on record) | [docs/errors.md](docs/errors.md) | |
 | Nothing in the literature states, proves or refutes the hazard rule; no sweep across kinds has been published for this world | **a reading** (a search by an agent; papers not read by me) | [docs/literature.md](docs/literature.md) | |
 | The best path's numbers are a 2021 theorem (Martin, Sly and Zhang); the first-order argument is proved for the sister problem (Bates); nothing found states the formula, the direction factor or the bound for this world | **a reading** (a second search by an agent; the two statements then fetched and checked, the proofs not read) | [docs/literature.md](docs/literature.md) | |
@@ -178,7 +187,7 @@ Status is one of: **registered, held** (n of m predictions) · **registered, fai
   and against what is known of the solved kinds
 - `docs/plan.md`: the plan and its stages
 - `docs/decisions.md`: the decisions log (D1, D2, ...)
-- `docs/stage-0.md` to `docs/stage-14.md`, `docs/errors.md`, `docs/literature.md`: the write-ups
+- `docs/stage-0.md` to `docs/stage-15.md`, `docs/errors.md`, `docs/literature.md`: the write-ups
 - `docs/report.md`: the whole project in one account
 - `docs/law.md`: the law as it stands; `docs/review-2026-12-05.md`: an independent review of stages 11 to 14 and what it corrected
 - `docs/note-draft.md`: a note to a specialist, kept up to date and not sent (on hold, D5)

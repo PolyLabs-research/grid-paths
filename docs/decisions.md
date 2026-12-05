@@ -635,3 +635,39 @@ written in this log were wrong or went too far:
 
 Every verdict stands. The corrected texts are in the stage write-ups, the report, the README
 and docs/law.md, each marked.
+
+*What came of it* (2026-12-05).
+- (d) is [law.md](law.md) and [review-2026-12-05.md](review-2026-12-05.md). The reviewer found
+  five substantive errors in the write-ups of stages 11 to 14, all now corrected; every
+  verdict stands.
+- (b) is [stage-15.md](stage-15.md), `studies/tail-measure`, **5 of 8 held, 3 failed**. One
+  measure of the upper far tail, the largest of 1,024 numbers scaled by (s − 1.33)², got the
+  direction of the tails' effect right at both ends. Its sizes were wrong by kind: Student's
+  t (5) read 0.008 higher than it said (failed), and the lognormal kept only a third of its
+  term (its control failed). In the middle, the asymmetric Laplace, with a long lower tail,
+  read 0.0045 low where the form said the tails do not matter (failed). That the lower tail
+  matters is a guess from that one world.
+
+**D15. After stage 15** (2026-12-05). Off the square, and for kinds with tails like gamma's,
+the law of docs/law.md stands. On the square the tails matter at every skewness tried. Three
+registered attempts to measure that have each failed in part: the first-order score (stage
+13), the cubic (stage 14) and the largest of 1,024 (stage 15). The kinds on record mix two
+things a design could pull apart: how far the upper tail reaches and how far the lower one
+does. None of the ways on costs money.
+
+(a) *The note*, now with the tails on the square as an open edge. His to send.
+(b) *Pull the two tails apart by design* (exploratory first). Measure a few square worlds in
+two families that move one tail at a time:
+- the asymmetric Laplace across kappa, whose lower tail lengthens as its skewness falls;
+- the gamma kind with its lower end pushed down, or a mirrored kind, whose upper tail is
+  fixed.
+About two hours of runs on open streams, then a hypothesis registered on fresh ones if a
+pattern shows.
+(c) *Where the tail effect changes sign* between the square and thin grids (D14 (c)). A look
+on record first.
+(d) *Stop here.* Update docs/law.md and the note with the tails as an open edge.
+
+I recommend (b), or (d) if he would rather close. The record's kinds cannot separate the
+upper and lower tails, and three fits to them have each overreached. Designed data, looked at
+before anything is registered, is the honest next step. Fitting a fourth form to the same
+worlds is not.
