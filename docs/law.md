@@ -5,6 +5,13 @@ now says a world's limit is, with the kind of support each part has, its scope a
 misses. Every number here is in a stage write-up, a ledger or a record. Nothing in it is
 proved, except where it says so.
 
+*Corrected 2026-12-05, after an independent review (docs/review-2026-12-05.md):*
+- the parabola's tested range and its scope near skewness 0;
+- how scatter is stated;
+- the reference the tail term is measured against for skewed kinds;
+- where 1/72 comes from;
+- how coarse whole-number kinds miss.
+
 ## The words
 
 - A *kind* is the distribution the grid's numbers are drawn from. Its numbers are *levelled*
@@ -33,9 +40,11 @@ published theorem (stage 4).
   (stage 4, registered, 14 of 14 for the formula it comes from).
 - b(p) is fixed so that the curve passes through the bell curve at s = 0:
   b(p) = ((2 − L_bell(p)) / v(p) − 1/6 − 8e) / 4.
-- With e = 0 this is **stage 11's parabola**. Registered for skewness 0 to 2: six fresh worlds,
-  square to 1 by 22.6, within 0.004 (8 of 8 held). Close, not exact: the raw scatter was
-  2.3 times the errors.
+- With e = 0 this is **stage 11's parabola**. It was stated for skewness 0 to 2 and registered
+  on six fresh worlds of skewness 0.25 to 1.25, from the square to 1 by 22.6. All six
+  landed within 0.004 (8 of 8 held). It is close, not exact: a raw chi-square of 2.3 per
+  world, a scatter about 1.5 times the errors. It holds for kinds whose tails are like the
+  gamma family's. Near skewness 0 on the square, kinds with other tails sit off it (point 4).
 - e = 0.00191 ± 0.00011 is **stage 14's cubic term**, fitted once on 64 worlds on record. It
   was registered above skewness 2: four of four held off the square, from 1 by 2 to 1 by 16,
   and both worlds on the square failed (point 4). Below 2 it is a fit only, never registered,
@@ -49,7 +58,8 @@ jittered partner W + U (U uniform on (0, 1), independent of W):
 
 with k3 the kind's third cumulant. This holds for kinds whose spread is at least 0.65 of a
 step, an edge set after looking. Six fresh worlds landed within 0.0034, where the kind's own
-skewness misses by up to 0.028. The raw scatter was 3.4 times the errors. The registered test
+skewness misses by up to 0.028. The raw chi-square was 3.4 per world, a scatter about 1.85
+times the errors. The registered test
 used e = 0. Read afterwards, the six sit slightly nearer the cubic: a chi-square of 16.3
 against 20.6 over six (exploratory).
 
@@ -60,8 +70,11 @@ skewness. On the square that is not enough:
   (`gridpaths.firstorder.score`). Registered: it placed beta (2, 2) and the generalized normal
   of shape 4 within 0.001. It **failed** for Student's t (6), whose tails thin as a power and
   which reads 0.006 higher.
-- For s above 0 the same term fades gradually: about 0.8 of it near s = 0.1 to 0.2, 0.5 at
-  0.3, near 0 by 1 (exploratory, after a registered claim of a fast fade **failed**).
+- For s above 0 the term is measured against the gamma kind of the same skewness, not the
+  bell curve: 0.235 × (F1 − F1 of that gamma kind). It fades gradually: about 0.8 of it
+  near s = 0.1 to 0.2, 0.5 at 0.3, near 0 by 1. That is exploratory, read after a registered
+  claim of a fast fade **failed**. Kinds near s = 0.2 with such tails sit up to 0.0125 off
+  point 2.
 - Above s = 2, kinds whose far tail is heavier than the gamma kind's read above point 2 on the
   square, by up to 0.011 (Weibull 0.75 and the mixed exponential (0.2, 3) **failed** by 3.9
   and 4.7 errors). There the score's excess goes the wrong way (exploratory).
@@ -73,8 +86,9 @@ skewness. On the square that is not enough:
     2 − limit  ≈  v(p) [ (2 − s)/12 + 0.0144 (2 − s)² ],
 
 fitted on gamma kinds of skewness 0 to 3 and tested on Weibull kinds at 0.4 to 2.75 (5 of 5
-held). Point 2's parabola gives nearly the same: its curvature there is about 1/72, within one
-error of 0.0144. The tails' effect is small on thin grids and goes the other way: heavy tails
+held). Point 2's parabola gives nearly the same. Its curvature on thin grids, from stage 7's
+thin rate for kinds of no skew (0.2216), is 0.0137, about 1/72, within one error of 0.0144.
+The table below stops at 1 by 32, where it is 0.0164 ± 0.0010. The tails' effect is small on thin grids and goes the other way: heavy tails
 read about 7% further from 2 (stage 8, registered, 5 of 5).
 
 ## The bell curve's limit, and the curvature in each direction
@@ -101,9 +115,11 @@ e = 0 (the parabola) and with e = 0.00191 (the cubic).
 - **Measured from skewness 0 to 3.6.** Below 0 the only continuous kind on record, beta (5, 2)
   at s = −0.6, reads 0.017 below the parabola carried there. Nothing claims that range.
 - **Coarse whole-number kinds**, with a spread under about 0.6 of a step (coins, geometric
-  q ≤ 0.2, Poisson 0.15), are not covered. They read above their partners, and the fair coin
-  reads 0.10 below the bell curve. The p = 0.8 coin is the known flat edge.
-- **Power tails and heavy far tails on the square** (point 4).
+  q ≤ 0.2, Poisson 0.15), are not covered. The right-skewed ones read above their partners,
+  by 5.6 to 48 errors. The coins read below: the fair coin 0.10 below the bell curve, and
+  the p = 0.8 coin (skewed left) is the known flat edge.
+- **Tails unlike the gamma family's, on the square** (point 4): near skewness 0 for any such
+  tails, above 2.5 for heavier ones, and power tails at 0.
 - **Precision.** Each part is good to about 0.003 in the limit where it holds. None is shown
   exact: every registered test of a formula here found scatter above the errors.
 

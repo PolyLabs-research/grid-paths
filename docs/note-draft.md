@@ -237,7 +237,7 @@ of that skewness join them. Across skewness s from 0 to 3 the constant is descri
 weights, it predicted Weibull weights at four skewnesses in a test fixed in advance.
 
 The same form seems to hold in every direction, with a curvature that depends on p alone.
-For continuous weights of skewness s in [0, 2],
+For continuous weights of skewness s in [0, 2] whose tails resemble the gamma family's,
 
     r(p)  =  2 - v(p) [ (2 - s)/12 + b(p) (2 - s)^2 ],
 
@@ -254,8 +254,9 @@ advance it predicted six new cases within 0.004:
 
 The first-order line alone, and the p = 1 curvature used at p = 1/16, both failed there. The
 scatter is somewhat above the errors, so I would call it close, not exact. It does not hold
-at s = 0 for p = 1, where the tails matter (above). Above s = 2 it underestimates r, by up to
-0.013 at p = 1 and less for thin rectangles (observed).
+at or near s = 0 for p = 1, where the tails matter (above, and below). Above s = 2.5 it
+underestimates r, by up to 0.014 at p = 1 and less for thin rectangles; between 2 and 2.4 it
+is about right (observed).
 
 Three further tests, each fixed in advance, refine this:
 

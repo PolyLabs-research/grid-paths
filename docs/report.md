@@ -1,7 +1,8 @@
 # What decides the limit of a best-path world? A report on the grid-paths project
 
 Written 2026-12-01, at the end of stage 7, and brought up to date after each stage since
-(last on 2026-12-04, after stage 14). This is one account of the whole project for a
+(last on 2026-12-05, after stage 14 and an independent review of stages 11 to 14, whose
+corrections are listed in docs/review-2026-12-05.md). This is one account of the whole project for a
 reader who was not there. The stage write-ups in `docs/` hold the detail, and every number
 here is in one of them, in a ledger or in a record. Where a statement is a registered result,
 an exploratory reading, a proof or a guess, it says so.
@@ -44,18 +45,22 @@ it found:
    the grid's proportion times a rate set by the skewness s: (2 − s)/12 + 0.0144 (2 − s)²,
    from s = 0 (about 0.22; 0.24 for heavy tails) through 0 at s = 2 to negative beyond.
    Fitted on one family, it predicted another.
-6. **One hypothesis for every direction.** For continuous kinds of skewness s from 0 to 2,
+6. **One hypothesis for every direction.** For continuous kinds whose tails are like the
+   gamma family's,
    limit = 2 − v(p)[(2 − s)/12 + b(p)(2 − s)²]. Here v(p) is the direction factor and b(p)
    a curvature read off the bell curve in the same direction. Nothing is fitted to the kind.
-   It predicted six fresh worlds, from the square to 1 by 22.6, within 0.004. It is close
-   (to about 0.003), not shown exact, and above skewness 2 it runs low on the square.
+   It predicted six fresh worlds of skewness 0.25 to 1.25, from the square to 1 by 22.6,
+   within 0.004. It is close (to about 0.003) and not shown exact. Above skewness 2.5 it runs
+   low on the square, and near skewness 0 kinds with tails unlike gamma's sit off it (item 8).
 7. **Whole-number kinds through their jittered partners.** A whole-number kind plus an
    independent uniform number rounds back down to itself; the formula at that partner's
    skewness predicted six fresh whole-number worlds within 0.0034.
 8. **The edges.** Above skewness 2 one cubic term carries the limit off the square. On the
-   square the tails still matter: at a given skewness, heavier far tails read higher. At
-   skewness 0 the first-order formula measures this for light tails, not for power tails, and
-   above 2 no measure tried does. Three of the predictions made about these edges failed.
+   square the tails still matter. At skewness 0 the first-order formula measures this for
+   the light tails tested, not for power tails. Five of the thirteen predictions made about
+   these edges failed: three in stage 13 and two in stage 14. Read after the verdicts
+   (exploratory), the failures share one pattern on the square: at a given skewness, heavier
+   far tails read higher, and above 2 no measure tried captures it.
 
 None of the formulas is proved; each rests on a step that is named below. No specialist has
 reviewed the work.
@@ -387,8 +392,11 @@ this: for a continuous kind of skewness s between 0 and 2, in any direction p,
 The straight term is stage 4's first-order theory, exact at s = 2. The curvature b(p) depends
 on the direction alone and is read off the bell curve's limit at the same proportion. It is
 0.0233 on the square, 0.0173 at 1 by 16, and about 1/72 on thin grids. There the formula
-becomes (2 − s)(8 − s)/72, which is stage 10's form. On the record it placed 37 in-scope
-worlds within 2.6 errors with nothing fitted to them (exploratory). Registered on six
+becomes (2 − s)(8 − s)/72, which is stage 10's form. On the record before the run it
+placed 33 in-scope worlds at a chi-square of 1.82 per world, with nothing fitted to them
+(exploratory). Its largest miss was gamma of shape 13.4 at +4.0 errors. *Corrected
+2026-12-05:* the look had reported 37 worlds within 2.6 errors at 1.53 per world, from code
+never committed and apparently missing the six square gamma worlds of stage 4b. Registered on six
 worlds never measured, it held 8 of 8. Each world landed within 0.004 of the formula:
 
 - lognormal and a bounded beta on the square;
@@ -400,10 +408,12 @@ worlds never measured, it held 8 of 8. Each world landed within 0.004 of the for
 On the widened errors registered for the test, that is 0.4 to 2.0 errors. The first-order
 line alone missed by 14.8 errors, and the square's curvature at 1 by 16 missed by 4.5, so
 the curvature does depend on the direction (**registered, held**). On raw errors the six
-scatter 2.3 per world, so the formula is close, to about 0.003, and not shown exact. After
-the verdict (**exploratory**), every continuous world on record above skewness 2 sits above
-the formula, by up to 0.013 on the square and less on thin grids. So the stated scope is a
-real edge.
+give a chi-square of 2.3 per world, so the formula is close, to about 0.003, and not shown
+exact. After the verdict (**exploratory**), 22 of the 25 continuous worlds on record above
+skewness 2 sit above the formula. Above 2.5 all 16 do, by up to 0.014 on the square and less
+on thin grids, while between 2 and 2.4 they straddle it. So the stated scope is a real edge.
+*Corrected 2026-12-05:* this first said "every" world above 2. Stage 13 later showed the
+scope is also narrower near skewness 0, for kinds whose tails are unlike gamma's.
 
 ### 3.11 Whole-number kinds through their jittered partners (stage 12)
 
@@ -412,7 +422,8 @@ of W. Stage 6 found rounding hardly moves the limit, so W should read as W + U. 
 k3 / (variance + 1/12)^(3/2), since U adds 1/12 to the variance and nothing to the third
 cumulant. On the record (exploratory), the partner placed the twelve whole-number worlds of
 spread 0.78 or more within 2.5 errors, and stage 6's rounded Weibull worlds within 1.5. It
-failed for coarser kinds (spread 0.56 or less), which read above it. Registered for spreads of
+failed for coarser kinds (spread 0.56 or less): the right-skewed ones read above it and the
+coins far below. Registered for spreads of
 at least 0.65 (a scope set after looking), it held 8 of 8. Six fresh Poisson and negative
 binomial worlds, from the square to 1 by 16, landed within 0.0034 of their partners. Their own
 skewness missed Poisson 0.7 and 0.5 by 0.021 and 0.028 (the controls, **held**). On raw errors
@@ -430,9 +441,12 @@ that the term fades fast as the skewness grows. That **failed**: at skewness 0.2
 asymmetric Laplace kept 0.87 of the term and beta (1, 1.3) 0.51, against a bound of 0.5. Read
 after the verdict, the term fades gradually, being near 0 by skewness 1.
 
-**Above skewness 2** one cubic term, e (2 − s)³ times the direction factor with
-e = 0.00191 fitted once on 64 worlds, took the record's chi-square from 383 to 84
-(exploratory). Registered on six fresh worlds, it held for all four off the square (1 by 2 to
+**Above skewness 2** one cubic term was added, keeping the curve through the bell curve at
+s = 0. That gives limit = 2 − v(p)[(2 − s)/12 + b(p)(2 − s)² + e(2 − s)³] with
+b(p) = ((2 − L_bell(p))/v(p) − 1/6 − 8e)/4, so its net shift from the parabola is
+v(p)·e·s(2 − s)². With e = 0.00191 fitted once on 64 worlds, it took the record's
+chi-square from 383 to 84 (exploratory). *Corrected 2026-12-05:* this first gave the term
+as "e (2 − s)³ times the direction factor", leaving out the change to b(p). Registered on six fresh worlds, it held for all four off the square (1 by 2 to
 1 by 16) and failed for both on the square. There Weibull 0.75 read 0.0073 above it and the
 mixed exponential (0.2, 3) 0.0107 above (**failed**, 3.9 and 4.7 errors). The parabola misses the
 latter by far more (the control, **held**).

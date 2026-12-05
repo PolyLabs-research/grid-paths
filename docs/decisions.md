@@ -616,3 +616,22 @@ this afternoon failed in part. Before building on them, an independent check of 
 claimed is worth more than one more fit. (b) is the research step with the most to settle.
 
 *Chosen:* (2026-12-05) "Go for it": (d), then (b). The note stays on hold.
+
+*Corrections from the review* (2026-12-05). An independent reviewer checked stages 11 to 14,
+the law statement and the report against the record (docs/review-2026-12-05.md). Five things
+written in this log were wrong or went too far:
+
+- D12: the look "places 37 worlds in scope within 2.6 errors" at 1.53 per world. The record
+  gives 33 worlds at 1.82 per world, with gamma of shape 13.4 at +4.0 errors. The code behind
+  37 was never committed.
+- D12's outcome: "The run took 36 minutes"; it was 35.
+- D12's outcome: "the worlds on record above skewness 2 all sit above it". 22 of 25 do; all 16
+  above 2.5 do.
+- D13: the parabola's scope "0 to 2" was too wide. Stage 13 found kinds at skewness 0.12 to
+  0.22 with tails unlike gamma's up to 0.0125 off it.
+- D14: "One formula now carries continuous kinds of any skewness off the square." Off the
+  square only the parabola was registered below skewness 2 (four worlds, 0.25 to 1.25).
+  Nothing was measured off the square below 0 or above 3.4.
+
+Every verdict stands. The corrected texts are in the stage write-ups, the report, the README
+and docs/law.md, each marked.

@@ -4,6 +4,15 @@ Written 2026-12-04. Study: `studies/parabola`. Status: **registered, 8 of 8 pred
 held.** This is D12: "I dont think we should ask why it fits, i think we should propose a
 hypothesis".
 
+*Corrected 2026-12-05, after an independent review (docs/review-2026-12-05.md).* Four
+corrections are marked below:
+- the look's count and chi-square;
+- the scope near skewness 0, which stage 13 contradicted;
+- the reading above skewness 2;
+- the run's length (35 minutes, not 36).
+
+The verdict is unchanged.
+
 ## In short
 
 - **The hypothesis.** For a continuous kind of number with skewness s between 0 and 2, on a
@@ -21,10 +30,14 @@ hypothesis".
   a gamma at 1 by 16 and a half-normal at 1 by 22.6. All six landed within 0.004 of it: 0.4
   to 2.0 of the test's errors, against a bound of 3. Both controls missed as they had to,
   so the curvature is needed and it does depend on the direction.
-- **So to the precision here** the limit of a continuous kind of skewness 0 to 2 follows from
-  two things: its skewness and the bell curve's limit in the same direction.
+- **So to the precision here** the limit of a continuous kind follows from two things: its
+  skewness and the bell curve's limit in the same direction. The registered worlds had
+  skewness 0.25 to 1.25. *Corrected:* this is so for kinds whose tails are like the gamma
+  family's. Stage 13 found kinds of skewness 0.12 to 0.22 with tails unlike gamma's that sit
+  up to 0.0125 off the parabola, so "skewness 0 to 2" overstated the scope.
 - **But it is not shown to be exact.** On the test's raw errors (before the widening that was
-  registered) the six worlds scatter 2.3 times as widely as the errors alone would say.
+  registered) the six worlds give a chi-square of 2.3 per world: they scatter about 1.5
+  times as widely as the errors alone would say.
   Their signs are mixed, with no pattern by direction or skewness. It is good to about 0.003
   in the limit.
 
@@ -45,12 +58,24 @@ curve's limits on record (`studies/parabola/look.py`):
 | b(p) | 0.02325 | 0.02288 | 0.02253 | 0.02227 | 0.02125 | 0.02070 | 0.01953 | 0.01853 | 0.01733 | 0.01603 | 0.01641 |
 | ± | 0.00026 | 0.00026 | 0.00027 | 0.00032 | 0.00035 | 0.00040 | 0.00047 | 0.00057 | 0.00069 | 0.00088 | 0.00102 |
 
-Against every continuous world on record with skewness 0.17 to 2, with nothing fitted
-beyond the bell curve, the formula placed all 37 within 2.6 errors. Its chi-square was 1.53
-per world, and on the square the residuals leaned a little positive (+0.8 errors on
-average). The 37 worlds were:
+Against the continuous worlds on record with skewness 0.17 to 2, with nothing fitted beyond
+the bell curve, the look reported that the formula placed 37 worlds within 2.6 errors, with
+a chi-square of 1.53 per world.
 
-- the whole gamma family on the square;
+*Corrected 2026-12-05.* The code that made that count was never committed, and the count
+cannot be made again from the record. Read again with `gridpaths.onrecord`, the record before
+this run holds 33 such worlds at the proportions where the bell curve was read:
+- the chi-square is 1.82 per world;
+- the residuals on the square average +0.84 errors;
+- the largest miss is gamma of shape 13.4 (skewness 0.55) on the square, at +4.0 errors,
+  with gamma 3.4 at +2.8.
+
+Leaving out the six square gamma worlds of stage 4b gives 27 worlds at 1.22 per world, which
+suggests the look missed them. So "the whole gamma family on the square" was wrong. The
+registered widening, √1.53, was narrower than √1.82 would have been. That made the test
+stricter, so the verdict stands. The worlds the look named were:
+
+- the gamma family on the square (all but one within 2.8 errors; shape 13.4 at +4.0);
 - Weibull, Gumbel, half-normal, lognormal and beta (2, 5) on the square;
 - the near-exponential kinds of stage 4;
 - gamma 2 at 1 by 2.83 and 1 by 16, and gamma 8 at 1 by 16 and 1 by 32;
@@ -67,7 +92,7 @@ about 7% for heavy ones (stage 8). The hypothesis was stated without that edge.
 Six worlds, each a kind, skewness and proportion not on the record, all at proportions where
 the bell curve was read. Fresh streams 10,480 to 10,485, 200 grids at each side. The eight
 predictions were committed and pushed first (commit a11dfbe). The loop read all six worlds
-and each limit was read with the power fixed. Cost: 36 minutes at half of one core.
+and each limit was read with the power fixed. Cost: 35 minutes at half of one core.
 
 The test's error for each world combines the limit's error with the hypothesis's own error
 (from the bell curve's). It was then widened by √1.53, the look's excess scatter. The bound
@@ -99,8 +124,8 @@ bounded kind at skewness 0.3 does not.
 ## What it does and does not show
 
 **It shows** that one formula, made from the first-order theory and the bell curve's limits,
-predicted the limit of continuous kinds of skewness 0 to 2, in directions from the square to
-1 by 22.6, to within about 0.003. That includes a bounded kind and two lognormal kinds,
+predicted the limit of six continuous kinds of skewness 0.25 to 1.25, in directions from the
+square to 1 by 22.6, to within about 0.003. That includes a bounded kind and two lognormal kinds,
 whose right tails are heavier than the gamma family's. It also includes one direction
 (1 by 5.66) where no kind in scope but the bell curve had been measured. Nothing was fitted to any of the six kinds. With it, the whole picture of stages
 2b, 3, 4, 9 and 10 for such kinds is one statement: skewness and direction set the limit,
@@ -117,7 +142,8 @@ are not shown:
 - Above skewness 2: the parabola is not tested there, except on thin grids (stage 10, to
   skewness 3).
 - Whole-number kinds, which this does not cover.
-- Skewness exactly 0 on the square, where the tails decide.
+- Skewness exactly 0 on the square, where the tails decide. *Corrected:* near 0 as well.
+  Stage 13 found the tails still move the limit at skewness 0.12 to 0.22.
 
 It proves nothing.
 
@@ -126,7 +152,8 @@ It proves nothing.
 The hypothesis was stated for skewness 0 to 2. Afterwards I read the continuous worlds on
 record above 2 against it, unchanged (`studies/parabola/after.py`). This is exploratory.
 
-On the square every such world sits above the parabola, by more as the skewness grows:
+On the square the worlds above skewness 2.5 sit above the parabola, by more as the skewness
+grows:
 
 | World | Skewness | Found − formula | Errors |
 | --- | --- | --- | --- |
@@ -139,7 +166,17 @@ On the square every such world sits above the parabola, by more as the skewness 
 
 Gamma 0.354 sits above it in every direction measured in stage 3. The gap is 0.013 on the
 square, about 0.010 out to 1 by 5.66, and 0.005 at 1 by 22.6 and 1 by 32 (1.6 errors there).
-So above 2 the square's curve bends less than the parabola, as stage 2b's "levels off" said.
+*Corrected 2026-12-05.* `after.py` read only part of the record. The worlds it did not read
+are stage 4's and stage 4b's: wavy exponential −0.25, Weibull 0.9, gamma 0.85, eased
+exponential 0.4, gamma 0.6 and gamma 0.424. Across all 25 continuous worlds on record above
+skewness 2:
+- 22 sit above the parabola;
+- above 2.5, all 16 do, by 1.6 to 6.5 errors;
+- between 2 and 2.4 they straddle it: wavy exponential −0.25 at −1.6, Weibull 0.9 at 0.0 on
+  the square and −1.3 at 1 by 4, gamma 0.85 at −0.2.
+
+So above about 2.5 the square's curve bends less than the parabola, as stage 2b's "levels
+off" said.
 The gap shrinks as the grid thins. That fits stage 10, where the thin form held to skewness
 3 with its gamma point there a little high. The parabola's scope of 0 to 2 is therefore a real
 edge on the square, not just a caution.

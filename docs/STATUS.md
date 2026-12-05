@@ -141,11 +141,14 @@ hypothesis of stage 11. D13: stages 12 to 14.
   docs/stage-14.md): e = 0.00191; holds off the square (4 of 4), fails on it for kinds with
   heavier tails than gamma's (Weibull 0.75, mixed exponential (0.2, 3)).
 - **One parabola in the skewness, in every direction** (registered, 8 of 8;
-  `studies/parabola`, docs/stage-11.md): for continuous kinds of skewness s in 0 to 2,
+  `studies/parabola`, docs/stage-11.md): for continuous kinds with tails like gamma's
+  (registered worlds of skewness 0.25 to 1.25),
   limit = 2 − v(p)[(2 − s)/12 + b(p)(2 − s)²], b(p) read off the bell curve at the same
   proportion (0.0233 square, 0.0173 at 1 by 16). Six fresh worlds within 0.4 to 2.0 widened
   errors (raw scatter 2.3 per world: close, to about 0.003, not shown exact); both controls
-  missed as required. Outside it: skewness 0 on the square (tails), above 2, whole numbers.
+  missed as required. Outside it: skewness near 0 on the square for tails unlike gamma's
+  (stage 13), above 2.5 on the square, whole numbers (stage 12). Corrected 2026-12-05 after
+  the review (docs/review-2026-12-05.md): the look's 37 worlds at 1.53 are 33 at 1.82.
 - **The thin-grid rate's shape** (registered, 5 of 5; `studies/thin-rate`,
   docs/stage-10.md): (2 − s)/12 + 0.01441 (2 − s)², fitted on gamma, predicting Weibull.
 - **Kinds of one skewness meet on thin grids** (registered, 4 of 4; `studies/thin-skew`,

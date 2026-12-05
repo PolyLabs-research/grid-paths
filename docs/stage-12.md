@@ -3,6 +3,10 @@
 Written 2026-12-04. Study: `studies/whole`. Status: **registered, 8 of 8 predictions held.**
 This is D13 (d).
 
+*Corrected 2026-12-05, after an independent review (docs/review-2026-12-05.md):* how the
+coarse kinds miss, one rounded figure, and how the scatter is stated. The verdict is
+unchanged.
+
 ## In short
 
 - **The hypothesis.** Take a whole-number kind W and add to each number an independent uniform
@@ -24,8 +28,8 @@ This is D13 (d).
 - **So "whole-number kinds read low" is the ruler.** A whole-number kind reads as the
   continuous kind it is the rounding of. Its own skewness overstates that kind's. This turns
   stage 6's reading into a formula with nothing fitted.
-- **Not shown exact.** On raw errors the six scatter 3.4 times as widely as the errors
-  allow. Negative binomial (2, 0.4) is 3.1 raw errors above its partner. So the formula is
+- **Not shown exact.** On raw errors the six give a chi-square of 3.4 per world: they
+  scatter about 1.85 times as widely as the errors allow. Negative binomial (2, 0.4) is 3.1 raw errors above its partner. So the formula is
   close, to about 0.003, and not exact.
 
 ## The look (not registered)
@@ -38,11 +42,12 @@ own skewness and at its partner's:
   placed all twelve within 2.5 errors, a chi-square of 1.39 per world. Their own skewness
   missed Poisson 2 on the square by 6.1 errors and the geometric kinds by up to 16.
 - **Spread of 0.56 or less.** Geometric q = 0.1 and 0.2, Poisson 0.15, negative binomial
-  (2, 0.1) and the coins: the partner fails, by 5.6 to 48 errors. The skewed ones all read
-  above it. A fair coin reads 0.10 below the bell curve, and the p = 0.8 coin is the known
-  flat edge.
+  (2, 0.1) and the coins: the partner fails. The right-skewed ones read above it, by 5.6 to
+  48 errors. The fair coin reads far below it: 0.10 below the bell curve on the square
+  (−74 errors), and −17 and −10 errors at 1 by 16 and 1 by 32. The p = 0.8 coin, skewed to the
+  left, reads below it too (−283 errors); it is the known flat edge.
 - **Stage 6's rounded Weibull worlds** (c = 1.5, rounded down at 0.5, 1 and 1.5 spreads):
-  at spreads of 2.01, 1.02 and 0.68 steps they sit 1.5, 0.5 and 1.0 errors from their
+  at spreads of 2.01, 1.02 and 0.68 steps they sit 1.5, 0.5 and 1.1 errors from their
   partners, and 1.0, 7.2 and 12.7 from the parabola at their own skewness.
 
 ## The registered run

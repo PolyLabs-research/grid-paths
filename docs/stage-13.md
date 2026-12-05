@@ -3,6 +3,10 @@
 Written 2026-12-04. Study: `studies/tails`. Status: **registered, 3 of 6 predictions held, 3
 failed.** This is D13 (b).
 
+*Corrected 2026-12-05, after an independent review (docs/review-2026-12-05.md):* the
+rule's scope, which tails were tested fresh, one label, and the cut behind "sizable". The
+verdicts are unchanged.
+
 ## In short
 
 - **The hypothesis had two parts.** (1) On the square, a kind of no skew reads the bell
@@ -10,7 +14,7 @@ failed.** This is D13 (b).
   (the score of stage 4, gridpaths.firstorder). (2) For skewed kinds the same term fades
   fast: by skewness 0.22, less than half of it would be left.
 - **Part (1) held for the two light-tailed kinds and failed for the power-tailed one.**
-  - Beta (2, 2), bounded: 1.7308, exactly the rule's 1.7308.
+  - Beta (2, 2), bounded: 1.7308 against the rule's 1.7308 (0.04 errors apart).
   - Generalized normal of shape 4: 1.7316 against 1.7324 (0.5 errors).
   - Student's t with 6 degrees of freedom, whose tails thin as a power: 1.7584 against the
     rule's 1.7522. That is 3.6 of the test's errors over a bound of 3, so it **failed**. It
@@ -21,11 +25,12 @@ failed.** This is D13 (b).
   - the asymmetric Laplace at skewness 0.217 kept 0.87 of it;
   - beta (1, 1.3) at 0.222 kept 0.51, against a bound of 0.5, so it **failed** by a hair;
   - beta (1, 1.15) at 0.120, measured with no prediction, kept 0.72.
-- **So:** at skewness 0 the first-order score's excess places kinds whose tails thin at
-  least as fast as an exponential to within about 0.001, and it undercounts power tails. As
-  the skewness grows the term fades gradually, not abruptly. The look's reading of a fast
-  fade came from kinds with small excesses, compared against a parabola that runs a little
-  low there.
+- **So:** at skewness 0 the first-order score's excess placed the two fresh light-tailed
+  kinds (a bounded beta and exp(−w⁴)) to within about 0.001, and it undercounts power tails.
+  Kinds with exponential tails (logistic, Laplace) were in the fit, not tested fresh. After the
+  verdict (exploratory), the term seems to fade gradually as the skewness grows, not
+  abruptly. The look's reading of a fast fade came from kinds with small excesses, compared
+  against a parabola that runs a little low there.
 
 ## The look (not registered)
 
@@ -33,11 +38,13 @@ failed.** This is D13 (b).
 triangular, logistic, Laplace). Their distance from the bell curve was 0.2354 ± 0.0153 times
 their first-order score's distance from the bell curve's score: a chi-square of 3.4 over 3,
 residuals −0.1, +1.5, +1.0 and +0.1 errors. Kurtosis in the score's place failed (31.9 over
-3). Above skewness 0.17 the kinds on record with sizable excesses showed little of the term
+3). Above skewness 0.17 the kinds on record whose term is at least 0.0024 showed little of the term
 against stage 11's parabola. The shares were −0.3 (Weibull 3), 0.2 (beta (3, 4.91)), −0.3
 (beta (2, 5)) and −0.9 (half-normal). Splitting the score into lower and upper parts did not
 mend that. The look read this as a fast fade, and said that where between 0 and 0.17 it fades
-was not seen.
+was not seen. The kinds with smaller terms, which the look also printed, were left out of
+that reading: lognormal 0.31 (share +1.3), Weibull 1.5 (−1.9) and Gumbel (+0.1). Their
+shares carry errors as large as themselves.
 
 ## The registered run
 
@@ -100,9 +107,10 @@ changes sign somewhere between the square and thin grids. Where it does was not 
 
 ## What it does and does not show
 
-**It shows** that at skewness 0 on the square, kinds with light or exponential tails read the
-bell curve's limit plus 0.235 times their first-order score's excess. That held to within
-0.001 on two fresh kinds of two new families, and one of them matched to four decimals. It
+**It shows** that at skewness 0 on the square, the two fresh light-tailed kinds read the bell
+curve's limit plus 0.235 times their first-order score's excess. Those were a bounded beta
+and the generalized normal of shape 4, from two new families. That held to within 0.001, and
+the beta matched to four decimals. Kinds with exponential tails were in the fit, not tested. It
 also shows the tail term is still mostly there at skewness 0.12 to 0.22, refuting the fast
 fade the look suggested.
 
