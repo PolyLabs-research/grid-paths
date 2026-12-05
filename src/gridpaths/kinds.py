@@ -142,8 +142,10 @@ def _asymmetric_laplace(rng, size, kappa):
 
 # The two-piece kind: a fair coin chooses the upper piece (a "half-kind" of scale 1, above 0)
 # or the lower one (a half-kind of scale b, mirrored below 0). The half-kinds, by code:
-# 0 uniform on (0, 1), 1 the size of a bell-curve number, 2 an exponential number.
-HALVES = {0: "uniform", 1: "half-normal", 2: "exponential"}
+# 0 uniform on (0, 1), 1 the size of a bell-curve number, 2 an exponential number, 3 the size
+# of a Student's t number with 5 degrees of freedom (a power tail), 4 the size of a generalized
+# normal number of shape 4 (density exp(-w**4): lighter than the bell curve).
+HALVES = {0: "uniform", 1: "half-normal", 2: "exponential", 3: "half-t5", 4: "half-gennorm4"}
 
 
 def half_moment(code: int, k: int) -> float:
@@ -154,6 +156,12 @@ def half_moment(code: int, k: int) -> float:
         return 2.0 ** (k / 2.0) * math.gamma((k + 1.0) / 2.0) / math.sqrt(math.pi)
     if code == 2:
         return float(math.factorial(k))
+    if code == 3:  # finite for k below 5
+        nu = 5.0
+        return (nu ** (k / 2.0) * math.gamma((k + 1.0) / 2.0) * math.gamma((nu - k) / 2.0)
+                / (math.sqrt(math.pi) * math.gamma(nu / 2.0)))  # fmt: skip
+    if code == 4:
+        return math.gamma((k + 1.0) / 4.0) / math.gamma(0.25)
     raise ValueError(f"no half-kind {code}")
 
 
@@ -162,6 +170,10 @@ def _half(rng, size, code):
         return rng.random(size)
     if code == 1:
         return np.abs(rng.standard_normal(size))
+    if code == 3:
+        return np.abs(rng.standard_t(5.0, size))
+    if code == 4:
+        return rng.gamma(0.25, 1.0, size) ** 0.25
     return rng.exponential(1.0, size)
 
 
@@ -367,7 +379,8 @@ KINDS: dict[str, Kind] = {
         Kind(
             "two_piece",
             "a fair coin chooses an upper half-kind of scale 1 or a lower one of scale b, "
-            "mirrored below 0 (codes 0 uniform, 1 half-normal, 2 exponential): built to set "
+            "mirrored below 0 (codes 0 uniform, 1 half-normal, 2 exponential, 3 half Student's "
+            "t (5), 4 half generalized normal of shape 4): built to set "
             "the two tails apart, so that a kind and its mirror image can be compared",
             draw=_two_piece,
             mean=lambda up, low, b: two_piece_moment(up, low, b, 1),

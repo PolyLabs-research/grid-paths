@@ -148,6 +148,8 @@ NEWER = [
     ("two_piece", {"up": 2.0, "low": 0.0, "b": 4.1479}),
     ("two_piece", {"up": 1.0, "low": 2.0, "b": 0.55211}),
     ("two_piece", {"up": 2.0, "low": 2.0, "b": 0.50908}),
+    ("two_piece", {"up": 4.0, "low": 2.0, "b": 0.27402}),
+    ("two_piece", {"up": 2.0, "low": 4.0, "b": 3.64938}),
 ]
 
 
@@ -236,3 +238,23 @@ def test_a_two_piece_kind_and_its_mirror_image():
     both = kind("two_piece").levelled(np.random.default_rng(61), 1_000_000, up=2, low=2, b=1.0)
     laplace = kind("laplace").levelled(np.random.default_rng(67), 1_000_000)
     assert np.mean(both > 1.0) == pytest.approx(np.mean(laplace > 1.0), abs=0.002)
+
+
+def test_the_half_kinds_with_a_power_tail_and_a_light_one():
+    """Half-kinds 3 (Student's t (5)) and 4 (generalized normal of shape 4): their exact
+    moments and quantiles against samples. The power tail's sample kurtosis settles too slowly
+    for the moment test above, so its largest of 16 is checked instead."""
+    from gridpaths.kinds import half_moment
+
+    rng = np.random.default_rng(71)
+    t5 = np.abs(rng.standard_t(5.0, 4_000_000))
+    assert np.mean(t5) == pytest.approx(half_moment(3, 1), abs=0.003)
+    assert np.mean(t5**2) == pytest.approx(half_moment(3, 2), abs=0.01)
+    g4 = rng.gamma(0.25, 1.0, 4_000_000) ** 0.25
+    for k in (1, 2, 3, 4):
+        assert np.mean(g4**k) == pytest.approx(half_moment(4, k), rel=0.003)
+    settings = {"up": 3.0, "low": 0.0, "b": 3.7467}
+    numbers = kind("two_piece").levelled(np.random.default_rng(73), (200_000, 16), **settings)
+    assert expected_largest("two_piece", 16, **settings) == pytest.approx(
+        numbers.max(axis=1).mean(), abs=0.01
+    )

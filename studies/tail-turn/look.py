@@ -2,7 +2,7 @@
 A first look, on fresh look streams: where does the tails' effect change sign between the
 square and thin grids? Exploratory: it claims nothing.
 
-    python studies/tail-turn/look.py         measures (about 25 minutes); scratch/look.json
+    python studies/tail-turn/look.py         measures (about 25 minutes); measured.json
     python studies/tail-turn/look.py read    reads the saved numbers again
 
 **The question** (D15 (c), 2026-12-05). On the square, kinds of no skew with heavy tails read
@@ -17,7 +17,22 @@ and 1 by 16: look streams 8010 to 8014, 100 grids at each side, read with the po
 Each is set beside the bell curve at the same proportion, divided by the direction factor,
 with the record's values in the other directions.
 
-**What it showed**: see docs/stage-16.md once written.
+**What it showed** (2026-12-05). The heavy-tailed kinds' distance from the bell curve,
+divided by the direction factor:
+
+| | square | 1/2 | 1/4 | 1/8 | 1/16 | 1/64 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Laplace | +0.016 | +0.016 | +0.009 | +0.001 | −0.002 | −0.014 |
+| Student's t (5) | +0.029 | | +0.020 | | +0.003 | −0.021 |
+
+Each is about ±0.002 to ±0.004, and ±0.007 at 1 by 64. So the sign turns near 1 by 8 for
+Laplace, and between 1 by 16 and 1 by 64 for Student's t, whose effect on the square is twice
+as large. Light tails do not turn: the uniform's −0.015 on the square fades to about 0 by 1
+by 16 and stays there. A reading: the square's tail effect fades over the same range for
+every kind, about as the uniform's does (to about three quarters by 1 by 4 and a third by 1
+by 8, gone by 1 by 16). Beyond about 1 by 16 heavy tails carry a second, thin-grid effect of
+the other sign (stage 8). The bell curve at 1 by 4 and 1 by 32 was not read by the loop's own
+test (marked *), though its limit with the power fixed lies smoothly between its neighbours.
 """
 
 from __future__ import annotations
@@ -34,7 +49,7 @@ from gridpaths.firstorder import direction_factor
 from gridpaths.onrecord import worlds
 
 HERE = Path(__file__).resolve().parent
-SAVED = HERE / "scratch" / "look.json"
+SAVED = HERE / "measured.json"  # the look's measurements, committed: write-ups cite them
 LOOK_STREAM = 8010
 split = sibling(HERE.parent / "tail-split" / "look.py", "look")  # measure
 WORLDS = [  # id, kind, settings, proportion; look streams 8010 onwards in this order
@@ -74,8 +89,14 @@ def main() -> None:
         rows.append({"kind": name, "settings": settings, "proportion": proportion,
                      "limit": r["limit"], "error": r["error"], "read": True,
                      "new": True})  # fmt: skip
-    bell = {round(w["proportion"], 6): (w["limit"], w["error"])
-            for w in rows if w["kind"] == "normal" and w["read"]}  # fmt: skip
+    # the bell curve's limit read with the power fixed, in every direction; at 1 by 4 and 1 by
+    # 32 the loop's own held-out test did not pass ("not read"), marked * below
+    shape = json.loads((HERE.parent / "shape/records.jsonl").read_text().splitlines()[-1])
+    bell = {round(r["proportion"], 6): (r["limit"], r["error"], r["read"])
+            for r in shape["detail"]["n"]["rows"]}  # fmt: skip
+    for w in rows:
+        if w["kind"] == "normal" and w["read"]:
+            bell.setdefault(round(w["proportion"], 6), (w["limit"], w["error"], True))
     for kind, settings in KINDS:
         print(f"{kind} {settings or ''}: (limit - bell curve) / v, by proportion")
         for w in sorted(rows, key=lambda w: -w["proportion"]):
@@ -85,7 +106,7 @@ def main() -> None:
             v = direction_factor(w["proportion"])
             d = w["limit"] - bell[p][0]
             e = math.hypot(w["error"], bell[p][1])
-            mark = "  (new)" if w.get("new") else ""
+            mark = ("  (new)" if w.get("new") else "") + ("" if bell[p][2] else "  *")
             print(f"    1/{1 / w['proportion']:6.1f}: {d / v:+.4f} ± {e / v:.4f}{mark}")
 
 

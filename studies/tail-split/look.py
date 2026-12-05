@@ -2,7 +2,7 @@
 A first look, on fresh look streams: does the upper tail or the lower tail move the limit on
 the square? Exploratory: it claims nothing.
 
-    python studies/tail-split/look.py         measures (about 40 minutes); scratch/look.json
+    python studies/tail-split/look.py         measures (about 40 minutes); measured.json
     python studies/tail-split/look.py read    reads the saved numbers again
 
 **The question** (D15 (b), 2026-12-05). On the square, at a given skewness, the tails move
@@ -31,7 +31,30 @@ lower tail pulls the limit down.
 
 Each world: grids of side 100 to 4,800, 100 at each side, read with the power fixed.
 
-**What it showed**: see docs/stage-16.md once written.
+**What it showed** (2026-12-05).
+
+- *At skewness 0 the lower tail carries most of the effect.* Each mirrored pair split the
+  way the lower tail predicts, not the upper:
+  - exponential above and uniform below read −0.0112, and its mirror +0.0025;
+  - half-normal above and exponential below read +0.0135, and its mirror +0.0026;
+  - half-normal above and uniform below read −0.0124, and its mirror −0.0059.
+
+  Calibrated on the nine symmetric kinds, "only the upper tail" leaves a chi-square of 446
+  over the six, and "only the lower tail" 21.6. Fitted freely, the six give 0.0019 × upper
+  reach + 0.0092 × lower reach (6.1 over 6).
+- *Over all fifteen worlds of skewness 0 on the square*, the reach of the largest and
+  smallest of 4,096 numbers fits best: 0.0010 × upper + 0.0064 × lower, chi-square 25.4, the
+  worst triangular at +3.2. The reaches of 256, 1,024 and 16,384 give 87.2, 36.7 and 47.0. A
+  longer lower tail reads higher: with the spread held at 1, rare low numbers that a best path
+  can step round take up spread that the rest would otherwise have.
+- *At skewness 1.3 the sign is the other way.* The three kinds with the same exponential
+  upper half read −0.0022 (uniform below), −0.0028 (half-normal) and −0.0087 (exponential)
+  against the cubic. The longer the lower tail, the lower they read, as the asymmetric Laplace
+  did in stage 15. So the lower tail's effect changes sign between skewness 0 and 1.3, or the
+  reach is the wrong measure of it there.
+
+All of this was read after the data. Worth registering: the lower-tail rule at skewness 0, on
+fresh kinds whose two tails differ.
 """
 
 from __future__ import annotations
@@ -53,7 +76,7 @@ from gridpaths.properties import expected_largest, skewness
 from gridpaths.world import reading
 
 HERE = Path(__file__).resolve().parent
-SAVED = HERE / "scratch" / "look.json"
+SAVED = HERE / "measured.json"  # the look's measurements, committed: write-ups cite them
 SIDES = tuple(FIT_AT) + tuple(HELDOUT_POOL)
 GRIDS = 100
 LOOK_STREAM = 8001
@@ -136,6 +159,29 @@ def symmetric_rows() -> list[dict]:
     return out
 
 
+def zero_rows() -> list[tuple[str, dict, float, float]]:
+    """The fifteen worlds of skewness 0 on the square: kind, settings, limit, error."""
+    out = json.loads(SAVED.read_text())
+    rows = [(w["kind"], w["settings"], w["limit"], w["error"]) for w in symmetric_rows()]
+    rows += [(name, settings, out[wid]["limit"], out[wid]["error"])
+             for wid, name, settings, _ in WORLDS if not wid.startswith("m_")]  # fmt: skip
+    return rows
+
+
+def fit_zero(n: int = 4096):
+    """limit - bell = a x upper reach + c x lower reach over the fifteen worlds: ((a, c), their
+    covariance, chi-square, degrees of freedom)."""
+    bell, bell_error = above.cubic(0.0, 1.0)
+    rows = zero_rows()
+    y = np.array([r[2] - bell for r in rows])
+    e = np.hypot([r[3] for r in rows], bell_error)
+    X = np.array([reach(r[0], r[1], n) for r in rows])
+    A = X / e[:, None]
+    cov = np.linalg.inv(A.T @ A)
+    coef = cov @ A.T @ (y / e)
+    return coef, cov, float(np.sum(((y - X @ coef) / e) ** 2)), len(rows) - 2
+
+
 def main() -> None:
     if sys.argv[1:] != ["read"]:
         out = {}
@@ -177,6 +223,20 @@ def main() -> None:
     for label, c in (("upper only", (alpha, 0.0)), ("lower only", (0.0, alpha))):
         chi = np.sum(((Y - X @ np.array(c)) / E) ** 2)
         print(f"  {label}, calibrated on the symmetric kinds: chi-square {chi:.1f} over 6")
+    # all fifteen worlds of skewness 0 on the square: the symmetric ones and the six
+    zero = [(w["kind"], w["settings"], w["limit"], w["error"]) for w in sym]
+    zero += [(name, settings, out[wid]["limit"], out[wid]["error"])
+             for wid, name, settings, _ in WORLDS if not wid.startswith("m_")]  # fmt: skip
+    y = np.array([z[2] - bell for z in zero])
+    e = np.hypot([z[3] for z in zero], above.cubic(0.0, 1.0)[1])
+    for n in (256, 1024, 4096, 16384):
+        X = np.array([reach(z[0], z[1], n) for z in zero])
+        c, *_ = np.linalg.lstsq(X / e[:, None], y / e, rcond=None)
+        res = (y - X @ c) / e
+        worst = max(range(len(res)), key=lambda i: abs(res[i]))
+        print(f"all {len(zero)} at skewness 0, reach of {n}: {c[0]:+.4f} x upper + {c[1]:+.4f} x "
+              f"lower, chi-square {np.sum(res**2):.1f}; worst {zero[worst][0]} "
+              f"{res[worst]:+.1f}")  # fmt: skip
 
 
 if __name__ == "__main__":

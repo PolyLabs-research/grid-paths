@@ -178,6 +178,10 @@ def _two_piece(up: float, low: float, b: float):
             return 1.0 - tail
         if code == 1:
             return stats.norm.isf(tail / 2.0)
+        if code == 3:
+            return stats.t.isf(tail / 2.0, 5.0)
+        if code == 4:
+            return stats.gennorm.isf(tail / 2.0, 4.0)
         return -np.log(tail)
 
     def q(e):
