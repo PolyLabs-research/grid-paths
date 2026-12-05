@@ -614,3 +614,5 @@ the materials and not my conclusions. Half an hour of writing, plus the review.
 I recommend (d), then (b). Four hypotheses went on record today, and two of the three tested
 this afternoon failed in part. Before building on them, an independent check of what is
 claimed is worth more than one more fit. (b) is the research step with the most to settle.
+
+*Chosen:* (2026-12-05) "Go for it": (d), then (b). The note stays on hold.

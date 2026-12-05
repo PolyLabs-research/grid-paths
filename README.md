@@ -22,7 +22,8 @@ Started 2026-11-29. The work follows a fixed loop (`CLAUDE.md`): a first look th
 nothing, predictions written to a ledger before the data that tests them is read, one run,
 and a verdict by a rule fixed beforehand. `lab verify` checks the order.
 
-**Picking this up?** [docs/STATUS.md](docs/STATUS.md) says where things stand.
+**Picking this up?** [docs/STATUS.md](docs/STATUS.md) says where things stand, and
+[docs/law.md](docs/law.md) states the law as it now stands.
 
 ## In brief
 

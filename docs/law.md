@@ -1,0 +1,115 @@
+# The law as it stands
+
+Written 2026-12-05, after stage 14, for D14 (d). This is one statement of what the project
+now says a world's limit is, with the kind of support each part has, its scope and its known
+misses. Every number here is in a stage write-up, a ledger or a record. Nothing in it is
+proved, except where it says so.
+
+## The words
+
+- A *kind* is the distribution the grid's numbers are drawn from. Its numbers are *levelled*
+  (average 0, spread 1) before anything is measured.
+- The *limit* is the levelled best total over the square root of the grid's area, on an
+  endless grid. It is 2 for exponential and geometric numbers in every direction.
+- *p* is the grid's proportion, rows over columns, at most 1. The square is p = 1.
+- *v(p) = 4√p / (1 + √p)²* is the direction factor: 1 on the square, going to 0 as √p on
+  thin grids.
+- *s* is the skewness of the kind: the average cube of its levelled numbers.
+- *L_bell(p)* is the bell curve's limit at proportion p, measured (table below).
+
+## The statement
+
+**1. Which side of 2** (stages 2 and 2b; registered, held in 53 kinds from 16 families, in
+every direction measured). A kind whose hazard rises reads below 2, one whose hazard falls
+reads above 2, and a memoryless kind reads 2. The falling side is proved for gamma kinds of
+shape 0.146 to 1, Weibull kinds of c 0.485 to 1 and Lomax kinds of alpha above 3.33, granted a
+published theorem (stage 4).
+
+**2. How far from 2, for a continuous kind** (stages 4, 11 and 14):
+
+    limit  =  2 − v(p) [ (2 − s)/12  +  b(p)(2 − s)²  +  e (2 − s)³ ].
+
+- The first term is the first-order theory near the exponential kind. It is exact at s = 2
+  (stage 4, registered, 14 of 14 for the formula it comes from).
+- b(p) is fixed so that the curve passes through the bell curve at s = 0:
+  b(p) = ((2 − L_bell(p)) / v(p) − 1/6 − 8e) / 4.
+- With e = 0 this is **stage 11's parabola**. Registered for skewness 0 to 2: six fresh worlds,
+  square to 1 by 22.6, within 0.004 (8 of 8 held). Close, not exact: the raw scatter was
+  2.3 times the errors.
+- e = 0.00191 ± 0.00011 is **stage 14's cubic term**, fitted once on 64 worlds on record. It
+  was registered above skewness 2: four of four held off the square, from 1 by 2 to 1 by 16,
+  and both worlds on the square failed (point 4). Below 2 it is a fit only, never registered,
+  though it fits the record better than the parabola there (chi-square 49.6 against 74.0 over
+  39 worlds).
+
+**3. Whole-number kinds** (stage 12; registered, 8 of 8). Use point 2 with the skewness of the
+jittered partner W + U (U uniform on (0, 1), independent of W):
+
+    s_j  =  k3 / (variance + 1/12)^(3/2),
+
+with k3 the kind's third cumulant. This holds for kinds whose spread is at least 0.65 of a
+step, an edge set after looking. Six fresh worlds landed within 0.0034, where the kind's own
+skewness misses by up to 0.028. The raw scatter was 3.4 times the errors. The registered test
+used e = 0. Read afterwards, the six sit slightly nearer the cubic: a chi-square of 16.3
+against 20.6 over six (exploratory).
+
+**4. The tails, on the square** (stages 2b, 13 and 14). Point 2 knows a kind only by its
+skewness. On the square that is not enough:
+
+- At s = 0, add 0.235 × (F1 − F1_bell), F1 being the first-order score of stage 4
+  (`gridpaths.firstorder.score`). Registered: it placed beta (2, 2) and the generalized normal
+  of shape 4 within 0.001. It **failed** for Student's t (6), whose tails thin as a power and
+  which reads 0.006 higher.
+- For s above 0 the same term fades gradually: about 0.8 of it near s = 0.1 to 0.2, 0.5 at
+  0.3, near 0 by 1 (exploratory, after a registered claim of a fast fade **failed**).
+- Above s = 2, kinds whose far tail is heavier than the gamma kind's read above point 2 on the
+  square, by up to 0.011 (Weibull 0.75 and the mixed exponential (0.2, 3) **failed** by 3.9
+  and 4.7 errors). There the score's excess goes the wrong way (exploratory).
+- So, on the square, at a given skewness, heavier far tails read higher. No measure tried
+  captures it.
+
+**5. Thin grids** (stages 7 to 10). There stage 10 registered the rate on its own:
+
+    2 − limit  ≈  v(p) [ (2 − s)/12 + 0.0144 (2 − s)² ],
+
+fitted on gamma kinds of skewness 0 to 3 and tested on Weibull kinds at 0.4 to 2.75 (5 of 5
+held). Point 2's parabola gives nearly the same: its curvature there is about 1/72, within one
+error of 0.0144. The tails' effect is small on thin grids and goes the other way: heavy tails
+read about 7% further from 2 (stage 8, registered, 5 of 5).
+
+## The bell curve's limit, and the curvature in each direction
+
+Measured (studies/bell-curve on the square; studies/shape elsewhere). b is the curvature with
+e = 0 (the parabola) and with e = 0.00191 (the cubic).
+
+| p | v(p) | L_bell(p) | b, parabola | b, cubic |
+| --- | --- | --- | --- | --- |
+| 1 | 1.0000 | 1.7404 ± 0.0011 | 0.02325 | 0.01943 |
+| 1/1.41 | 0.9925 | 1.7438 ± 0.0010 | 0.02288 | 0.01906 |
+| 1/2 | 0.9706 | 1.7508 ± 0.0010 | 0.02253 | 0.01871 |
+| 1/2.83 | 0.9354 | 1.7608 ± 0.0012 | 0.02227 | 0.01845 |
+| 1/4 | 0.8889 | 1.7763 ± 0.0012 | 0.02125 | 0.01743 |
+| 1/5.66 | 0.8335 | 1.7921 ± 0.0013 | 0.02070 | 0.01688 |
+| 1/8 | 0.7719 | 1.8111 ± 0.0015 | 0.01953 | 0.01571 |
+| 1/11.3 | 0.7066 | 1.8299 ± 0.0016 | 0.01853 | 0.01471 |
+| 1/16 | 0.6400 | 1.8490 ± 0.0018 | 0.01733 | 0.01351 |
+| 1/22.6 | 0.5741 | 1.8675 ± 0.0020 | 0.01603 | 0.01221 |
+| 1/32 | 0.5106 | 1.8814 ± 0.0021 | 0.01641 | 0.01259 |
+
+## Scope, and where it is known to miss
+
+- **Measured from skewness 0 to 3.6.** Below 0 the only continuous kind on record, beta (5, 2)
+  at s = −0.6, reads 0.017 below the parabola carried there. Nothing claims that range.
+- **Coarse whole-number kinds**, with a spread under about 0.6 of a step (coins, geometric
+  q ≤ 0.2, Poisson 0.15), are not covered. They read above their partners, and the fair coin
+  reads 0.10 below the bell curve. The p = 0.8 coin is the known flat edge.
+- **Power tails and heavy far tails on the square** (point 4).
+- **Precision.** Each part is good to about 0.003 in the limit where it holds. None is shown
+  exact: every registered test of a formula here found scatter above the errors.
+
+## What is proved, and what is not
+
+Proved here: the identity between the cells on some and on every best path in whole-number
+worlds (stage 5). Proved granted a published theorem: the lower bound, and so the falling side
+of point 1 for the families named (stage 4). Everything else is a conjecture with registered
+support, or a reading, as marked. No specialist has reviewed any of it.
