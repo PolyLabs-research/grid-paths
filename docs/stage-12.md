@@ -70,6 +70,11 @@ widened by √1.39.
 Poisson 0.7 (17.2 of the test's errors away) and 1.9501 for Poisson 0.5 at 1 by 4 (21.4 away).
 Both held.
 
+*Added 2026-12-05, after the second review:* the Poisson 0.5 world at 1 by 4, both its claim and
+its control, was predicted from the bell curve's limit at 1 by 4. The loop's own held-out test
+did not pass there in stage 3, so it did not read a limit. The limit with the power fixed lies
+smoothly between its neighbours (docs/law.md).
+
 Poisson 0.5 was the claim most likely to fail, being nearest the edge of the scope. It held
 at 1.0. The closest call was negative binomial (2, 0.4), at 2.6 against the bound of 3.
 

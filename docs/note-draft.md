@@ -286,8 +286,8 @@ predicted nothing. With two-piece laws built as mirror images of each other (sam
 skewness and kurtosis, tails swapped), it turns out that at s = 0 the effect sits mostly in
 the lower tail. r = r_N + 0.0010 U + 0.0064 L, with U and L how much further the largest and
 smallest of 4,096 standardised weights reach than the normal's, predicted six new laws within
-0.0055 in a test fixed in advance. So a longer lower tail gives a larger r. At s = 1.3 it gives
-a smaller one (observed).
+0.0056 in a test fixed in advance. So a longer lower tail gives a larger r. Away from s = 0 I
+cannot yet say which tail acts.
 
 **Method, briefly.** G(N, N) for N from 100 to 4,800, at least 100 independent grids at
 each N; the limit is the intercept of a weighted least-squares fit of the mean of G(N, N)/N

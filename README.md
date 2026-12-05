@@ -95,14 +95,16 @@ kind it is an open problem, and has been for decades.
    skewness, heavier far tails read higher.
 11. **No single measure of the tails, on the square** (registered, 5 of 8; stage 15). The
    expected largest of 1,024 numbers, scaled by (s − 1.33)², got the direction right at both
-   ends but not the sizes. It failed for Student's t (5) and in the middle for an asymmetric
-   Laplace, whose long lower tail read 0.0045 low. The tails on the square remain an open
+   ends, and the size right for Weibull 0.7 and the generalized normal 8. It failed for
+   Student's t (5), for an asymmetric Laplace in the middle (0.0045 low), and in the
+   lognormal's control (the lognormal kept only a third of its term). The tails on the square remain an open
    edge; see docs/law.md.
-12. **At skewness 0 it is the lower tail** (registered, 8 of 8; stage 16). A kind and its
-   mirror image share spread, skewness and kurtosis and swap their tails. The limit follows
+12. **At skewness 0 it is the lower tail** (registered, 8 of 8; stage 16). At skewness 0 a kind
+   and its mirror image share spread, skewness and kurtosis and swap their tails. The limit follows
    the lower one. The rule L_bell + 0.0010 × upper reach + 0.0064 × lower reach placed six
-   fresh kinds within 0.0055; "only the upper tail" missed by 8 and 12 errors. A longer lower
-   tail reads higher. At skewness 1.3 it reads lower (a look).
+   fresh kinds within 0.0056; "only the upper tail" missed by 8 and 12 errors. A longer lower
+   tail reads higher, about six times as much as a longer upper one (the upper share uncertain
+   by a third). Away from skewness 0 it is not known which tail acts.
 
 **What failed**, among others (each is in its write-up and in the findings table):
 a law for the gamma family that was supposed to reach the bell curve (stage 1); "every kind
@@ -177,9 +179,9 @@ lists every finding with its status.
 | On the square, limit = cubic + 0.0053 (s − 1.33)² × the excess of the expected largest of 1,024 levelled numbers over the gamma kind's: generalized normal 8, Weibull 0.7, beta (1, 2) and lognormal 0.75 within the bound; the cubic alone misses Student's t (5) | **registered, held** (5 of 8) | [docs/stage-15.md](docs/stage-15.md) | `studies/tail-measure` |
 | The same for Student's t (5) (0.0082 above it) and the asymmetric Laplace at skewness 1.28 (0.0045 below); that the cubic alone misses the lognormal (only 1.6 errors) | **registered, failed** (3 of 8) | [docs/stage-15.md](docs/stage-15.md) | `studies/tail-measure` |
 | A long lower tail may pull the limit down in the middle (the asymmetric Laplace, one world) | **exploratory** (after the verdict) | [docs/stage-15.md](docs/stage-15.md) | `studies/tail-measure/after.py` |
-| At skewness 0 on the square, limit = L_bell + 0.0010 × upper reach + 0.0064 × lower reach (largest and smallest of 4,096 levelled numbers against the bell curve's): six fresh two-piece kinds, from a power-tailed and a light half-kind, within 0.0055; the upper-tail-only rival misses the mirrored pair by 12 and 8 errors | **registered, held** (8 of 8); raw scatter 4.0 per world, the miss on the power tail | [docs/stage-16.md](docs/stage-16.md) | `studies/lower-tail` |
-| Mirrored pairs at skewness 0 follow the lower tail (upper only: chi-square 446 over 6; lower only: 21.6); at skewness 1.3 a longer lower tail reads lower | **exploratory** (look) | [docs/stage-16.md](docs/stage-16.md) | `studies/tail-split/look.py` |
-| Heavy tails' effect on the square turns sign towards thin grids, near 1 by 8 for Laplace and between 1 by 16 and 1 by 64 for Student's t (5); light tails fade by 1 by 16 without turning | **exploratory** (look) | [docs/stage-16.md](docs/stage-16.md) | `studies/tail-turn/look.py` |
+| At skewness 0 on the square, limit = L_bell + 0.0010 × upper reach + 0.0064 × lower reach (largest and smallest of 4,096 levelled numbers against the bell curve's): six fresh two-piece kinds, from a power-tailed and a light half-kind, within 0.0056; the upper-tail-only rival misses the mirrored pair by 12 and 8 errors | **registered, held** (8 of 8); raw scatter 4.0 per world, the largest misses (about 0.005) the mirrored pair with a power tail | [docs/stage-16.md](docs/stage-16.md) | `studies/lower-tail` |
+| Mirrored pairs at skewness 0 follow the lower tail (upper only: chi-square 446 over 6; lower only: 21.6); at skewness 1.3 three kinds read lower as their tails lengthen, a design that cannot tell which tail | **exploratory** (look) | [docs/stage-16.md](docs/stage-16.md) | `studies/tail-split/look.py` |
+| Heavy tails' effect on the square turns sign towards thin grids, somewhere between 1 by 4 (positive) and 1 by 64 (negative) for Laplace and Student's t (5); the uniform fades by 1 by 16 without turning | **exploratory** (look) | [docs/stage-16.md](docs/stage-16.md) | `studies/tail-turn/look.py` |
 | Most of the sharper limit's gain is in weighting each grid size by its own error (0.007 to 0.0029), not in holding the power (to 0.0018) | **exploratory** (twelve solved worlds on record) | [docs/errors.md](docs/errors.md) | |
 | Nothing in the literature states, proves or refutes the hazard rule; no sweep across kinds has been published for this world | **a reading** (a search by an agent; papers not read by me) | [docs/literature.md](docs/literature.md) | |
 | The best path's numbers are a 2021 theorem (Martin, Sly and Zhang); the first-order argument is proved for the sister problem (Bates); nothing found states the formula, the direction factor or the bound for this world | **a reading** (a second search by an agent; the two statements then fetched and checked, the proofs not read) | [docs/literature.md](docs/literature.md) | |

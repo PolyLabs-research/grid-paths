@@ -56,6 +56,12 @@ if __name__ == "__main__":
         print(f"  {kind:18s} {str(settings):18s} s {s:.2f} found - cubic {d['limit'] - base:+.4f}"
               f" term {term:+.4f} share {share:+.2f} raw z {z:+.1f} lower excess "
               f"{lower_excess(kind, settings):+.3f}")  # fmt: skip
+    middle = [w for w in look.rows() if 0.25 < w["skewness"] < 2.5]
+    chi = sum(((w["limit"] - look.above.cubic(w["skewness"], 1.0)[0])
+               / math.hypot(w["error"], look.above.cubic(w["skewness"], 1.0)[1])) ** 2
+              for w in middle)  # fmt: skip
+    print(f"the {len(middle)} non-gamma square worlds of skewness 0.3 to 2.4 against the cubic "
+          f"with no tail term: chi-square {chi:.1f}")  # fmt: skip
     print("the middle on record (skewness 0.6 to 2.4), against the cubic:")
     for w in sorted(look.rows(), key=lambda w: w["skewness"]):
         if not 0.55 <= w["skewness"] <= 2.4:

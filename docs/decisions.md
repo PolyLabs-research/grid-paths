@@ -710,3 +710,21 @@ it is cheap to map with the kinds now built. The review in (d) found real errors
 and it is due again after two more stages.
 
 *Chosen:* (2026-12-05) "go with b then d". The note stays on hold.
+
+*Corrections from the second review* (2026-12-05), of stages 15 and 16
+(docs/review-2026-12-05-b.md). Four things written in this log went too far:
+
+- D15: "On the square the tails matter at every skewness tried." The thirteen non-gamma
+  square worlds of skewness 0.3 to 2.4 on record read on the cubic whatever their tails
+  (chi-square 19 with no term). Only the asymmetric Laplace at 1.28 was off.
+- D15's outcome: "within 0.0055"; the largest miss was 0.00552, so within 0.0056. The heavy
+  tails' sign "turns near 1 by 8": it turns somewhere between 1 by 4 and 1 by 64. The values
+  from 1 by 8 to 1 by 32 are consistent with 0.
+- D16: "why the lower tail's sign flips by skewness 1.3". The look at 1.3 cannot tell the
+  lower tail from the upper, because the three kinds' upper reach grows with their lower one
+  after levelling. The sweep now running (D16 (b)) has the same confound. Its write-up will
+  say so, and a design that varies the upper half too is needed to settle it.
+- The Poisson 0.5 world of stage 12 rests on the bell curve at 1 by 4, which the loop did not
+  read. That was not said before.
+
+Every verdict stands.

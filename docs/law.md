@@ -63,43 +63,45 @@ times the errors. The registered test
 used e = 0. Read afterwards, the six sit slightly nearer the cubic: a chi-square of 16.3
 against 20.6 over six (exploratory).
 
-**4. The tails, on the square** (stages 2b, 13 and 14). Point 2 knows a kind only by its
-skewness. On the square that is not enough:
+**4. The tails, on the square** (stages 2b and 13 to 16). Point 2 knows a kind only by its
+skewness. On the square that is not enough. *Rewritten 2026-12-05 after a second independent
+review (docs/review-2026-12-05-b.md).* The earlier bullets had piled up and contradicted each
+other; this is one account.
 
-- At s = 0, add 0.235 × (F1 − F1_bell), F1 being the first-order score of stage 4
-  (`gridpaths.firstorder.score`). Registered: it placed beta (2, 2) and the generalized normal
-  of shape 4 within 0.001. It **failed** for Student's t (6), whose tails thin as a power and
-  which reads 0.006 higher.
-- For s above 0 the term is measured against the gamma kind of the same skewness, not the
-  bell curve: 0.235 × (F1 − F1 of that gamma kind). It fades gradually: about 0.8 of it
-  near s = 0.1 to 0.2, 0.5 at 0.3, near 0 by 1. That is exploratory, read after a registered
-  claim of a fast fade **failed**. Kinds near s = 0.2 with such tails sit up to 0.0125 off
-  point 2.
-- Above s = 2, kinds whose far tail is heavier than the gamma kind's read above point 2 on the
-  square, by up to 0.011 (Weibull 0.75 and the mixed exponential (0.2, 3) **failed** by 3.9
-  and 4.7 errors). There the score's excess goes the wrong way (exploratory).
-- So, on the square, at a given skewness, heavier far tails read higher. No measure tried
-  captures it.
-- Stage 15 registered one: 0.0053 (s − 1.33)² times the excess of the expected largest of
-  1,024 numbers over the gamma kind's. It held 5 of 8. It got the direction right at both
-  ends and the size right for Weibull and the generalized normal. It failed for Student's
-  t (5), which reads 0.008 higher, and its lognormal control failed (the lognormal kept a
-  third of the term). In the middle, the asymmetric Laplace at s = 1.28, with a long lower
-  tail, read 0.0045 low, against the form's claim that tails do not matter there. That a
-  long lower tail pulls the limit down is a guess from that one world.
-- **At s = 0 the effect is mostly the lower tail's** (stage 16; registered, 8 of 8):
+- **At s = 0** (stage 16; registered, 8 of 8):
 
       limit = L_bell + 0.0010 × (upper reach) + 0.0064 × (lower reach),
 
-  the reaches measured by the largest and smallest of 4,096 levelled numbers against the bell
-  curve's. A longer lower tail reads higher, about six times as much as a longer upper one.
-  Six fresh kinds of skewness 0 came within 0.0055 of it, and "only the upper tail" missed by
-  8 and 12 errors. Kinds with a power tail read about 0.005 below it. At s = 1.3 a longer
-  lower tail reads lower instead (a look, three worlds), so this holds at s = 0 only.
-- **From the square to thin grids** (stage 16, a look): for kinds of no skew the square's
-  tail effect fades by about 1 by 16. Heavy tails change sign on the way, near 1 by 8 for
-  Laplace and beyond 1 by 16 for Student's t (5). Light tails fade to nothing without
-  turning.
+  - The reaches are how much further the largest and smallest of 4,096 levelled numbers go
+    than the bell curve's.
+  - The tails' effect is mostly the lower tail's: a longer lower tail reads higher. The two
+    shares are 0.0010 ± 0.0003 and 0.0064 ± 0.0003.
+  - Six fresh two-piece kinds came within 0.0056 of it. The rival "only the upper tail" missed
+    by 8 and 12 errors.
+  - It is close, not exact (raw chi-square 4.0 per world), and its misses are not tied to one
+    kind of tail.
+  - It replaces stage 13's rule, bell curve plus 0.235 × the first-order score's excess. That
+    held for two light-tailed kinds and failed for Student's t (6).
+- **Just above 0, near skewness 0.1 to 0.3**, the effect is still there and fades as the
+  skewness grows. About 0.8 of stage 13's term was seen near 0.1 to 0.2 (exploratory, after
+  a registered fast fade **failed**).
+- **In the middle, skewness 0.3 to 2.4**, the 13 non-gamma square worlds on record read on point
+  2 whatever their tails (chi-square 19 with no term). Two things are known against that:
+  - the asymmetric Laplace at 1.28 read 0.0045 low (it failed stage 15's form);
+  - three two-piece kinds at 1.3 read lower as their tails lengthen (a look, one of them
+    clearly). That look cannot tell the lower tail from the upper.
+- **Above 2.5**, kinds whose far tail is heavier than the gamma kind's read above point 2:
+  Weibull 0.75 and the mixed exponential (0.2, 3) **failed** stage 14's cubic, by up to 0.011.
+  Stage 15's measure, 0.0053 (s − 1.33)² times the excess of the expected largest of 1,024
+  numbers, got the direction right at both ends but held only 5 of 8. Its sizes were right
+  for Weibull 0.7 and the generalized normal 8, and wrong for Student's t (5) and the
+  lognormal 0.75.
+- So at s = 0 the tails' effect is understood as mostly the lower tail's. Elsewhere on the
+  square no measure captures it.
+- **From the square to thin grids** (stage 16, a look): heavy tails' effect is positive to 1 by
+  4 and negative by 1 by 64, so it turns somewhere between. The values from 1 by 8 to 1 by 32
+  are consistent with 0. The uniform's fades to about 0 by 1 by 16 without turning. It is the
+  only light-tailed kind measured in between.
 
 **5. Thin grids** (stages 7 to 10). There stage 10 registered the rate on its own:
 
@@ -114,7 +116,9 @@ read about 7% further from 2 (stage 8, registered, 5 of 5).
 ## The bell curve's limit, and the curvature in each direction
 
 Measured (studies/bell-curve on the square; studies/shape elsewhere). b is the curvature with
-e = 0 (the parabola) and with e = 0.00191 (the cubic).
+e = 0 (the parabola) and with e = 0.00191 (the cubic). * At 1 by 4 and 1 by 32 the loop's own
+held-out test did not pass, so it did not read a limit there. The limit with the power fixed,
+used here and by stages 11, 12 and 14, lies smoothly between its neighbours.
 
 | p | v(p) | L_bell(p) | b, parabola | b, cubic |
 | --- | --- | --- | --- | --- |
@@ -122,13 +126,13 @@ e = 0 (the parabola) and with e = 0.00191 (the cubic).
 | 1/1.41 | 0.9925 | 1.7438 ± 0.0010 | 0.02288 | 0.01906 |
 | 1/2 | 0.9706 | 1.7508 ± 0.0010 | 0.02253 | 0.01871 |
 | 1/2.83 | 0.9354 | 1.7608 ± 0.0012 | 0.02227 | 0.01845 |
-| 1/4 | 0.8889 | 1.7763 ± 0.0012 | 0.02125 | 0.01743 |
+| 1/4 * | 0.8889 | 1.7763 ± 0.0012 | 0.02125 | 0.01743 |
 | 1/5.66 | 0.8335 | 1.7921 ± 0.0013 | 0.02070 | 0.01688 |
 | 1/8 | 0.7719 | 1.8111 ± 0.0015 | 0.01953 | 0.01571 |
 | 1/11.3 | 0.7066 | 1.8299 ± 0.0016 | 0.01853 | 0.01471 |
 | 1/16 | 0.6400 | 1.8490 ± 0.0018 | 0.01733 | 0.01351 |
 | 1/22.6 | 0.5741 | 1.8675 ± 0.0020 | 0.01603 | 0.01221 |
-| 1/32 | 0.5106 | 1.8814 ± 0.0021 | 0.01641 | 0.01259 |
+| 1/32 * | 0.5106 | 1.8814 ± 0.0021 | 0.01641 | 0.01259 |
 
 ## Scope, and where it is known to miss
 
@@ -138,8 +142,8 @@ e = 0 (the parabola) and with e = 0.00191 (the cubic).
   q ≤ 0.2, Poisson 0.15), are not covered. The right-skewed ones read above their partners,
   by 5.6 to 48 errors. The coins read below: the fair coin 0.10 below the bell curve, and
   the p = 0.8 coin (skewed left) is the known flat edge.
-- **Tails unlike the gamma family's, on the square** (point 4): near skewness 0 for any such
-  tails, above 2.5 for heavier ones, and power tails at 0.
+- **Tails unlike the gamma family's, on the square** (point 4). At s = 0 the lower-tail rule
+  covers them, to about 0.005. Just above 0, and above 2.5, nothing does yet.
 - **Precision.** Each part is good to about 0.003 in the limit where it holds. None is shown
   exact: every registered test of a formula here found scatter above the errors.
 

@@ -35,9 +35,9 @@ At skewness 0 on the square the first-order score carries light tails (stage 13,
 power tails, and the effect does not fade fast); above skewness 2 one cubic term carries
 the limit off the square but not on it (stage 14). On the square, heavier far tails read
 higher at a given skewness. One measure of the far tail (stage 15, 5 of 8) got the
-direction right at both ends but not the sizes. At skewness 0 the tails' effect is mostly
-the lower tail's, registered with mirrored kinds (stage 16, 8 of 8); at 1.3 it goes the other
-way (a look). The law as it stands is docs/law.md, checked by an
+direction right at both ends, the sizes for some kinds only. At skewness 0 the tails' effect
+is mostly the lower tail's, registered with mirrored kinds (stage 16, 8 of 8); away from 0
+which tail acts is not known. The law as it stands is docs/law.md, checked by an
 independent review (docs/review-2026-12-05.md). The set of all best paths in the geometric world has a form
 with nothing fitted that held at every fresh value tried (stage 5c, 14 of 14), down to about
 q = 0.18 (stage 5d). Nothing
@@ -135,7 +135,7 @@ hypothesis of stage 11. D13: stages 12 to 14.
   θ = ln(1/q), A from stage 5's exact constraint; held at q = 0.27, 0.45, 0.62, 0.86.
 - **At skewness 0 on the square, the lower tail** (registered, 8 of 8; `studies/lower-tail`,
   docs/stage-16.md): L_bell + 0.0010 × upper reach + 0.0064 × lower reach (largest and smallest
-  of 4,096), six fresh two-piece kinds within 0.0055; the upper-only rival misses by 8 and 12.
+  of 4,096), six fresh two-piece kinds within 0.0056; the upper-only rival misses by 8 and 12.
 - **One measure of the far tail, on the square** (registered, 5 of 8; `studies/tail-measure`,
   docs/stage-15.md): cubic + 0.0053 (s − 1.33)² × the expected largest of 1,024's excess over
   gamma's; right in direction at both ends; failed for Student's t (5) and an asymmetric

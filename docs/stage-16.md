@@ -4,10 +4,20 @@ Written 2026-12-05. Studies: `studies/tail-split` and `studies/tail-turn` (looks
 streams 8001 to 8014) and `studies/lower-tail` (registered, **8 of 8 predictions held**).
 This is D15: "b + c".
 
+*Corrected 2026-12-05, after a second independent review (docs/review-2026-12-05-b.md):*
+- which kinds miss the rule;
+- the skewness-1.3 reading, which cannot tell the two tails apart;
+- where the sign turns;
+- the reach used in the look's table;
+- a few figures and checks.
+
+The verdict is unchanged.
+
 ## In short
 
-- **At skewness 0 on the square it is the lower tail.** A kind and its mirror image share
-  spread, skewness and kurtosis and swap their tails. In three mirrored pairs (the look), the
+- **At skewness 0 on the square it is the lower tail.** At skewness 0 a kind and its mirror
+  image share spread, skewness and kurtosis and swap their tails (away from 0 the mirror has
+  the opposite skewness). In three mirrored pairs (the look), the
   limit followed the lower tail, not the upper. Over the fifteen worlds of skewness 0 on the
   square on record, the best description is
 
@@ -15,21 +25,29 @@ This is D15: "b + c".
 
   the reaches being how much further the largest of 4,096 levelled numbers goes above, and
   the smallest goes below, than the bell curve's. A longer lower tail reads higher, about six
-  times as much as a longer upper one.
+  times as much as a longer upper one: 0.0064 ± 0.0003 against 0.0010 ± 0.0003, a ratio of
+  6.2, uncertain by about a third.
 - **Registered on six fresh kinds, it held 8 of 8.** These were six two-piece kinds of skewness
-  0 built from two half-kinds the look had not used: a power tail and a light one. All six
-  landed within 0.0055 of the rule. The rival "only the upper tail matters" missed the
+  0 built from two half-kinds the look had not used as halves: a power tail and a light one.
+  Both halves come from symmetric kinds in the fit (Student's t (5) and the generalized
+  normal of shape 4), so what was new was the asymmetric combination, not the tail shapes. All
+  six landed within 0.0056 of the rule. The rival "only the upper tail matters" missed the
   decisive pair by 12 and 8 errors (the controls, held). It is close, not exact: on raw
-  errors the six give a chi-square of 4.0 per world. The two kinds with a power-tailed piece
-  both read about 0.005 below the rule.
-- **At skewness 1.3 the lower tail works the other way** (look, not registered). Three kinds
-  with the same exponential upper half read lower the longer their lower tail: −0.0022,
-  −0.0028 and −0.0087 against the cubic. Why the sign differs between skewness 0 and 1.3 is
-  not known.
+  errors the six give a chi-square of 4.0 per world. The first mirrored pair (power tail above
+  uniform, and its mirror) both read about 0.005 below the rule. The other kind with a power
+  tail reads 0.0017 above it, and exponential over the light half 0.0031 below.
+- **At skewness 1.3 a look suggests the other way** (not registered). Three kinds with the
+  same exponential upper half read lower the longer their lower tail: −0.0022, −0.0028 and
+  −0.0087 against the cubic. Only the last is clearly off it (−5 errors; the others −1.5 and
+  −1.7). *Corrected:* this first said the lower tail "works the other way". After levelling,
+  their upper reach also grows with the lower one (+0.34, +0.46, +0.61 beyond the gamma
+  kind's), so this design cannot tell which tail it is.
 - **Where the sign turns between the square and thin grids** (look, not registered). For
-  heavy-tailed kinds of no skew it turns near 1 by 8 for Laplace, and between 1 by 16 and 1
-  by 64 for Student's t (5). Light tails do not turn: the uniform's effect fades to about 0
-  by 1 by 16 and stays there.
+  heavy-tailed kinds of no skew, Laplace's effect is positive to 1 by 4, consistent with 0
+  from 1 by 8 to 1 by 32, and negative by 1 by 64 (2 errors). Student's t (5)'s is positive
+  to 1 by 4, consistent with 0 at 1 by 16, and negative by 1 by 64. So the turn lies between 1
+  by 4 and 1 by 64 for both. The uniform's effect fades to about 0 by 1 by 16 and does not
+  turn. It is the only light-tailed kind measured in between.
 - **A plain reading of the first point.** The numbers are levelled to spread 1. Rare low
   numbers, which a best path can step round, use up spread that the rest would otherwise
   have, so the rest sits higher. That is a reading, not tested.
@@ -49,6 +67,11 @@ pair. Measured with 100 grids at each side, on the square:
 | exponential / half-normal | +0.0026 | +0.0120 | +0.0029 | +0.0135 | +0.0029 | +0.0120 |
 | half-normal / uniform | −0.0124 | −0.0032 | −0.0152 | −0.0059 | −0.0152 | −0.0032 |
 
+The "upper only" and "lower only" columns, and the free fit below, use reaches of 1,024 numbers.
+They are calibrated on the nine symmetric kinds at 0.0106 per unit, a fit with a chi-square of
+68.6 over 9. The fifteen-world fits further on use 4,096. *Corrected:* that was not said at
+first.
+
 Every pair goes the lower tail's way:
 - "only the upper tail" leaves a chi-square of 446 over the six;
 - "only the lower tail" leaves 21.6;
@@ -60,9 +83,10 @@ The worst is triangular at +3.2. Reaches of 256, 1,024 and 16,384 give 87.2, 36.
 
 At skewness 1.3 the look measured three two-piece kinds with an exponential upper half and a
 uniform, half-normal or exponential lower half. Against the cubic of stage 14 they read
-−0.0022, −0.0028 and −0.0087, with lower reaches −0.10, +0.95 and +1.90 beyond the gamma
-kind's. That is the opposite sign to skewness 0, and the same as the asymmetric Laplace in
-stage 15.
+−0.0022, −0.0028 and −0.0087, with lower reaches of 1,024 at −0.10, +0.95 and +1.90 beyond
+the gamma kind's. Their upper reaches rise with them, +0.34, +0.46 and +0.61, so the look cannot
+say which tail moves them. Only the last is clearly off the cubic. If it is the lower tail, its
+sign is opposite to skewness 0's, as the asymmetric Laplace of stage 15 also suggests.
 
 ## The registered run (`studies/lower-tail`)
 
@@ -85,11 +109,13 @@ generalized normal number of shape 4.
 The controls U, which had to miss: the upper-tail-only rival is 11.9 of the test's errors from
 t / uniform and 7.7 from uniform / t. Both held.
 
-The claims I named most likely to fail were the power-tailed ones. They held, but the two
-kinds of the first pair, the one with a power tail above and the one with it below, both read
-about 0.005 below the rule. On raw errors the six give a chi-square of 24.2 over 6 (4.0 per
+The claims I named most likely to fail were the power-tailed ones. They held. The two kinds of
+the first pair, the one with a power tail above and the one with it below, both read about
+0.005 below the rule. The third power-tailed kind reads 0.0017 above it, and exponential over
+the light half 0.0031 below. On raw errors the six give a chi-square of 24.2 over 6 (4.0 per
 world). A spread that wide comes up about 1 time in 2,000 if the rule and the errors were
-exact. So the rule is close (to about 0.005), not exact, and the miss sits on the power tail.
+exact. So the rule is close (to about 0.005), not exact. *Corrected:* this first said "the
+miss sits on the power tail", which only the first pair bears out.
 
 ## (c) The look: where the sign turns (`studies/tail-turn/look.py`)
 
@@ -104,9 +130,12 @@ factor, with the record's values in the other directions:
 | uniform | −0.015 | −0.014 | −0.011 | −0.005 | 0.000 | −0.002 |
 
 The errors are about ±0.002 near the square, ±0.004 at 1 by 16 and ±0.007 at 1 by 64.
-- Laplace's sign turns near 1 by 8. Student's t's turns between 1 by 16 and 1 by 64, from a
-  square value twice as large.
-- The uniform's does not turn; it fades to about 0 by 1 by 16.
+- Laplace's effect is positive to 1 by 4, consistent with 0 from 1 by 8 to 1 by 32, and
+  negative at 1 by 64 (2 errors). Student's t's is positive to 1 by 4 and consistent with 0 at
+  1 by 16, from a square value twice as large. *Corrected:* this first said Laplace turns "near
+  1 by 8", which the errors do not pin down.
+- The uniform's does not turn; it fades to about 0 by 1 by 16. It is the only light-tailed kind
+  measured between the square and 1 by 64.
 
 A reading, not tested: the square's tail effect fades with the direction in much the same way
 for every kind, to about three quarters by 1 by 4, a third by 1 by 8 and nothing by 1 by 16.
@@ -124,16 +153,18 @@ That was registered on six fresh kinds from two new half-kinds, with the rival t
 in the upper tail failing by 8 and 12 errors. Together with stage 13's symmetric kinds, the
 symmetric kinds' effect is now split into its two halves. A longer lower tail reads higher.
 
-**It does not show** why, or what happens away from skewness 0. At 1.3 the lower tail's
-effect has the other sign (one look, three worlds). Nor does it give the turn between the
-square and thin grids as a law; that is a look. The rule's misses sit on the power tail. It
-proves nothing.
+**It does not show** why, or what happens away from skewness 0. At 1.3 the look's three worlds
+read lower as their tails lengthen, but the design there cannot tell the lower tail from the
+upper. Nor does it give the turn between the square and thin grids as a law; that is a look,
+and its turn is placed only between 1 by 4 and 1 by 64. The rule's misses (up to 0.0055) are
+not tied to one kind of tail. It proves nothing.
 
 ## Checked another way
 
 `lab verify studies/lower-tail` passes, with the two usual warnings. The two new half-kinds
 were checked against large samples before the run: their moments, and the largest of 16
-(tests/test_properties.py). Each kind and its mirror were checked to share spread and kurtosis
-exactly. Every figure here comes from a committed script reading the whole record or a run's
+(tests/test_properties.py). The tests check one mirrored pair, exponential over uniform with
+b = 3, for opposite skewness and equal kurtosis. The second review checked all fifteen
+two-piece kinds numerically: kurtosis equal within each pair, skewness opposite. Every figure here comes from a committed script reading the whole record or a run's
 own record: `studies/tail-split/look.py`, `studies/tail-turn/look.py` (their measurements in
 `measured.json`) and `studies/lower-tail/after.py`.
